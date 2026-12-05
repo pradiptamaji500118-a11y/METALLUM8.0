@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Pure-CSS Global State Toggles -->
@@ -293,13 +293,13 @@
         </div>
       </section>
 
-      <!-- ==================== EVENTS SECTION (MAIN EVENTS & PRE-EVENTS) ==================== -->
+      <!-- ==================== EVENTS SECTION (LINKS TO SEPARATE event/index.html PAGE) ==================== -->
       <section id="events" class="section-container">
         <div class="section-header reveal-up">
           <span class="section-kicker mono-tag">02 // ARENA OF INNOVATION</span>
           <h2 class="section-title">Events &amp; <span class="gradient-text">Competitions</span></h2>
           <p class="section-sub">
-            Explore our <strong>Main Events</strong> and <strong>Pre-Events</strong>. Tap <strong>More Info</strong> on any event for full stages, guidelines, venue, and prize details, or tap <strong>Register</strong> directly.
+            Explore our <strong>Main Events</strong> and <strong>Pre-Events</strong>. Tap <strong>More Info</strong> to open an event's full dedicated details page, or tap <strong>Register</strong> to jump straight into its registration form.
           </p>
         </div>
 
@@ -351,51 +351,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="METALLOSCAPE">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="metalloscape">More Info</button>
+                    <a href="event/index.html?event=metalloscape&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="METALLOSCAPE">Register</a>
+                    <a href="event/index.html?event=metalloscape" class="btn-glass-ghost btn-event-info" data-event-info="metalloscape">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS (Loaded inside More Info Modal) -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">Poster Presentation</span>
-                    <span class="glass-pill">Prize Worth ₹7,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    METALLOSCAPE is a team poster presentation competition exploring topics across Metallurgy and Materials Engineering. Present your vision of next-generation alloys, green steel, and advanced materials before an expert faculty and industry jury.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>02 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Netaji Bhavan, IIEST Shibpur</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — Abstract Submission:</strong> Submit an abstract (within 300 words) aligned with Metallurgy &amp; Materials Engineering.</li>
-                      <li><strong>Stage 2 — Final Presentation:</strong> Shortlisted teams present their physical/printed poster live at the venue.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Topics must be strictly related to Metallurgy and Materials Engineering.</li>
-                      <li>Abstract word limit: maximum 300 words.</li>
-                      <li>Authenticity and plagiarism will be thoroughly checked; copied work leads to disqualification.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- MAIN 2: NIRMAN -->
@@ -424,51 +383,10 @@
                     <li><span>Prize Pool</span><strong>TBA · Exciting Prizes</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="NIRMAN">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="nirman">More Info</button>
+                    <a href="event/index.html?event=nirman&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="NIRMAN">Register</a>
+                    <a href="event/index.html?event=nirman" class="btn-glass-ghost btn-event-info" data-event-info="nirman">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">Design &amp; Prototyping</span>
-                    <span class="glass-pill">Offline Challenge</span>
-                  </div>
-                  <p class="modal-desc">
-                    NIRMAN challenges teams to conceptualize, design, and construct functional engineering models or materials-focused solutions under real-world structural, material, and cost constraints.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>01 – 02 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Dept. of Metallurgy &amp; Materials Engg., IIESTS</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — Problem Brief &amp; Blueprint:</strong> Submit initial concept, material selection rationale, and design plan.</li>
-                      <li><strong>Stage 2 — Live Build &amp; Testing Round:</strong> On-site fabrication/assembly followed by performance testing and jury Q&amp;A.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Standard fabrication materials and specifications will be provided as per the official problem statement.</li>
-                      <li>Entries are evaluated on engineering efficiency, structural integrity, innovation, and practicality.</li>
-                      <li>Judges' and coordinators' decisions remain final and binding.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- MAIN 3: Dr. A. K. Seal Memorial Quiz -->
@@ -497,51 +415,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="Dr. A. K. Seal Memorial Quiz">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="ak-seal-quiz">More Info</button>
+                    <a href="event/index.html?event=ak-seal-quiz&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="Dr. A. K. Seal Memorial Quiz">Register</a>
+                    <a href="event/index.html?event=ak-seal-quiz" class="btn-glass-ghost btn-event-info" data-event-info="ak-seal-quiz">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">Alumni Powered</span>
-                    <span class="glass-pill">Prize Worth ₹7,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    An iconic quiz competition honoring one of India's most revered metallurgists and professors, Dr. A. K. Seal. Open to enthusiasts across all streams—test your sharpness in thought-provoking general awareness and science trivia.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>02 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Alumni Seminar Hall, IIEST Shibpur</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — Qualifier Round:</strong> Written preliminary quiz focused on general awareness, science, and sharp reasoning.</li>
-                      <li><strong>Stage 2 — Final Round:</strong> Top qualifying teams battle live on stage where wit and speed decide the champion.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Open to students across all departments and institutions.</li>
-                      <li>Use of mobile phones, smartwatches, or any unfair means is strictly prohibited and results in immediate disqualification.</li>
-                      <li>Quizmaster's decision is final in all rounds.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- MAIN 4: METAPOLISH -->
@@ -570,51 +447,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="METAPOLISH">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="metapolish">More Info</button>
+                    <a href="event/index.html?event=metapolish&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="METAPOLISH">Register</a>
+                    <a href="event/index.html?event=metapolish" class="btn-glass-ghost btn-event-info" data-event-info="metapolish">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">Hands-On Lab</span>
-                    <span class="glass-pill">Prize Worth ₹7,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    METAPOLISH puts true metallographic craftsmanship to the test. Participants prepare and analyze metallic specimens using standard grinding, polishing, etching, and microscopy techniques to reveal grain boundaries and phases.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>01 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>4th Year Classroom &amp; Physical Metallurgy Lab</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — General Metallographic Quiz:</strong> Timed written quiz evaluating fundamentals of metallography and phase diagrams.</li>
-                      <li><strong>Stage 2 — Live Lab Microstructure Round:</strong> Top 10 scorers prepare assigned metal samples and identify their microstructures under the microscope.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Complete the Stage 1 quiz honestly within the stipulated time limit.</li>
-                      <li>Top 10 participants advance to the hands-on lab round.</li>
-                      <li>All consumables and materials required for sample preparation will be provided at the lab.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- MAIN 5: MET-TRICKS -->
@@ -643,50 +479,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹12,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="MET-TRICKS">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="met-tricks">More Info</button>
+                    <a href="event/index.html?event=met-tricks&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="MET-TRICKS">Register</a>
+                    <a href="event/index.html?event=met-tricks" class="btn-glass-ghost btn-event-info" data-event-info="met-tricks">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">Industrial Problem Solving</span>
-                    <span class="glass-pill">Prize Worth ₹12,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    As modern metallurgy advances rapidly, complex industrial challenges emerge with every breakthrough. MET-TRICKS invites problem-solvers to dissect real-world metallurgical cases and pitch technically and economically viable solutions.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>01 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Alumni Seminar Hall, IIEST Shibpur</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — Abstract Submission:</strong> Select one of the official industrial problem statements and submit your structured abstract before the deadline.</li>
-                      <li><strong>Stage 2 — Offline Presentation Round:</strong> Finalists submit their presentation deck and defend their solution before the industry &amp; faculty panel.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Abstract must strictly address one of the officially released problem statements.</li>
-                      <li>Authenticity and plagiarism checks will be strictly enforced across both abstract and final slides.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- MAIN 6: PRORECRUIT -->
@@ -715,51 +511,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="PRORECRUIT">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="prorecruit">More Info</button>
+                    <a href="event/index.html?event=prorecruit&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="PRORECRUIT">Register</a>
+                    <a href="event/index.html?event=prorecruit" class="btn-glass-ghost btn-event-info" data-event-info="prorecruit">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Main Event</span>
-                    <span class="glass-pill">3-Stage Mock Drive</span>
-                    <span class="glass-pill">Prize Worth ₹7,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    PRORECRUIT simulates a real campus recruitment process so you can sharpen your aptitude, communication, and interview presence while receiving actionable panel feedback and competing for prizes.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>01 &amp; 03 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Stage 1: 4th Year Classroom · Stages 2 &amp; 3: S&amp;T Building</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Stage 1 — Online Assessment:</strong> Tests participants on quantitative aptitude and core technical knowledge.</li>
-                      <li><strong>Stage 2 — Group Discussion:</strong> Shortlisted candidates debate assigned topics in moderated groups.</li>
-                      <li><strong>Stage 3 — One-on-One Interview:</strong> Finalists face a live HR &amp; Technical interview panel.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Participants are expected to dress in appropriate formal/interview attire.</li>
-                      <li>Carry a printed copy of your updated resume to avoid inconvenience during Stages 2 and 3.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
             </div>
@@ -801,50 +556,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹3,500*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="Chess">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="chess">More Info</button>
+                    <a href="event/index.html?event=chess&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="Chess">Register</a>
+                    <a href="event/index.html?event=chess" class="btn-glass-ghost btn-event-info" data-event-info="chess">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Pre-Event</span>
-                    <span class="glass-pill">Online Tournament</span>
-                    <span class="glass-pill">Prize Worth ₹3,500*</span>
-                  </div>
-                  <p class="modal-desc">
-                    The Metallum Chess Tournament pits tactical minds against each other in an intense two-stage online battle where every move counts and only the sharpest player survives.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>Jan 2027 (Pre-Fest Window)</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Online Platform</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Round 1 — Arena Qualifier:</strong> 5+2 time control; play as many games as possible within 60 minutes (Win = 2 pts, Draw = 1 pt, Loss = 0 pts).</li>
-                      <li><strong>Round 2 — Top-8 Knockout:</strong> 10+5 time control elimination bracket among the top 8 qualifiers. Last player standing wins!</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Participants must ensure a stable internet connection throughout the rounds.</li>
-                      <li>Any form of engine assistance or cheating is strictly prohibited and leads to permanent ban/disqualification.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- PRE 2: BGMI -->
@@ -873,50 +588,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹5,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="BGMI">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="bgmi">More Info</button>
+                    <a href="event/index.html?event=bgmi&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="BGMI">Register</a>
+                    <a href="event/index.html?event=bgmi" class="btn-glass-ghost btn-event-info" data-event-info="bgmi">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Pre-Event</span>
-                    <span class="glass-pill">Squad Esports</span>
-                    <span class="glass-pill">Prize Worth ₹5,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    The BGMI Tournament at Metallum 8.0 brings together top college squads for thrilling battle royale action, tactical rotations, and clutch endgame showdowns.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>Jan 2027 (Pre-Fest Window)</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Online Custom Rooms</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Tournament Stage:</strong> Multi-match lobby featuring 3 Maps and 6 Matches with cumulative placement and finish scoring.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Players are responsible for their own device and stable internet connectivity.</li>
-                      <li>Points are awarded strictly based on official match placement and finish tallies.</li>
-                      <li>Emulators, GFX tools, third-party scripts, or teaming will cause instant squad disqualification.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- PRE 3: VALORANT -->
@@ -945,51 +620,10 @@
                     <li><span>Venue</span><strong>Online (Mumbai Server)</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="VALORANT">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="valorant">More Info</button>
+                    <a href="event/index.html?event=valorant&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="VALORANT">Register</a>
+                    <a href="event/index.html?event=valorant" class="btn-glass-ghost btn-event-info" data-event-info="valorant">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Pre-Event</span>
-                    <span class="glass-pill">5v5 Tactical Esports</span>
-                    <span class="glass-pill">Online Bracket</span>
-                  </div>
-                  <p class="modal-desc">
-                    Lock in your agents and enter Metallum 8.0's VALORANT championship. Five-player rosters clash in high-stakes competitive matches where strategy, map control, and precision decide the champions.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>Jan 2027 (Pre-Fest Window)</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Online (Riot Mumbai Server)</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Qualifiers &amp; Knockout Bracket:</strong> Best-of-1 elimination matches with standard map veto.</li>
-                      <li><strong>Semifinals &amp; Grand Final:</strong> Best-of-3 series with tournament mode enabled.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Each team must register 5 main players (plus up to 1 optional substitute) with valid Riot IDs.</li>
-                      <li>Standard competitive rules apply; teams must check into the lobby 15 minutes before match time.</li>
-                      <li>Smurfing, toxic behavior, or third-party cheats lead to immediate disqualification.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
               <!-- PRE 4: M-Code -->
@@ -1018,51 +652,10 @@
                     <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
                   </ul>
                   <div class="event-actions">
-                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="M-Code">Register</a>
-                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="m-code">More Info</button>
+                    <a href="event/index.html?event=m-code&amp;action=register#register-section" class="btn-glass-primary btn-event-register" data-event-register="M-Code">Register</a>
+                    <a href="event/index.html?event=m-code" class="btn-glass-ghost btn-event-info" data-event-info="m-code">More Info</a>
                   </div>
                 </div>
-
-                <!-- EDITABLE FULL EVENT DETAILS -->
-                <template class="event-details-template">
-                  <div class="modal-meta-pills">
-                    <span class="glass-pill">Pre-Event</span>
-                    <span class="glass-pill">Metallum × CodeIIEST</span>
-                    <span class="glass-pill">Prize Worth ₹7,000*</span>
-                  </div>
-                  <p class="modal-desc">
-                    Gear up your coding skills as Metallum and CodeIIEST bring you an exhilarating online hackathon. Tackle real-world engineering and software problem statements to ship a working Web App, Mobile App, or AI/ML prototype.
-                  </p>
-                  <div class="modal-info-grid">
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">DATE (TENTATIVE)</span>
-                      <strong>Late Jan – 01 Feb 2027</strong>
-                    </div>
-                    <div class="modal-info-box glass">
-                      <span class="mono-tag">VENUE</span>
-                      <strong>Online Platform &amp; Google Meet Finals</strong>
-                    </div>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Stages</h4>
-                    <ul>
-                      <li><strong>Qualifier Round (Elimination):</strong> Submit your working project with a well-maintained GitHub repo, live deployed app link, and zipped codebase before the deadline.</li>
-                      <li><strong>Final Round:</strong> Shortlisted teams present their solution with a PPT/PDF demo live to the Judges Panel.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-section">
-                    <h4>Guidelines</h4>
-                    <ul>
-                      <li>Teams may use any stack—software, hardware, or AI/ML frameworks.</li>
-                      <li>All code must be original and built during the hackathon window; pre-existing projects are prohibited.</li>
-                      <li>Open-source libraries are allowed with proper attribution and license compliance.</li>
-                    </ul>
-                  </div>
-                  <div class="modal-coordinator glass">
-                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
-                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
-                  </div>
-                </template>
               </article>
 
             </div>
@@ -1162,7 +755,7 @@
                   <p class="upi-payee">Account Name: <strong id="tshirt-payee-name">[Finance Coordinator Name]</strong></p>
 
                   <!-- Mobile UPI Deep Link Button (JS syncs live UPI ID & Amount) -->
-                  <a href="upi://pay?pa=metallum.finance@oksbi&pn=Metallum%208.0&am=339&cu=INR&tn=Metallum%208.0%20TShirt" class="btn-glass-primary full-width" id="upi-pay-now-btn">
+                  <a href="upi://pay?pa=metallum.finance@oksbi&amp;pn=Metallum%208.0&amp;am=339&amp;cu=INR&amp;tn=Metallum%208.0%20TShirt" class="btn-glass-primary full-width" id="upi-pay-now-btn">
                     <span>Pay Now · ₹339</span>
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
                   </a>
@@ -1568,7 +1161,7 @@
         </div>
       </section>
 
-      <!-- ==================== ORGANISING TEAM SECTION (EXACT PREVIOUS CATEGORIES & POSITIONS) ==================== -->
+      <!-- ==================== ORGANISING TEAM SECTION (HEAD · ASSISTANT · ASSOCIATE) ==================== -->
       <section id="team" class="section-container">
         <div class="section-header reveal-up">
           <span class="section-kicker mono-tag">07 // THE ARCHITECTS OF METALLUM 8.0</span>
@@ -1582,7 +1175,7 @@
           EDITING GUIDE FOR TEAM MEMBERS:
           1. Replace "[Member Name]" with the actual person's name.
           2. Drop their photo into assets/team/<filename>.jpg (or update src="...").
-          3. Duplicate any <article class="team-card"> block if a wing has multiple members (e.g., 2–4 members).
+          3. Duplicate any <article class="team-card"> block if a wing has multiple members.
         -->
         <div class="team-deck">
           <input type="radio" name="team-filter" id="team-all" class="state-toggle" checked />
@@ -1605,7 +1198,6 @@
             </div>
 
             <div class="team-grid">
-              <!-- Head: Main Coordinator (Duplicate for 2nd Main Coordinator) -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-main-coordinator.jpg" alt="Main Coordinator" class="member-photo" loading="lazy" />
@@ -1616,7 +1208,6 @@
                 <p class="team-role">Main Coordinator</p>
               </article>
 
-              <!-- Head: Student Convener -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-student-convener.jpg" alt="Student Convener" class="member-photo" loading="lazy" />
@@ -1627,7 +1218,6 @@
                 <p class="team-role">Student Convener</p>
               </article>
 
-              <!-- Head: Finance -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-finance.jpg" alt="Finance Head" class="member-photo" loading="lazy" />
@@ -1638,7 +1228,6 @@
                 <p class="team-role">Finance</p>
               </article>
 
-              <!-- Head: Sponsorship -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-sponsorship.jpg" alt="Sponsorship Head" class="member-photo" loading="lazy" />
@@ -1649,7 +1238,6 @@
                 <p class="team-role">Sponsorship</p>
               </article>
 
-              <!-- Head: Event Management -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-event-management.jpg" alt="Event Management Head" class="member-photo" loading="lazy" />
@@ -1660,7 +1248,6 @@
                 <p class="team-role">Event Management</p>
               </article>
 
-              <!-- Head: Design, Production and Decoration -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-design.jpg" alt="Design, Production and Decoration Head" class="member-photo" loading="lazy" />
@@ -1671,7 +1258,6 @@
                 <p class="team-role">Design, Production and Decoration</p>
               </article>
 
-              <!-- Head: Web Development -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-web.jpg" alt="Web Development Head" class="member-photo" loading="lazy" />
@@ -1682,7 +1268,6 @@
                 <p class="team-role">Web Development</p>
               </article>
 
-              <!-- Head: Alumni Relation and Collection -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-alumni.jpg" alt="Alumni Relation and Collection Head" class="member-photo" loading="lazy" />
@@ -1693,7 +1278,6 @@
                 <p class="team-role">Alumni Relation and Collection</p>
               </article>
 
-              <!-- Head: Cultural -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/head-cultural.jpg" alt="Cultural Head" class="member-photo" loading="lazy" />
@@ -1714,7 +1298,6 @@
             </div>
 
             <div class="team-grid">
-              <!-- Assistant: Joint Coordinator -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-joint-coordinator.jpg" alt="Joint Coordinator" class="member-photo" loading="lazy" />
@@ -1725,7 +1308,6 @@
                 <p class="team-role">Joint Coordinator</p>
               </article>
 
-              <!-- Assistant: Finance -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-finance.jpg" alt="Finance Assistant" class="member-photo" loading="lazy" />
@@ -1736,7 +1318,6 @@
                 <p class="team-role">Finance</p>
               </article>
 
-              <!-- Assistant: Sponsorship -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-sponsorship.jpg" alt="Sponsorship Assistant" class="member-photo" loading="lazy" />
@@ -1747,7 +1328,6 @@
                 <p class="team-role">Sponsorship</p>
               </article>
 
-              <!-- Assistant: Event Management -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-event-management.jpg" alt="Event Management Assistant" class="member-photo" loading="lazy" />
@@ -1758,7 +1338,6 @@
                 <p class="team-role">Event Management</p>
               </article>
 
-              <!-- Assistant: Publicity -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-publicity.jpg" alt="Publicity Assistant" class="member-photo" loading="lazy" />
@@ -1769,7 +1348,6 @@
                 <p class="team-role">Publicity</p>
               </article>
 
-              <!-- Assistant: Design, Production and Decoration -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-design.jpg" alt="Design, Production and Decoration Assistant" class="member-photo" loading="lazy" />
@@ -1780,7 +1358,6 @@
                 <p class="team-role">Design, Production and Decoration</p>
               </article>
 
-              <!-- Assistant: Web Development -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-web.jpg" alt="Web Development Assistant" class="member-photo" loading="lazy" />
@@ -1791,7 +1368,6 @@
                 <p class="team-role">Web Development</p>
               </article>
 
-              <!-- Assistant: Alumni Relation and Collection -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-alumni.jpg" alt="Alumni Relation and Collection Assistant" class="member-photo" loading="lazy" />
@@ -1802,7 +1378,6 @@
                 <p class="team-role">Alumni Relation and Collection</p>
               </article>
 
-              <!-- Assistant: Photography and Videography -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-photography.jpg" alt="Photography and Videography Assistant" class="member-photo" loading="lazy" />
@@ -1813,7 +1388,6 @@
                 <p class="team-role">Photography and Videography</p>
               </article>
 
-              <!-- Assistant: Cultural -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/asst-cultural.jpg" alt="Cultural Assistant" class="member-photo" loading="lazy" />
@@ -1834,7 +1408,6 @@
             </div>
 
             <div class="team-grid">
-              <!-- Associate: Sponsorship -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-sponsorship.jpg" alt="Sponsorship Associate" class="member-photo" loading="lazy" />
@@ -1845,7 +1418,6 @@
                 <p class="team-role">Sponsorship</p>
               </article>
 
-              <!-- Associate: Event Management -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-event-management.jpg" alt="Event Management Associate" class="member-photo" loading="lazy" />
@@ -1856,7 +1428,6 @@
                 <p class="team-role">Event Management</p>
               </article>
 
-              <!-- Associate: Publicity -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-publicity.jpg" alt="Publicity Associate" class="member-photo" loading="lazy" />
@@ -1867,7 +1438,6 @@
                 <p class="team-role">Publicity</p>
               </article>
 
-              <!-- Associate: Design, Production and Decoration -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-design.jpg" alt="Design, Production and Decoration Associate" class="member-photo" loading="lazy" />
@@ -1878,7 +1448,6 @@
                 <p class="team-role">Design, Production and Decoration</p>
               </article>
 
-              <!-- Associate: Content -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-content.jpg" alt="Content Associate" class="member-photo" loading="lazy" />
@@ -1889,7 +1458,6 @@
                 <p class="team-role">Content</p>
               </article>
 
-              <!-- Associate: Web Development -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-web.jpg" alt="Web Development Associate" class="member-photo" loading="lazy" />
@@ -1900,7 +1468,6 @@
                 <p class="team-role">Web Development</p>
               </article>
 
-              <!-- Associate: Alumni Relation and Collection -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-alumni.jpg" alt="Alumni Relation and Collection Associate" class="member-photo" loading="lazy" />
@@ -1911,7 +1478,6 @@
                 <p class="team-role">Alumni Relation and Collection</p>
               </article>
 
-              <!-- Associate: Refreshment and Volunteer -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-refreshment.jpg" alt="Refreshment and Volunteer Associate" class="member-photo" loading="lazy" />
@@ -1922,7 +1488,6 @@
                 <p class="team-role">Refreshment and Volunteer</p>
               </article>
 
-              <!-- Associate: Photography and Videography -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-photography.jpg" alt="Photography and Videography Associate" class="member-photo" loading="lazy" />
@@ -1933,7 +1498,6 @@
                 <p class="team-role">Photography and Videography</p>
               </article>
 
-              <!-- Associate: Cultural -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-cultural.jpg" alt="Cultural Associate" class="member-photo" loading="lazy" />
@@ -1944,7 +1508,6 @@
                 <p class="team-role">Cultural</p>
               </article>
 
-              <!-- Associate: Travel and Logistics -->
               <article class="team-card glass reveal-up" data-tilt="true">
                 <div class="member-photo-wrap glass-prism">
                   <img src="assets/team/assoc-travel.jpg" alt="Travel and Logistics Associate" class="member-photo" loading="lazy" />
@@ -2043,7 +1606,7 @@
             <div class="map-frame-wrap glass">
               <iframe
                 title="IIEST Shibpur Campus Map"
-                src="https://www.google.com/maps?q=Indian+Institute+of+Engineering+Science+and+Technology,+Shibpur,+Howrah&output=embed"
+                src="https://www.google.com/maps?q=Indian+Institute+of+Engineering+Science+and+Technology,+Shibpur,+Howrah&amp;output=embed"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen>
@@ -2149,32 +1712,7 @@
 
   </div><!-- /.site-shell -->
 
-  <!-- ==================== MODAL 1: EVENT MORE INFO POPUP ==================== -->
-  <div class="glass-modal-backdrop" id="event-info-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
-    <div class="glass-modal-card glass-heavy">
-      <div class="modal-top-bar">
-        <div>
-          <span class="mono-tag modal-kicker" id="event-modal-kicker">EVENT DETAILS</span>
-          <h3 id="event-modal-title">Event Title</h3>
-        </div>
-        <button type="button" class="modal-close-btn glass" data-close-modal="event-info-modal" aria-label="Close event details">✕</button>
-      </div>
-
-      <div class="modal-scroll-body" id="event-modal-body">
-        <!-- Populated dynamically by script.js from the event card's <template> -->
-      </div>
-
-      <div class="modal-footer-bar">
-        <button type="button" class="btn-glass-ghost" data-close-modal="event-info-modal">Close</button>
-        <a href="#login" class="btn-glass-primary" id="event-modal-register-btn">
-          <span>Register Now</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 2: T-SHIRT SIZE CHART POPUP ==================== -->
+  <!-- ==================== MODAL: T-SHIRT SIZE CHART POPUP ==================== -->
   <div class="glass-modal-backdrop" id="size-chart-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title" hidden>
     <div class="glass-modal-card glass-heavy size-modal-card">
       <div class="modal-top-bar">
@@ -2214,6 +1752,6 @@
     </div>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

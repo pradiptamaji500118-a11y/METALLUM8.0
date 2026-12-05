@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Pure-CSS Global State Toggles (JS will later sync localStorage & drawer close) -->
+  <!-- Pure-CSS Global State Toggles -->
   <input type="checkbox" id="theme-switch" class="state-toggle" aria-label="Toggle Light and Dark Mode" />
   <input type="checkbox" id="nav-toggle" class="state-toggle" aria-label="Toggle Mobile Navigation Menu" />
 
@@ -40,7 +40,7 @@
     <!-- FLOATING LIQUID GLASS CAPSULE NAVBAR (LOGIN PINNED ON ALL SCREENS) -->
     <header class="nav-dock" role="banner">
       <div class="nav-capsule glass-heavy">
-        <a href="#home" class="brand" aria-label="METALLUM 8.0 Home">
+        <a href="#home" class="brand" data-close-drawer="true" aria-label="METALLUM 8.0 Home">
           <span class="brand-crest" aria-hidden="true">
             <span class="crest-core"></span>
           </span>
@@ -54,9 +54,11 @@
           <a href="#home" class="nav-pill">Home</a>
           <a href="#about" class="nav-pill">About</a>
           <a href="#events" class="nav-pill">Events</a>
+          <a href="#tshirt" class="nav-pill">T-Shirt</a>
           <a href="#accommodation" class="nav-pill">Stay</a>
           <a href="#sponsors" class="nav-pill">Sponsors</a>
           <a href="#team" class="nav-pill">Team</a>
+          <a href="#contact" class="nav-pill">Contact</a>
         </nav>
 
         <div class="nav-actions">
@@ -70,7 +72,7 @@
           </label>
 
           <!-- Pinned Login Button (Always accessible on Mobile & Desktop) -->
-          <a href="#login" class="btn-glass-primary btn-sm nav-login-btn" data-action="login">
+          <a href="#login" class="btn-glass-primary btn-sm nav-login-btn" data-action="login" data-close-drawer="true">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
               <polyline points="10 17 15 12 10 7"/>
@@ -88,20 +90,21 @@
         </div>
       </div>
 
-      <!-- Pure-CSS Bouncy Mobile Glass Drawer -->
+      <!-- Bouncy Mobile Glass Drawer (Auto-closes when any link is selected) -->
       <div class="mobile-drawer glass-heavy" aria-label="Mobile Navigation">
         <div class="drawer-links">
-          <a href="#home" class="drawer-link"><span>01</span>Home</a>
-          <a href="#about" class="drawer-link"><span>02</span>About The Fest</a>
-          <a href="#events" class="drawer-link"><span>03</span>Events &amp; Challenges</a>
-          <a href="#accommodation" class="drawer-link"><span>04</span>Accommodation</a>
-          <a href="#login" class="drawer-link"><span>05</span>Login / Sign Up</a>
-          <a href="#sponsors" class="drawer-link"><span>06</span>Sponsors &amp; Partners</a>
-          <a href="#team" class="drawer-link"><span>07</span>Organising Team</a>
-          <a href="#contact" class="drawer-link"><span>08</span>Contact Us</a>
+          <a href="#home" class="drawer-link" data-close-drawer="true"><span>01</span>Home</a>
+          <a href="#about" class="drawer-link" data-close-drawer="true"><span>02</span>About The Fest</a>
+          <a href="#events" class="drawer-link" data-close-drawer="true"><span>03</span>Events &amp; Pre-Events</a>
+          <a href="#tshirt" class="drawer-link" data-close-drawer="true"><span>04</span>Metallum T-Shirt</a>
+          <a href="#accommodation" class="drawer-link" data-close-drawer="true"><span>05</span>Accommodation</a>
+          <a href="#login" class="drawer-link" data-close-drawer="true"><span>06</span>Login / Sign Up</a>
+          <a href="#sponsors" class="drawer-link" data-close-drawer="true"><span>07</span>Sponsors &amp; Partners</a>
+          <a href="#team" class="drawer-link" data-close-drawer="true"><span>08</span>Organising Team</a>
+          <a href="#contact" class="drawer-link" data-close-drawer="true"><span>09</span>Contact &amp; Map</a>
         </div>
         <div class="drawer-footer">
-          <label for="nav-toggle" class="drawer-close-hint">Tap ✕ in the top bar to close</label>
+          <label for="nav-toggle" class="drawer-close-hint">Tap any section or ✕ above to close</label>
         </div>
       </div>
     </header>
@@ -112,7 +115,7 @@
       <section id="home" class="hero section-container">
         <div class="hero-layout">
 
-          <!-- Left: Editorial Typography, CTAs & Static 4-Tile Meta Strip -->
+          <!-- Left: Editorial Typography, CTAs & Static 4-Tile Meta Grid -->
           <div class="hero-editorial" data-scroll="hero-text">
             <div class="status-pill glass-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
@@ -142,7 +145,7 @@
               </a>
             </div>
 
-            <!-- Balanced Static 4-Item Identical Meta Grid (Including 123-Acre Heritage Campus) -->
+            <!-- Static 4-Tile Identical Meta Grid -->
             <div class="hero-meta-strip">
               <div class="meta-chip glass-pill">
                 <strong>Open to All</strong>
@@ -163,10 +166,10 @@
             </div>
           </div>
 
-          <!-- Right: Clean Floating Liquid-Glass Telemetry Cluster -->
+          <!-- Right: Floating Liquid-Glass Telemetry Cluster -->
           <div class="hero-visual-cluster" data-parallax="true">
 
-            <!-- Floating Prism Sculpture (Pure CSS Liquid Alloy Core) -->
+            <!-- Floating Prism Sculpture -->
             <div class="alloy-sculpture" aria-hidden="true">
               <div class="prism-ring ring-outer"></div>
               <div class="prism-ring ring-mid"></div>
@@ -175,7 +178,7 @@
               </div>
             </div>
 
-            <!-- Main Floating Countdown / Date Glass Card -->
+            <!-- EDITABLE DATE: Update data-target-date when February 2027 dates finalize -->
             <article class="telemetry-card glass-heavy float-slow" data-tilt="true">
               <div class="telemetry-head">
                 <span class="mono-label">NEXT IGNITION · SAMPLE DATE</span>
@@ -190,7 +193,6 @@
                 </div>
               </div>
 
-              <!-- JS will later animate live countdown values inside data-unit -->
               <div class="countdown-grid" data-target-date="2027-02-01T09:00:00+05:30">
                 <div class="cd-box glass">
                   <strong data-unit="days">58</strong>
@@ -231,12 +233,11 @@
         </div>
 
         <div class="about-bento">
-          <!-- Large Feature Card: About Metallum -->
           <article class="bento-card bento-span-2 glass-heavy reveal-up" data-tilt="true">
             <div class="card-badge mono-tag">THE FEST</div>
             <h3>Innovation Meets Industry, Culture &amp; Competition</h3>
             <p>
-              METALLUM is the flagship annual technical fest of the Department of Metallurgy and Materials Engineering at IIEST Shibpur. Each February, it brings together undergraduate innovators, postgraduate researchers, and industry veterans across steelmaking, clean metallurgy, computational materials, and sustainable manufacturing.
+              METALLUM is the flagship annual technical fest of the Department of Metallurgy and Materials Engineering at IIEST Shibpur. Each February, it brings together undergraduate innovators, postgraduate researchers, and industry veterans across steelmaking, sustainability, and advanced materials.
             </p>
             <div class="pillar-pills">
               <span class="glass-pill">🔧 Technical Competitions</span>
@@ -246,7 +247,6 @@
             </div>
           </article>
 
-          <!-- Card: SSM -->
           <article class="bento-card glass reveal-up" data-tilt="true">
             <div class="card-badge mono-tag">ORGANISED BY</div>
             <h3>Society of Student Metallurgists</h3>
@@ -265,7 +265,6 @@
             </div>
           </article>
 
-          <!-- Card: IIEST Shibpur -->
           <article class="bento-card glass reveal-up" data-tilt="true">
             <div class="card-badge mono-tag">HOST INSTITUTE</div>
             <h3>IIEST Shibpur</h3>
@@ -275,11 +274,10 @@
             <span class="mono-footnote">16 Departments · 8 Schools · Global Alumni Network</span>
           </article>
 
-          <!-- Wide Stats Strip inside Bento -->
           <article class="bento-card bento-span-2 bento-metrics glass-prism reveal-up">
             <div class="metric-item">
-              <strong class="metric-num">20+</strong>
-              <span>Competitions &amp; Sessions</span>
+              <strong class="metric-num">10</strong>
+              <span>Main &amp; Pre-Events</span>
             </div>
             <div class="metric-divider" aria-hidden="true"></div>
             <div class="metric-item">
@@ -295,195 +293,975 @@
         </div>
       </section>
 
-      <!-- ==================== EVENTS SECTION (PURE-CSS FILTERABLE) ==================== -->
+      <!-- ==================== EVENTS SECTION (MAIN EVENTS & PRE-EVENTS) ==================== -->
       <section id="events" class="section-container">
         <div class="section-header reveal-up">
           <span class="section-kicker mono-tag">02 // ARENA OF INNOVATION</span>
           <h2 class="section-title">Events &amp; <span class="gradient-text">Competitions</span></h2>
           <p class="section-sub">
-            Switch categories below to explore Metallum 8.0's flagship technical showdowns, laboratory challenges, pre-events, and industry symposiums.
+            Explore our <strong>Main Events</strong> and <strong>Pre-Events</strong>. Tap <strong>More Info</strong> on any event for full stages, guidelines, venue, and prize details, or tap <strong>Register</strong> directly.
           </p>
         </div>
 
         <div class="events-deck">
-          <!-- Pure-CSS Radio Filters -->
+          <!-- Broad Category Filter Radios -->
           <input type="radio" name="event-filter" id="evt-all" class="state-toggle" checked />
-          <input type="radio" name="event-filter" id="evt-flagship" class="state-toggle" />
-          <input type="radio" name="event-filter" id="evt-tech" class="state-toggle" />
+          <input type="radio" name="event-filter" id="evt-main" class="state-toggle" />
           <input type="radio" name="event-filter" id="evt-pre" class="state-toggle" />
 
-          <div class="filter-bar glass-heavy reveal-up" role="tablist" aria-label="Filter Events by Category">
-            <label for="evt-all" class="filter-chip" role="tab">All Tracks</label>
-            <label for="evt-flagship" class="filter-chip" role="tab">Flagship</label>
-            <label for="evt-tech" class="filter-chip" role="tab">Technical &amp; Labs</label>
-            <label for="evt-pre" class="filter-chip" role="tab">Pre-Events &amp; Talks</label>
+          <div class="filter-bar glass-heavy reveal-up" role="tablist" aria-label="Filter Events by Broad Category">
+            <label for="evt-all" class="filter-chip" role="tab">All Events (10)</label>
+            <label for="evt-main" class="filter-chip" role="tab">Main Events (6)</label>
+            <label for="evt-pre" class="filter-chip" role="tab">Pre-Events (4)</label>
           </div>
 
-          <div class="events-grid">
+          <!-- ==================== BROAD CATEGORY 1: MAIN EVENTS ==================== -->
+          <div class="event-group" data-group="main">
+            <div class="group-heading reveal-up">
+              <span class="group-pill glass-pill mono-tag">BROAD CATEGORY 01</span>
+              <h3>Main Events</h3>
+              <p>On-campus flagship technical, laboratory, quiz, design, and placement challenges during Metallum 8.0.</p>
+            </div>
 
-            <!-- Event 1: M-Code -->
-            <article class="event-card glass reveal-up" data-cat="flagship" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Flagship · Hackathon</span>
-                <span class="event-index mono-tag">01</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">💻</div>
-              <h3>M-Code</h3>
-              <p>
-                A high-intensity 36-hour build marathon combining software, data, and engineering problem statements. Ship a live prototype, GitHub repo, and pitch to the jury.
-              </p>
-              <ul class="event-specs">
-                <li><span>Team Size</span><strong>1 – 3 Members</strong></li>
-                <li><span>Format</span><strong>36-Hr Build + Pitch</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+            <div class="events-grid">
 
-            <!-- Event 2: Dr. A. K. Seal Memorial Quiz -->
-            <article class="event-card glass reveal-up" data-cat="flagship" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Flagship · Quiz</span>
-                <span class="event-index mono-tag">02</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">⚡</div>
-              <h3>Dr. A. K. Seal Memorial Quiz</h3>
-              <p>
-                Honoring a towering figure of Indian metallurgy. Powered by distinguished alumni, this marquee battle tests sharp recall across materials science, industry, and engineering lore.
-              </p>
-              <ul class="event-specs">
-                <li><span>Rounds</span><strong>Prelims + Buzzer Finals</strong></li>
-                <li><span>Eligibility</span><strong>Open to All</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+              <!-- MAIN 1: METALLOSCAPE -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Poster Presentation" data-event-id="metalloscape" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/metalloscape.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/metalloscape.jpg" alt="METALLOSCAPE Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🔬</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/metalloscape.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Poster Showcase</span>
+                </div>
 
-            <!-- Event 3: Metallocscape -->
-            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Technical · Showcase</span>
-                <span class="event-index mono-tag">03</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">🔬</div>
-              <h3>Metallocscape</h3>
-              <p>
-                Present your research vision on next-generation alloys, critical minerals, biomaterials, or green steel in Metallum's signature technical poster presentation contest.
-              </p>
-              <ul class="event-specs">
-                <li><span>Focus</span><strong>Research &amp; Innovation</strong></li>
-                <li><span>Review</span><strong>Faculty &amp; Industry Jury</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>METALLOSCAPE</h3>
+                    <span class="event-index mono-tag">M-01</span>
+                  </div>
+                  <p>
+                    Team poster presentation competition on cutting-edge themes in Metallurgy and Materials Engineering—compete across abstract screening and final on-campus presentation.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>Netaji Bhavan, IIESTS</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="METALLOSCAPE">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="metalloscape">More Info</button>
+                  </div>
+                </div>
 
-            <!-- Event 4: Microstructure Mastery -->
-            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Technical · Lab Craft</span>
-                <span class="event-index mono-tag">04</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">🧪</div>
-              <h3>Microstructure Mastery</h3>
-              <p>
-                Put real metallographic precision to the test—from mirror-finish specimen preparation and etching to phase identification and failure diagnosis under the microscope.
-              </p>
-              <ul class="event-specs">
-                <li><span>Venue</span><strong>Metallography Lab, IIESTS</strong></li>
-                <li><span>Type</span><strong>Hands-On Evaluation</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <!-- EDITABLE FULL EVENT DETAILS (Loaded inside More Info Modal) -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">Poster Presentation</span>
+                    <span class="glass-pill">Prize Worth ₹7,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    METALLOSCAPE is a team poster presentation competition exploring topics across Metallurgy and Materials Engineering. Present your vision of next-generation alloys, green steel, and advanced materials before an expert faculty and industry jury.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>02 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Netaji Bhavan, IIEST Shibpur</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — Abstract Submission:</strong> Submit an abstract (within 300 words) aligned with Metallurgy &amp; Materials Engineering.</li>
+                      <li><strong>Stage 2 — Final Presentation:</strong> Shortlisted teams present their physical/printed poster live at the venue.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Topics must be strictly related to Metallurgy and Materials Engineering.</li>
+                      <li>Abstract word limit: maximum 300 words.</li>
+                      <li>Authenticity and plagiarism will be thoroughly checked; copied work leads to disqualification.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
 
-            <!-- Event 5: Industrial Case Study -->
-            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Technical · Case Study</span>
-                <span class="event-index mono-tag">05</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">🏭</div>
-              <h3>Industrial Case Challenge</h3>
-              <p>
-                Solve live bottlenecks from modern steelmaking, decarbonization, and plant optimization. Craft technically grounded, economically viable strategies for industry leaders.
-              </p>
-              <ul class="event-specs">
-                <li><span>Domains</span><strong>Process &amp; Sustainability</strong></li>
-                <li><span>Deliverable</span><strong>Deck + Q&amp;A Defense</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+              <!-- MAIN 2: NIRMAN -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Design & Innovation" data-event-id="nirman" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/nirman.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/nirman.jpg" alt="NIRMAN Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🛠️</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/nirman.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Engineering Build</span>
+                </div>
 
-            <!-- Event 6: Chess Pre-Event -->
-            <article class="event-card glass reveal-up" data-cat="pre" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Pre-Event · Strategy</span>
-                <span class="event-index mono-tag">06</span>
-              </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">♟️</div>
-              <h3>64-Square Showdown</h3>
-              <p>
-                Kick off the Metallum 8.0 season with our signature Chess Pre-Event—where tactics, foresight, and nerve collide across intense rapid rounds ahead of the main fest.
-              </p>
-              <ul class="event-specs">
-                <li><span>Format</span><strong>Swiss / Knockout Rapid</strong></li>
-                <li><span>Window</span><strong>Pre-Fest · Jan 2027</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>View Rules &amp; Register</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>NIRMAN</h3>
+                    <span class="event-index mono-tag">M-02</span>
+                  </div>
+                  <p>
+                    Transform engineering concepts into tangible reality—design, fabricate, and test innovative structures, functional models, or material-driven prototypes on campus.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>IIEST Shibpur Campus</strong></li>
+                    <li><span>Prize Pool</span><strong>TBA · Exciting Prizes</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="NIRMAN">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="nirman">More Info</button>
+                  </div>
+                </div>
 
-            <!-- Event 7: Industrial Workshops & Talks -->
-            <article class="event-card glass reveal-up" data-cat="pre" data-tilt="true">
-              <div class="event-top">
-                <span class="event-tag glass-pill">Symposium · Workshops</span>
-                <span class="event-index mono-tag">07</span>
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">Design &amp; Prototyping</span>
+                    <span class="glass-pill">Offline Challenge</span>
+                  </div>
+                  <p class="modal-desc">
+                    NIRMAN challenges teams to conceptualize, design, and construct functional engineering models or materials-focused solutions under real-world structural, material, and cost constraints.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>01 – 02 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Dept. of Metallurgy &amp; Materials Engg., IIESTS</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — Problem Brief &amp; Blueprint:</strong> Submit initial concept, material selection rationale, and design plan.</li>
+                      <li><strong>Stage 2 — Live Build &amp; Testing Round:</strong> On-site fabrication/assembly followed by performance testing and jury Q&amp;A.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Standard fabrication materials and specifications will be provided as per the official problem statement.</li>
+                      <li>Entries are evaluated on engineering efficiency, structural integrity, innovation, and practicality.</li>
+                      <li>Judges' and coordinators' decisions remain final and binding.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- MAIN 3: Dr. A. K. Seal Memorial Quiz -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Flagship Quiz" data-event-id="ak-seal-quiz" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/ak-seal-quiz.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/ak-seal-quiz.jpg" alt="Dr. A. K. Seal Memorial Quiz Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">⚡</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/ak-seal-quiz.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Alumni Quiz</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>Dr. A. K. Seal Memorial Quiz</h3>
+                    <span class="event-index mono-tag">M-03</span>
+                  </div>
+                  <p>
+                    In loving memory of Prof. Dr. A. K. Seal—powered by distinguished alumni, testing sharp wit, general awareness, and engineering intellect across qualifier and final rounds.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>Alumni Seminar Hall</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="Dr. A. K. Seal Memorial Quiz">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="ak-seal-quiz">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">Alumni Powered</span>
+                    <span class="glass-pill">Prize Worth ₹7,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    An iconic quiz competition honoring one of India's most revered metallurgists and professors, Dr. A. K. Seal. Open to enthusiasts across all streams—test your sharpness in thought-provoking general awareness and science trivia.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>02 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Alumni Seminar Hall, IIEST Shibpur</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — Qualifier Round:</strong> Written preliminary quiz focused on general awareness, science, and sharp reasoning.</li>
+                      <li><strong>Stage 2 — Final Round:</strong> Top qualifying teams battle live on stage where wit and speed decide the champion.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Open to students across all departments and institutions.</li>
+                      <li>Use of mobile phones, smartwatches, or any unfair means is strictly prohibited and results in immediate disqualification.</li>
+                      <li>Quizmaster's decision is final in all rounds.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- MAIN 4: METAPOLISH -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Metallography Lab" data-event-id="metapolish" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/metapolish.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/metapolish.jpg" alt="METAPOLISH Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🧪</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/metapolish.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Lab Precision</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>METAPOLISH</h3>
+                    <span class="event-index mono-tag">M-04</span>
+                  </div>
+                  <p>
+                    Prepare and analyze metal samples through grinding, polishing, etching, and optical microscopy to reveal crisp grain boundaries and phases inside the Physical Metallurgy Lab.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>Physical Metallurgy Lab</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="METAPOLISH">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="metapolish">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">Hands-On Lab</span>
+                    <span class="glass-pill">Prize Worth ₹7,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    METAPOLISH puts true metallographic craftsmanship to the test. Participants prepare and analyze metallic specimens using standard grinding, polishing, etching, and microscopy techniques to reveal grain boundaries and phases.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>01 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>4th Year Classroom &amp; Physical Metallurgy Lab</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — General Metallographic Quiz:</strong> Timed written quiz evaluating fundamentals of metallography and phase diagrams.</li>
+                      <li><strong>Stage 2 — Live Lab Microstructure Round:</strong> Top 10 scorers prepare assigned metal samples and identify their microstructures under the microscope.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Complete the Stage 1 quiz honestly within the stipulated time limit.</li>
+                      <li>Top 10 participants advance to the hands-on lab round.</li>
+                      <li>All consumables and materials required for sample preparation will be provided at the lab.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- MAIN 5: MET-TRICKS -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Industrial Case Study" data-event-id="met-tricks" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/met-tricks.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/met-tricks.jpg" alt="MET-TRICKS Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🏭</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/met-tricks.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Case Challenge</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>MET-TRICKS</h3>
+                    <span class="event-index mono-tag">M-05</span>
+                  </div>
+                  <p>
+                    Tackle real-world industrial and application bottlenecks in modern metallurgy—critically analyze problem statements and pitch practical, high-impact solutions offline.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>Alumni Seminar Hall</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹12,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="MET-TRICKS">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="met-tricks">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">Industrial Problem Solving</span>
+                    <span class="glass-pill">Prize Worth ₹12,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    As modern metallurgy advances rapidly, complex industrial challenges emerge with every breakthrough. MET-TRICKS invites problem-solvers to dissect real-world metallurgical cases and pitch technically and economically viable solutions.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>01 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Alumni Seminar Hall, IIEST Shibpur</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — Abstract Submission:</strong> Select one of the official industrial problem statements and submit your structured abstract before the deadline.</li>
+                      <li><strong>Stage 2 — Offline Presentation Round:</strong> Finalists submit their presentation deck and defend their solution before the industry &amp; faculty panel.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Abstract must strictly address one of the officially released problem statements.</li>
+                      <li>Authenticity and plagiarism checks will be strictly enforced across both abstract and final slides.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- MAIN 6: PRORECRUIT -->
+              <article class="event-card glass reveal-up" data-cat="main" data-subcat="Mock Placement" data-event-id="prorecruit" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/prorecruit.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/prorecruit.jpg" alt="PRORECRUIT Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">💼</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/prorecruit.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Main Event · Mock Placement</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>PRORECRUIT</h3>
+                    <span class="event-index mono-tag">M-06</span>
+                  </div>
+                  <p>
+                    Experience a full-scale mock placement drive across three realistic stages—Online Aptitude &amp; Technical Test, Group Discussion, and One-on-One Panel Interview.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>4th Yr Room &amp; S&amp;T Bldg</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="PRORECRUIT">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="prorecruit">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Main Event</span>
+                    <span class="glass-pill">3-Stage Mock Drive</span>
+                    <span class="glass-pill">Prize Worth ₹7,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    PRORECRUIT simulates a real campus recruitment process so you can sharpen your aptitude, communication, and interview presence while receiving actionable panel feedback and competing for prizes.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>01 &amp; 03 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Stage 1: 4th Year Classroom · Stages 2 &amp; 3: S&amp;T Building</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Stage 1 — Online Assessment:</strong> Tests participants on quantitative aptitude and core technical knowledge.</li>
+                      <li><strong>Stage 2 — Group Discussion:</strong> Shortlisted candidates debate assigned topics in moderated groups.</li>
+                      <li><strong>Stage 3 — One-on-One Interview:</strong> Finalists face a live HR &amp; Technical interview panel.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Participants are expected to dress in appropriate formal/interview attire.</li>
+                      <li>Carry a printed copy of your updated resume to avoid inconvenience during Stages 2 and 3.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- ==================== BROAD CATEGORY 2: PRE-EVENTS ==================== -->
+          <div class="event-group" data-group="pre">
+            <div class="group-heading reveal-up">
+              <span class="group-pill glass-pill mono-tag">BROAD CATEGORY 02</span>
+              <h3>Pre-Events</h3>
+              <p>High-adrenaline online tournaments and build marathons igniting the road to Metallum 8.0.</p>
+            </div>
+
+            <div class="events-grid">
+
+              <!-- PRE 1: Chess -->
+              <article class="event-card glass reveal-up" data-cat="pre" data-subcat="Strategy" data-event-id="chess" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/chess.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/chess.jpg" alt="Chess Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">♟️</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/chess.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Pre-Event · Strategy</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>Chess</h3>
+                    <span class="event-index mono-tag">P-01</span>
+                  </div>
+                  <p>
+                    Where strategy meets nerve on the 64 squares—climb the 60-minute online Arena standings and battle through the Top-8 Knockout to claim the crown.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Venue</span><strong>Online (Lichess / Chess.com)</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹3,500*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="Chess">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="chess">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Pre-Event</span>
+                    <span class="glass-pill">Online Tournament</span>
+                    <span class="glass-pill">Prize Worth ₹3,500*</span>
+                  </div>
+                  <p class="modal-desc">
+                    The Metallum Chess Tournament pits tactical minds against each other in an intense two-stage online battle where every move counts and only the sharpest player survives.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>Jan 2027 (Pre-Fest Window)</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Online Platform</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Round 1 — Arena Qualifier:</strong> 5+2 time control; play as many games as possible within 60 minutes (Win = 2 pts, Draw = 1 pt, Loss = 0 pts).</li>
+                      <li><strong>Round 2 — Top-8 Knockout:</strong> 10+5 time control elimination bracket among the top 8 qualifiers. Last player standing wins!</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Participants must ensure a stable internet connection throughout the rounds.</li>
+                      <li>Any form of engine assistance or cheating is strictly prohibited and leads to permanent ban/disqualification.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- PRE 2: BGMI -->
+              <article class="event-card glass reveal-up" data-cat="pre" data-subcat="Mobile Esports" data-event-id="bgmi" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/bgmi.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/bgmi.jpg" alt="BGMI Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🎯</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/bgmi.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Pre-Event · Mobile Esports</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>BGMI</h3>
+                    <span class="event-index mono-tag">P-02</span>
+                  </div>
+                  <p>
+                    The ultimate mobile battlegrounds stage where top squads drop across 3 maps and 6 high-octane matches—fight for finishes, placement points, and championship glory.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Format</span><strong>Squads · 3 Maps / 6 Matches</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹5,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="BGMI">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="bgmi">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Pre-Event</span>
+                    <span class="glass-pill">Squad Esports</span>
+                    <span class="glass-pill">Prize Worth ₹5,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    The BGMI Tournament at Metallum 8.0 brings together top college squads for thrilling battle royale action, tactical rotations, and clutch endgame showdowns.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>Jan 2027 (Pre-Fest Window)</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Online Custom Rooms</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Tournament Stage:</strong> Multi-match lobby featuring 3 Maps and 6 Matches with cumulative placement and finish scoring.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Players are responsible for their own device and stable internet connectivity.</li>
+                      <li>Points are awarded strictly based on official match placement and finish tallies.</li>
+                      <li>Emulators, GFX tools, third-party scripts, or teaming will cause instant squad disqualification.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- PRE 3: VALORANT -->
+              <article class="event-card glass reveal-up" data-cat="pre" data-subcat="PC Esports" data-event-id="valorant" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/valorant.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/valorant.jpg" alt="VALORANT Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">🎮</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/valorant.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Pre-Event · PC Esports</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>VALORANT</h3>
+                    <span class="event-index mono-tag">P-03</span>
+                  </div>
+                  <p>
+                    5v5 tactical shooter showdown demanding sharp aim, utility coordination, and clutch comms across knockout brackets and grand final maps.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Format</span><strong>5v5 Squad · Knockout</strong></li>
+                    <li><span>Venue</span><strong>Online (Mumbai Server)</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="VALORANT">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="valorant">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Pre-Event</span>
+                    <span class="glass-pill">5v5 Tactical Esports</span>
+                    <span class="glass-pill">Online Bracket</span>
+                  </div>
+                  <p class="modal-desc">
+                    Lock in your agents and enter Metallum 8.0's VALORANT championship. Five-player rosters clash in high-stakes competitive matches where strategy, map control, and precision decide the champions.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>Jan 2027 (Pre-Fest Window)</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Online (Riot Mumbai Server)</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Qualifiers &amp; Knockout Bracket:</strong> Best-of-1 elimination matches with standard map veto.</li>
+                      <li><strong>Semifinals &amp; Grand Final:</strong> Best-of-3 series with tournament mode enabled.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Each team must register 5 main players (plus up to 1 optional substitute) with valid Riot IDs.</li>
+                      <li>Standard competitive rules apply; teams must check into the lobby 15 minutes before match time.</li>
+                      <li>Smurfing, toxic behavior, or third-party cheats lead to immediate disqualification.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+              <!-- PRE 4: M-Code -->
+              <article class="event-card glass reveal-up" data-cat="pre" data-subcat="Hackathon" data-event-id="m-code" data-tilt="true">
+                <!-- EDITABLE POSTER: Drop image at assets/events/m-code.jpg -->
+                <div class="event-poster-wrap">
+                  <img src="assets/events/m-code.jpg" alt="M-Code Poster" class="event-poster-img" loading="lazy" />
+                  <div class="poster-fallback">
+                    <span class="poster-icon" aria-hidden="true">💻</span>
+                    <span class="mono-tag">POSTER SLOT</span>
+                    <small>assets/events/m-code.jpg</small>
+                  </div>
+                  <span class="poster-badge glass-pill">Pre-Event · Hackathon</span>
+                </div>
+
+                <div class="event-body">
+                  <div class="event-top">
+                    <h3>M-Code</h3>
+                    <span class="event-index mono-tag">P-04</span>
+                  </div>
+                  <p>
+                    Metallum × CodeIIEST's flagship coding hackathon—build a working Web, Mobile, or AI/ML app with a clean Git repo and live pitch to the judges panel.
+                  </p>
+                  <ul class="event-specs">
+                    <li><span>Team Size</span><strong>1 – 3 Members</strong></li>
+                    <li><span>Prize Pool</span><strong>Worth ₹7,000*</strong></li>
+                  </ul>
+                  <div class="event-actions">
+                    <a href="#login" class="btn-glass-primary btn-event-register" data-event-register="M-Code">Register</a>
+                    <button type="button" class="btn-glass-ghost btn-event-info" data-event-info="m-code">More Info</button>
+                  </div>
+                </div>
+
+                <!-- EDITABLE FULL EVENT DETAILS -->
+                <template class="event-details-template">
+                  <div class="modal-meta-pills">
+                    <span class="glass-pill">Pre-Event</span>
+                    <span class="glass-pill">Metallum × CodeIIEST</span>
+                    <span class="glass-pill">Prize Worth ₹7,000*</span>
+                  </div>
+                  <p class="modal-desc">
+                    Gear up your coding skills as Metallum and CodeIIEST bring you an exhilarating online hackathon. Tackle real-world engineering and software problem statements to ship a working Web App, Mobile App, or AI/ML prototype.
+                  </p>
+                  <div class="modal-info-grid">
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">DATE (TENTATIVE)</span>
+                      <strong>Late Jan – 01 Feb 2027</strong>
+                    </div>
+                    <div class="modal-info-box glass">
+                      <span class="mono-tag">VENUE</span>
+                      <strong>Online Platform &amp; Google Meet Finals</strong>
+                    </div>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Stages</h4>
+                    <ul>
+                      <li><strong>Qualifier Round (Elimination):</strong> Submit your working project with a well-maintained GitHub repo, live deployed app link, and zipped codebase before the deadline.</li>
+                      <li><strong>Final Round:</strong> Shortlisted teams present their solution with a PPT/PDF demo live to the Judges Panel.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-section">
+                    <h4>Guidelines</h4>
+                    <ul>
+                      <li>Teams may use any stack—software, hardware, or AI/ML frameworks.</li>
+                      <li>All code must be original and built during the hackathon window; pre-existing projects are prohibited.</li>
+                      <li>Open-source libraries are allowed with proper attribution and license compliance.</li>
+                    </ul>
+                  </div>
+                  <div class="modal-coordinator glass">
+                    <span class="mono-tag">EVENT COORDINATOR (EDITABLE)</span>
+                    <strong>[Coordinator Name] · +91 XXXXX XXXXX</strong>
+                  </div>
+                </template>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== OFFICIAL METALLUM T-SHIRT SECTION ==================== -->
+      <section id="tshirt" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">03 // OFFICIAL MERCHANDISE</span>
+          <h2 class="section-title">Get Your <span class="gradient-text">Metallum T-Shirt</span></h2>
+          <p class="section-sub">
+            Wear the legacy of IIEST Shibpur Metallurgy. Scan the UPI QR code or tap Pay Now, select your size, and upload your payment screenshot to lock in your official METALLUM 8.0 tee.
+          </p>
+        </div>
+
+        <div class="merch-layout">
+
+          <!-- Left: Interactive T-Shirt Showcase & Scan-to-Pay Payment Card -->
+          <div class="merch-left-col">
+
+            <!-- T-Shirt Visual Mockup Card (Front / Back Switcher) -->
+            <div class="merch-showcase glass-prism reveal-up" data-tilt="true">
+              <input type="radio" name="tee-view" id="tee-front" class="state-toggle" checked />
+              <input type="radio" name="tee-view" id="tee-back" class="state-toggle" />
+
+              <div class="merch-showcase-top">
+                <span class="slot-badge">EDITION 8.0 MERCH</span>
+                <div class="tee-view-switch glass" role="tablist" aria-label="Switch T-Shirt Front and Back View">
+                  <label for="tee-front" class="tee-view-btn" role="tab">Front</label>
+                  <label for="tee-back" class="tee-view-btn" role="tab">Back</label>
+                </div>
               </div>
-              <div class="event-icon-box glass-prism" aria-hidden="true">🎙️</div>
-              <h3>Frontier Talks &amp; Workshops</h3>
-              <p>
-                Interactive sessions led by metallurgical scientists, plant directors, and computational materials experts covering AI in metallurgy, additive manufacturing, and career roadmaps.
-              </p>
-              <ul class="event-specs">
-                <li><span>Access</span><strong>Certificate Included</strong></li>
-                <li><span>Schedule</span><strong>01 – 03 Feb 2027</strong></li>
-              </ul>
-              <a href="#login" class="btn-glass-ghost btn-card">
-                <span>Reserve Your Seat</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+
+              <!-- EDITABLE T-SHIRT IMAGES: Drop at assets/tshirt-front.png & assets/tshirt-back.png -->
+              <div class="tee-stage">
+                <div class="tee-slide tee-slide-front">
+                  <img src="assets/tshirt-front.png" alt="METALLUM 8.0 Official T-Shirt Front View" class="tee-img" loading="lazy" />
+                  <div class="tee-fallback">
+                    <span class="tee-fallback-icon" aria-hidden="true">👕</span>
+                    <strong>METALLUM 8.0 FRONT MOCKUP</strong>
+                    <small class="mono-tag">Drop image at assets/tshirt-front.png</small>
+                  </div>
+                </div>
+                <div class="tee-slide tee-slide-back">
+                  <img src="assets/tshirt-back.png" alt="METALLUM 8.0 Official T-Shirt Back View" class="tee-img" loading="lazy" />
+                  <div class="tee-fallback">
+                    <span class="tee-fallback-icon" aria-hidden="true">🔥</span>
+                    <strong>METALLUM 8.0 BACK MOCKUP</strong>
+                    <small class="mono-tag">Drop image at assets/tshirt-back.png</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="merch-price-bar">
+                <div>
+                  <span class="mono-tag">LIMITED FEST EDITION</span>
+                  <h3>Official Cotton Tee</h3>
+                </div>
+                <div class="merch-price-tag">
+                  <span>₹</span><strong>339</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 1: Scan to Pay UPI Card (Editable Payment Details) -->
+            <div class="upi-pay-card glass-heavy reveal-up">
+              <div class="upi-card-head">
+                <span class="mono-tag">STEP 01 // SCAN TO PAY</span>
+                <span class="live-chip">₹339 · ANY UPI APP</span>
+              </div>
+
+              <div class="upi-body">
+                <!-- EDITABLE QR CODE: Drop your official UPI QR image at assets/upi-qr.png -->
+                <div class="qr-frame glass">
+                  <img src="assets/upi-qr.png" alt="METALLUM 8.0 T-Shirt UPI Payment QR Code" class="qr-img" loading="lazy" />
+                  <div class="qr-fallback">
+                    <span class="mono-tag">UPI QR CODE</span>
+                    <small>assets/upi-qr.png</small>
+                  </div>
+                </div>
+
+                <!-- EDITABLE UPI ID & PAYEE NAME -->
+                <div class="upi-details">
+                  <p class="upi-hint">Scan QR using GPay, PhonePe, Paytm, or BHIM</p>
+                  <div class="upi-divider"><span>OR PAY VIA UPI ID</span></div>
+
+                  <div class="upi-id-box glass">
+                    <div class="upi-id-text">
+                      <span class="mono-tag">UPI ID</span>
+                      <strong id="tshirt-upi-id">metallum.finance@oksbi</strong>
+                    </div>
+                    <button type="button" class="btn-glass-ghost btn-sm" id="copy-upi-btn" data-copy-target="tshirt-upi-id">Copy</button>
+                  </div>
+
+                  <p class="upi-payee">Account Name: <strong id="tshirt-payee-name">[Finance Coordinator Name]</strong></p>
+
+                  <!-- Mobile UPI Deep Link Button (JS syncs live UPI ID & Amount) -->
+                  <a href="upi://pay?pa=metallum.finance@oksbi&pn=Metallum%208.0&am=339&cu=INR&tn=Metallum%208.0%20TShirt" class="btn-glass-primary full-width" id="upi-pay-now-btn">
+                    <span>Pay Now · ₹339</span>
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
 
           </div>
+
+          <!-- Right: Step 2 Interactive Order Form -->
+          <div class="merch-order-card glass-heavy reveal-up">
+            <div class="order-head">
+              <span class="mono-tag">STEP 02 // CONFIRM YOUR ORDER</span>
+              <h3>T-Shirt Booking Details</h3>
+              <p>Complete your UPI payment of <strong>₹339</strong>, then enter your details and upload the screenshot below.</p>
+            </div>
+
+            <form id="tshirt-order-form" class="tshirt-form" action="#tshirt" method="post" novalidate>
+              <div class="float-field">
+                <input type="text" id="tshirt-name" name="name" placeholder=" " autocomplete="name" required />
+                <label for="tshirt-name">Your Full Name</label>
+              </div>
+
+              <div class="float-field">
+                <input type="tel" id="tshirt-phone" name="phone" placeholder=" " autocomplete="tel" required />
+                <label for="tshirt-phone">Mobile Number (+91)</label>
+              </div>
+
+              <div class="float-field">
+                <input type="text" id="tshirt-roll" name="department" placeholder=" " />
+                <label for="tshirt-roll">College / Department &amp; Year (Optional)</label>
+              </div>
+
+              <!-- Interactive Size Selector + Size Chart Modal Trigger -->
+              <div class="size-selector-block">
+                <div class="size-selector-head">
+                  <span class="mono-tag">SELECT SIZE</span>
+                  <button type="button" class="size-chart-trigger" id="open-size-chart-btn">📏 View Size Chart</button>
+                </div>
+                <div class="size-pills" role="radiogroup" aria-label="Select T-Shirt Size">
+                  <label class="size-pill">
+                    <input type="radio" name="tshirt_size" value="S" />
+                    <span>S</span>
+                  </label>
+                  <label class="size-pill">
+                    <input type="radio" name="tshirt_size" value="M" checked />
+                    <span>M</span>
+                  </label>
+                  <label class="size-pill">
+                    <input type="radio" name="tshirt_size" value="L" />
+                    <span>L</span>
+                  </label>
+                  <label class="size-pill">
+                    <input type="radio" name="tshirt_size" value="XL" />
+                    <span>XL</span>
+                  </label>
+                  <label class="size-pill">
+                    <input type="radio" name="tshirt_size" value="XXL" />
+                    <span>XXL</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Interactive Payment Screenshot Dropzone -->
+              <div class="upload-block">
+                <span class="mono-tag">PAYMENT SCREENSHOT</span>
+                <label for="tshirt-screenshot" class="upload-dropzone glass" id="screenshot-dropzone">
+                  <input type="file" id="tshirt-screenshot" name="payment_screenshot" accept="image/*" required />
+                  <span class="upload-icon" aria-hidden="true">📸</span>
+                  <strong id="upload-status-title">Tap to upload payment screenshot</strong>
+                  <small id="upload-status-sub">PNG, JPG or WEBP · Max 5 MB</small>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-glass-primary btn-lg full-width" id="tshirt-submit-btn">
+                <span>Place T-Shirt Order · ₹339</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </button>
+
+              <p class="pass-note">
+                Tip: Outstation participants booking the ₹799 Accommodation Package receive official merchandise included in their stay pass.
+              </p>
+            </form>
+          </div>
+
         </div>
       </section>
 
       <!-- ==================== ACCOMMODATION SECTION ==================== -->
       <section id="accommodation" class="section-container">
         <div class="section-header reveal-up">
-          <span class="section-kicker mono-tag">03 // YOUR STAY AT METALLUM</span>
+          <span class="section-kicker mono-tag">04 // YOUR STAY AT METALLUM</span>
           <h2 class="section-title">Experience Comfort &amp; <span class="gradient-text">Convenience</span></h2>
           <p class="section-sub">
-            Travelling from outside Howrah or Kolkata? Enjoy a seamless stay inside the IIEST Shibpur campus so you can focus completely on competitions, workshops, and networking.
+            Travelling from outside Howrah or Kolkata? Enjoy a hassle-free stay inside the IIEST Shibpur campus so you can focus completely on competitions, workshops, and networking.
           </p>
         </div>
 
         <div class="stay-grid">
-          <!-- Left: 4 Amenity Floating Tiles -->
           <div class="amenities-grid">
             <article class="amenity-tile glass reveal-up" data-tilt="true">
               <span class="amenity-icon glass-prism" aria-hidden="true">🛏️</span>
@@ -510,7 +1288,6 @@
             </article>
           </div>
 
-          <!-- Right: Holographic Liquid-Glass Pass Card -->
           <aside class="stay-pass-card glass-heavy reveal-up" data-tilt="true">
             <div class="pass-shimmer" aria-hidden="true"></div>
             <div class="pass-header">
@@ -527,7 +1304,7 @@
 
             <ul class="pass-perks">
               <li><span class="check-orb" aria-hidden="true">✓</span>Official Metallum 8.0 Welcome Kit</li>
-              <li><span class="check-orb" aria-hidden="true">✓</span>Free Official Fest Merchandise</li>
+              <li><span class="check-orb" aria-hidden="true">✓</span>Free Official Merchandise Included</li>
               <li><span class="check-orb" aria-hidden="true">✓</span>Campus Meal Coupons Included</li>
               <li><span class="check-orb" aria-hidden="true">✓</span>3 Days / 2 Nights Campus Stay</li>
             </ul>
@@ -544,10 +1321,10 @@
       <!-- ==================== INTERACTIVE LOGIN & SIGN UP PORTAL ==================== -->
       <section id="login" class="section-container">
         <div class="section-header reveal-up">
-          <span class="section-kicker mono-tag">04 // PARTICIPANT ACCESS PORTAL</span>
+          <span class="section-kicker mono-tag">05 // PARTICIPANT ACCESS PORTAL</span>
           <h2 class="section-title">Forge Your <span class="gradient-text">Metallum ID</span></h2>
           <p class="section-sub">
-            Sign in to manage team entries and accommodation passes, or create your Metallum 8.0 participant account in seconds.
+            Sign in with your account or Google to register for Main Events, Pre-Events, and Campus Accommodation in one tap.
           </p>
         </div>
 
@@ -560,17 +1337,17 @@
               <span class="mono-tag">UNIFIED FEST PASSPORT · 2027</span>
             </div>
 
-            <h3>One Account. Every Track, Workshop &amp; Campus Pass.</h3>
+            <h3>One Account. Every Event, Workshop &amp; Stay Pass.</h3>
             <p>
-              Registering gives you a unique digital Metallum ID used across all technical competitions, lab check-ins, certificates, and IIEST Shibpur campus accommodation.
+              Your Metallum ID links all team registrations across Main Events and Pre-Events, digital QR gate check-ins, and verified post-fest certificates.
             </p>
 
             <div class="portal-perks">
               <div class="portal-perk-item glass">
                 <span class="perk-emoji" aria-hidden="true">⚡</span>
                 <div>
-                  <strong>Instant Team Sync</strong>
-                  <span>Add teammates for M-Code, Quiz, and Case Challenges with one code.</span>
+                  <strong>One-Tap Event Registration</strong>
+                  <span>Join M-Code, MET-TRICKS, PRORECRUIT, and Esports squads seamlessly.</span>
                 </div>
               </div>
               <div class="portal-perk-item glass">
@@ -590,9 +1367,8 @@
             </div>
           </div>
 
-          <!-- Right: Interactive Pure-CSS Animated Login / Sign Up Glass Console -->
+          <!-- Right: Interactive Animated Login / Sign Up Glass Console -->
           <div class="auth-console glass-heavy reveal-up">
-            <!-- Pure-CSS Mode Toggle Radios -->
             <input type="radio" name="auth-mode" id="mode-login" class="state-toggle" checked />
             <input type="radio" name="auth-mode" id="mode-signup" class="state-toggle" />
 
@@ -625,13 +1401,11 @@
                   <div class="float-field">
                     <input type="email" id="login-email" name="email" placeholder=" " autocomplete="email" required />
                     <label for="login-email">Email Address or Metallum ID</label>
-                    <span class="field-accent" aria-hidden="true"></span>
                   </div>
 
                   <div class="float-field">
                     <input type="password" id="login-password" name="password" placeholder=" " autocomplete="current-password" required />
                     <label for="login-password">Password</label>
-                    <span class="field-accent" aria-hidden="true"></span>
                   </div>
 
                   <div class="auth-options-row">
@@ -650,16 +1424,16 @@
 
                   <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
 
-                  <div class="oauth-row">
-                    <button type="button" class="btn-glass-ghost oauth-btn" data-provider="google">
-                      <span class="oauth-badge" aria-hidden="true">G</span>
-                      <span>Google</span>
-                    </button>
-                    <button type="button" class="btn-glass-ghost oauth-btn" data-provider="iiest">
-                      <span class="oauth-badge" aria-hidden="true">🏛</span>
-                      <span>IIEST Mail</span>
-                    </button>
-                  </div>
+                  <!-- Single Full-Width Official Google Sign-In Button -->
+                  <button type="button" class="btn-glass-ghost btn-google-auth full-width" id="google-signin-btn" data-provider="google">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path fill="#EA4335" d="M12 5.04c1.64 0 3.12.56 4.28 1.67l3.21-3.21C17.55 1.69 14.99.6 12 .6 7.36.6 3.35 3.26 1.4 7.14l3.75 2.91C6.05 7.21 8.78 5.04 12 5.04z"/>
+                      <path fill="#4285F4" d="M23.49 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.44c-.28 1.5-1.13 2.77-2.4 3.63l3.7 2.87c2.16-1.99 3.75-4.93 3.75-8.71z"/>
+                      <path fill="#FBBC05" d="M5.15 14.05A7.01 7.01 0 0 1 4.78 12c0-.72.13-1.41.37-2.05L1.4 7.04A11.38 11.38 0 0 0 .6 12c0 1.84.44 3.58 1.22 5.12l3.33-3.07z"/>
+                      <path fill="#34A853" d="M12 23.4c3.24 0 5.96-1.07 7.95-2.91l-3.7-2.87c-1.07.72-2.45 1.15-4.25 1.15-3.22 0-5.95-2.17-6.85-5.08L1.82 16.76C3.78 20.69 7.6 23.4 12 23.4z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                  </button>
 
                   <p class="auth-switch-prompt">
                     New to Metallum 8.0?
@@ -672,36 +1446,30 @@
                   <div class="float-field">
                     <input type="text" id="signup-name" name="fullname" placeholder=" " autocomplete="name" required />
                     <label for="signup-name">Full Name</label>
-                    <span class="field-accent" aria-hidden="true"></span>
                   </div>
 
                   <div class="field-pair">
                     <div class="float-field">
                       <input type="email" id="signup-email" name="email" placeholder=" " autocomplete="email" required />
                       <label for="signup-email">Email Address</label>
-                      <span class="field-accent" aria-hidden="true"></span>
                     </div>
 
                     <div class="float-field">
                       <input type="tel" id="signup-phone" name="phone" placeholder=" " autocomplete="tel" required />
                       <label for="signup-phone">Phone Number</label>
-                      <span class="field-accent" aria-hidden="true"></span>
                     </div>
                   </div>
 
                   <div class="float-field">
                     <input type="text" id="signup-college" name="college" placeholder=" " autocomplete="organization" required />
                     <label for="signup-college">College / Institution &amp; Department</label>
-                    <span class="field-accent" aria-hidden="true"></span>
                   </div>
 
                   <div class="float-field">
                     <input type="password" id="signup-password" name="password" placeholder=" " autocomplete="new-password" required />
                     <label for="signup-password">Create Password</label>
-                    <span class="field-accent" aria-hidden="true"></span>
                   </div>
 
-                  <!-- Interactive Bouncy Role Selector -->
                   <div class="role-selector" role="radiogroup" aria-label="Select participant category">
                     <span class="role-caption mono-tag">PARTICIPANT TYPE</span>
                     <div class="role-pills">
@@ -725,6 +1493,18 @@
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
                   </button>
 
+                  <div class="auth-divider"><span>OR SIGN UP FASTER</span></div>
+
+                  <button type="button" class="btn-glass-ghost btn-google-auth full-width" data-provider="google">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path fill="#EA4335" d="M12 5.04c1.64 0 3.12.56 4.28 1.67l3.21-3.21C17.55 1.69 14.99.6 12 .6 7.36.6 3.35 3.26 1.4 7.14l3.75 2.91C6.05 7.21 8.78 5.04 12 5.04z"/>
+                      <path fill="#4285F4" d="M23.49 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.44c-.28 1.5-1.13 2.77-2.4 3.63l3.7 2.87c2.16-1.99 3.75-4.93 3.75-8.71z"/>
+                      <path fill="#FBBC05" d="M5.15 14.05A7.01 7.01 0 0 1 4.78 12c0-.72.13-1.41.37-2.05L1.4 7.04A11.38 11.38 0 0 0 .6 12c0 1.84.44 3.58 1.22 5.12l3.33-3.07z"/>
+                      <path fill="#34A853" d="M12 23.4c3.24 0 5.96-1.07 7.95-2.91l-3.7-2.87c-1.07.72-2.45 1.15-4.25 1.15-3.22 0-5.95-2.17-6.85-5.08L1.82 16.76C3.78 20.69 7.6 23.4 12 23.4z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                  </button>
+
                   <p class="auth-switch-prompt">
                     Already have a Metallum ID?
                     <label for="mode-login" class="inline-switch-trigger">← Back to Log In</label>
@@ -741,7 +1521,7 @@
       <!-- ==================== SPONSORS SECTION ==================== -->
       <section id="sponsors" class="section-container">
         <div class="section-header reveal-up">
-          <span class="section-kicker mono-tag">05 // INDUSTRY ALLIANCES</span>
+          <span class="section-kicker mono-tag">06 // INDUSTRY ALLIANCES</span>
           <h2 class="section-title">Sponsors &amp; <span class="gradient-text">Partners</span></h2>
           <p class="section-sub">
             Backed by metallurgical trailblazers, industrial leaders, and academic institutions powering India's next wave of materials engineers.
@@ -749,7 +1529,6 @@
         </div>
 
         <div class="sponsors-stage">
-          <!-- Tier 1: Title Partner -->
           <div class="sponsor-tier reveal-up">
             <span class="tier-label mono-tag">TITLE PARTNER</span>
             <div class="sponsor-row tier-title">
@@ -760,23 +1539,15 @@
             </div>
           </div>
 
-          <!-- Tier 2: Powered By / Gold -->
           <div class="sponsor-tier reveal-up">
             <span class="tier-label mono-tag">POWERED BY &amp; GOLD PARTNERS</span>
             <div class="sponsor-row tier-gold">
-              <div class="sponsor-capsule glass">
-                <span class="placeholder-logo">GOLD PARTNER 01</span>
-              </div>
-              <div class="sponsor-capsule glass">
-                <span class="placeholder-logo">GOLD PARTNER 02</span>
-              </div>
-              <div class="sponsor-capsule glass">
-                <span class="placeholder-logo">GOLD PARTNER 03</span>
-              </div>
+              <div class="sponsor-capsule glass"><span class="placeholder-logo">GOLD PARTNER 01</span></div>
+              <div class="sponsor-capsule glass"><span class="placeholder-logo">GOLD PARTNER 02</span></div>
+              <div class="sponsor-capsule glass"><span class="placeholder-logo">GOLD PARTNER 03</span></div>
             </div>
           </div>
 
-          <!-- Tier 3: Industry & Ecosystem -->
           <div class="sponsor-tier reveal-up">
             <span class="tier-label mono-tag">ECOSYSTEM &amp; TECHNICAL PARTNERS</span>
             <div class="sponsor-row tier-silver">
@@ -787,7 +1558,6 @@
             </div>
           </div>
 
-          <!-- Become a Sponsor Callout -->
           <div class="sponsor-cta-bar glass-prism reveal-up">
             <div>
               <h3>Partner with METALLUM 8.0</h3>
@@ -798,55 +1568,504 @@
         </div>
       </section>
 
-      <!-- ==================== TEAM SECTION ==================== -->
+      <!-- ==================== ORGANISING TEAM SECTION (EXACT PREVIOUS CATEGORIES & POSITIONS) ==================== -->
       <section id="team" class="section-container">
         <div class="section-header reveal-up">
-          <span class="section-kicker mono-tag">06 // THE ARCHITECTS</span>
+          <span class="section-kicker mono-tag">07 // THE ARCHITECTS OF METALLUM 8.0</span>
           <h2 class="section-title">Organising <span class="gradient-text">Team</span></h2>
           <p class="section-sub">
-            Driven by the Society of Student Metallurgists (SSM) — core leads, technical architects, designers, and hospitality coordinators crafting Metallum 8.0.
+            Structured across <strong>Head</strong>, <strong>Assistant</strong>, and <strong>Associate</strong> tiers under the Society of Student Metallurgists (SSM), IIEST Shibpur.
           </p>
         </div>
 
-        <div class="team-grid">
-          <article class="team-card glass reveal-up" data-tilt="true">
-            <div class="avatar-ring glass-prism" aria-hidden="true"><span>FC</span></div>
-            <h3>Fest Convener</h3>
-            <p class="team-role">Core Leadership · SSM</p>
-            <span class="team-wing glass-pill">Overall Operations</span>
-          </article>
+        <!--
+          EDITING GUIDE FOR TEAM MEMBERS:
+          1. Replace "[Member Name]" with the actual person's name.
+          2. Drop their photo into assets/team/<filename>.jpg (or update src="...").
+          3. Duplicate any <article class="team-card"> block if a wing has multiple members (e.g., 2–4 members).
+        -->
+        <div class="team-deck">
+          <input type="radio" name="team-filter" id="team-all" class="state-toggle" checked />
+          <input type="radio" name="team-filter" id="team-head" class="state-toggle" />
+          <input type="radio" name="team-filter" id="team-assistant" class="state-toggle" />
+          <input type="radio" name="team-filter" id="team-associate" class="state-toggle" />
 
-          <article class="team-card glass reveal-up" data-tilt="true">
-            <div class="avatar-ring glass-prism" aria-hidden="true"><span>TW</span></div>
-            <h3>Web &amp; Tech Lead</h3>
-            <p class="team-role">Digital Architecture</p>
-            <span class="team-wing glass-pill">Web &amp; Technical</span>
-          </article>
+          <div class="filter-bar glass-heavy reveal-up" role="tablist" aria-label="Filter Organising Team by Tier">
+            <label for="team-all" class="filter-chip" role="tab">All Tiers</label>
+            <label for="team-head" class="filter-chip" role="tab">Head</label>
+            <label for="team-assistant" class="filter-chip" role="tab">Assistant</label>
+            <label for="team-associate" class="filter-chip" role="tab">Associate</label>
+          </div>
 
-          <article class="team-card glass reveal-up" data-tilt="true">
-            <div class="avatar-ring glass-prism" aria-hidden="true"><span>DP</span></div>
-            <h3>Design &amp; Production</h3>
-            <p class="team-role">Visuals &amp; Stagecraft</p>
-            <span class="team-wing glass-pill">Design &amp; Decor</span>
-          </article>
+          <!-- ==================== TIER 1: HEAD ==================== -->
+          <div class="team-tier-group" data-tier="head">
+            <div class="tier-heading reveal-up">
+              <span class="group-pill glass-pill mono-tag">TIER 01</span>
+              <h3>Head</h3>
+            </div>
 
-          <article class="team-card glass reveal-up" data-tilt="true">
-            <div class="avatar-ring glass-prism" aria-hidden="true"><span>SP</span></div>
-            <h3>Sponsorship &amp; PR</h3>
-            <p class="team-role">Industry Outreach</p>
-            <span class="team-wing glass-pill">Corporate Relations</span>
-          </article>
+            <div class="team-grid">
+              <!-- Head: Main Coordinator (Duplicate for 2nd Main Coordinator) -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-main-coordinator.jpg" alt="Main Coordinator" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">MC</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Main Coordinator</p>
+              </article>
+
+              <!-- Head: Student Convener -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-student-convener.jpg" alt="Student Convener" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">SC</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Student Convener</p>
+              </article>
+
+              <!-- Head: Finance -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-finance.jpg" alt="Finance Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">FN</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Finance</p>
+              </article>
+
+              <!-- Head: Sponsorship -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-sponsorship.jpg" alt="Sponsorship Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">SP</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Sponsorship</p>
+              </article>
+
+              <!-- Head: Event Management -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-event-management.jpg" alt="Event Management Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">EM</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Event Management</p>
+              </article>
+
+              <!-- Head: Design, Production and Decoration -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-design.jpg" alt="Design, Production and Decoration Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">DP</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Design, Production and Decoration</p>
+              </article>
+
+              <!-- Head: Web Development -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-web.jpg" alt="Web Development Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">WD</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Web Development</p>
+              </article>
+
+              <!-- Head: Alumni Relation and Collection -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-alumni.jpg" alt="Alumni Relation and Collection Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">AR</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Alumni Relation and Collection</p>
+              </article>
+
+              <!-- Head: Cultural -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/head-cultural.jpg" alt="Cultural Head" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">CL</span>
+                </div>
+                <span class="tier-chip mono-tag">HEAD</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Cultural</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- ==================== TIER 2: ASSISTANT ==================== -->
+          <div class="team-tier-group" data-tier="assistant">
+            <div class="tier-heading reveal-up">
+              <span class="group-pill glass-pill mono-tag">TIER 02</span>
+              <h3>Assistant</h3>
+            </div>
+
+            <div class="team-grid">
+              <!-- Assistant: Joint Coordinator -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-joint-coordinator.jpg" alt="Joint Coordinator" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">JC</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Joint Coordinator</p>
+              </article>
+
+              <!-- Assistant: Finance -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-finance.jpg" alt="Finance Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">FN</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Finance</p>
+              </article>
+
+              <!-- Assistant: Sponsorship -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-sponsorship.jpg" alt="Sponsorship Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">SP</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Sponsorship</p>
+              </article>
+
+              <!-- Assistant: Event Management -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-event-management.jpg" alt="Event Management Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">EM</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Event Management</p>
+              </article>
+
+              <!-- Assistant: Publicity -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-publicity.jpg" alt="Publicity Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">PB</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Publicity</p>
+              </article>
+
+              <!-- Assistant: Design, Production and Decoration -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-design.jpg" alt="Design, Production and Decoration Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">DP</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Design, Production and Decoration</p>
+              </article>
+
+              <!-- Assistant: Web Development -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-web.jpg" alt="Web Development Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">WD</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Web Development</p>
+              </article>
+
+              <!-- Assistant: Alumni Relation and Collection -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-alumni.jpg" alt="Alumni Relation and Collection Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">AR</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Alumni Relation and Collection</p>
+              </article>
+
+              <!-- Assistant: Photography and Videography -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-photography.jpg" alt="Photography and Videography Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">PV</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Photography and Videography</p>
+              </article>
+
+              <!-- Assistant: Cultural -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/asst-cultural.jpg" alt="Cultural Assistant" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">CL</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSISTANT</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Cultural</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- ==================== TIER 3: ASSOCIATE ==================== -->
+          <div class="team-tier-group" data-tier="associate">
+            <div class="tier-heading reveal-up">
+              <span class="group-pill glass-pill mono-tag">TIER 03</span>
+              <h3>Associate</h3>
+            </div>
+
+            <div class="team-grid">
+              <!-- Associate: Sponsorship -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-sponsorship.jpg" alt="Sponsorship Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">SP</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Sponsorship</p>
+              </article>
+
+              <!-- Associate: Event Management -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-event-management.jpg" alt="Event Management Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">EM</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Event Management</p>
+              </article>
+
+              <!-- Associate: Publicity -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-publicity.jpg" alt="Publicity Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">PB</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Publicity</p>
+              </article>
+
+              <!-- Associate: Design, Production and Decoration -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-design.jpg" alt="Design, Production and Decoration Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">DP</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Design, Production and Decoration</p>
+              </article>
+
+              <!-- Associate: Content -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-content.jpg" alt="Content Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">CT</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Content</p>
+              </article>
+
+              <!-- Associate: Web Development -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-web.jpg" alt="Web Development Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">WD</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Web Development</p>
+              </article>
+
+              <!-- Associate: Alumni Relation and Collection -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-alumni.jpg" alt="Alumni Relation and Collection Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">AR</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Alumni Relation and Collection</p>
+              </article>
+
+              <!-- Associate: Refreshment and Volunteer -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-refreshment.jpg" alt="Refreshment and Volunteer Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">RV</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Refreshment and Volunteer</p>
+              </article>
+
+              <!-- Associate: Photography and Videography -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-photography.jpg" alt="Photography and Videography Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">PV</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Photography and Videography</p>
+              </article>
+
+              <!-- Associate: Cultural -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-cultural.jpg" alt="Cultural Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">CL</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Cultural</p>
+              </article>
+
+              <!-- Associate: Travel and Logistics -->
+              <article class="team-card glass reveal-up" data-tilt="true">
+                <div class="member-photo-wrap glass-prism">
+                  <img src="assets/team/assoc-travel.jpg" alt="Travel and Logistics Associate" class="member-photo" loading="lazy" />
+                  <span class="member-initials" aria-hidden="true">TL</span>
+                </div>
+                <span class="tier-chip mono-tag">ASSOCIATE</span>
+                <h4>[Member Name]</h4>
+                <p class="team-role">Travel and Logistics</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACT & CAMPUS LOCATION MAP SECTION ==================== -->
+      <section id="contact" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">08 // REACH OUT &amp; VISIT CAMPUS</span>
+          <h2 class="section-title">Contact &amp; <span class="gradient-text">Location</span></h2>
+          <p class="section-sub">
+            Have questions about events, sponsorships, T-shirts, or accommodation? Reach our organising desk or navigate directly to IIEST Shibpur.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+
+          <!-- Left: Editable Coordinator Contacts & Transit Info -->
+          <div class="contact-info-stack">
+
+            <!-- EDITABLE CONTACT DETAILS CARD -->
+            <div class="contact-card glass-heavy reveal-up">
+              <span class="mono-tag card-badge">ORGANISING DESK (EDITABLE)</span>
+              <h3>Direct Contacts</h3>
+
+              <div class="contact-people-list">
+                <div class="contact-person glass">
+                  <div>
+                    <strong>[Main Coordinator Name]</strong>
+                    <span class="contact-role">Main Coordinator · Metallum 8.0</span>
+                  </div>
+                  <div class="contact-links">
+                    <a href="tel:+910000000000">+91 00000 00000</a>
+                    <a href="mailto:coordinator1@metallum.in">coordinator1@metallum.in</a>
+                  </div>
+                </div>
+
+                <div class="contact-person glass">
+                  <div>
+                    <strong>[Student Convener Name]</strong>
+                    <span class="contact-role">Student Convener · SSM</span>
+                  </div>
+                  <div class="contact-links">
+                    <a href="tel:+910000000000">+91 00000 00000</a>
+                    <a href="mailto:convener@metallum.in">convener@metallum.in</a>
+                  </div>
+                </div>
+
+                <div class="contact-person glass">
+                  <div>
+                    <strong>[Sponsorship / PR Lead Name]</strong>
+                    <span class="contact-role">Sponsorship &amp; Hospitality</span>
+                  </div>
+                  <div class="contact-links">
+                    <a href="tel:+910000000000">+91 00000 00000</a>
+                    <a href="mailto:ssm.iiests@gmail.com">ssm.iiests@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- How to Reach IIEST Shibpur -->
+            <div class="transit-card glass reveal-up">
+              <span class="mono-tag card-badge">HOW TO REACH IIEST SHIBPUR</span>
+              <ul class="transit-list">
+                <li><span>✈️ Nearest Airport</span><strong>NSCBI Airport, Kolkata (28.5 km)</strong></li>
+                <li><span>🚆 Major Railhead</span><strong>Howrah Junction (6 km)</strong></li>
+                <li><span>🚉 Local Station</span><strong>Shalimar Railway Station (1.6 km)</strong></li>
+                <li><span>🚌 Bus Stand</span><strong>Botanical Garden Bus Stand (900 m)</strong></li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Right: Interactive Embedded Google Map of IIEST Shibpur -->
+          <div class="map-card glass-heavy reveal-up">
+            <div class="map-card-head">
+              <div>
+                <span class="mono-tag card-badge">CAMPUS MAP</span>
+                <h3>IIEST Shibpur, Howrah</h3>
+              </div>
+              <a href="https://maps.google.com/?q=Indian+Institute+of+Engineering+Science+and+Technology+Shibpur+Howrah" target="_blank" rel="noopener noreferrer" class="btn-glass-ghost btn-sm">
+                <span>Open in Maps ↗</span>
+              </a>
+            </div>
+
+            <div class="map-frame-wrap glass">
+              <iframe
+                title="IIEST Shibpur Campus Map"
+                src="https://www.google.com/maps?q=Indian+Institute+of+Engineering+Science+and+Technology,+Shibpur,+Howrah&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <address class="map-address">
+              Department of Metallurgy &amp; Materials Engineering, IIEST Shibpur, P.O. Botanic Garden, Howrah, West Bengal – 711103, India
+            </address>
+          </div>
+
         </div>
       </section>
 
     </main>
 
-    <!-- ==================== CONTACT & FLOATING GLASS FOOTER ==================== -->
-    <footer id="contact" class="footer-wrapper section-container" role="contentinfo">
+    <!-- ==================== FLOATING GLASS FOOTER ==================== -->
+    <footer class="footer-wrapper section-container" role="contentinfo">
       <div class="footer-dock glass-heavy reveal-up">
         <div class="footer-grid">
 
-          <!-- Brand Column -->
+          <!-- Brand Column & Official Social Media SVG Logos -->
           <div class="footer-brand">
             <a href="#home" class="brand">
               <span class="brand-crest" aria-hidden="true"><span class="crest-core"></span></span>
@@ -858,11 +2077,36 @@
             <p>
               The Annual Technical Fest of the Department of Metallurgy and Materials Engineering, IIEST Shibpur—where innovation meets industry, culture, and competition.
             </p>
-            <div class="social-row" aria-label="Social Media Links">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="Instagram">IG</a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="Facebook">FB</a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="YouTube">YT</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="LinkedIn">IN</a>
+
+            <!-- EDITABLE SOCIAL LINKS: Update href URLs with your official handles -->
+            <div class="social-row" aria-label="Connect With Us">
+              <a href="https://www.instagram.com/metallum.iiests/" target="_blank" rel="noopener noreferrer" class="social-orb social-ig glass" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" ry="5.2" fill="none" stroke="currentColor" stroke-width="2.1"/>
+                  <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.1"/>
+                  <circle cx="17.5" cy="6.6" r="1.25" fill="currentColor"/>
+                </svg>
+              </a>
+
+              <a href="https://www.facebook.com/ssmiiests" target="_blank" rel="noopener noreferrer" class="social-orb social-fb glass" aria-label="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                </svg>
+              </a>
+
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-orb social-yt glass" aria-label="YouTube" title="YouTube">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-orb social-in glass" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <circle cx="4.5" cy="5.5" r="2.1"/>
+                  <rect x="2.7" y="9.5" width="3.6" height="11.5" rx="0.6"/>
+                  <path d="M9.5 9.5h3.4v1.6h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.38 4.3 5.48V21h-3.6v-5.55c0-1.32-.03-3.02-1.85-3.02-1.85 0-2.13 1.44-2.13 2.93V21H9.5V9.5z"/>
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -872,15 +2116,16 @@
             <ul>
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About Metallum</a></li>
-              <li><a href="#events">Events &amp; Tracks</a></li>
+              <li><a href="#events">Events &amp; Pre-Events</a></li>
+              <li><a href="#tshirt">Metallum T-Shirt</a></li>
               <li><a href="#accommodation">Accommodation</a></li>
-              <li><a href="#login">Login / Sign Up</a></li>
               <li><a href="#sponsors">Sponsors</a></li>
               <li><a href="#team">Our Team</a></li>
+              <li><a href="#contact">Contact &amp; Map</a></li>
             </ul>
           </div>
 
-          <!-- Location & Direct Contact -->
+          <!-- Location & Editable Official Email -->
           <div class="footer-col">
             <h4 class="mono-tag">LOCATION</h4>
             <address class="footer-address">
@@ -888,8 +2133,8 @@
               IIEST Shibpur, P.O. Botanic Garden<br />
               Howrah, West Bengal – 711103, India
             </address>
-            <a href="mailto:metallum@iiests.ac.in" class="contact-pill glass-pill">
-              <span>✉ Contact Organising Desk</span>
+            <a href="mailto:ssm.iiests@gmail.com" class="contact-pill glass-pill">
+              <span>✉ ssm.iiests@gmail.com</span>
             </a>
           </div>
 
@@ -897,11 +2142,78 @@
 
         <div class="footer-bottom">
           <span>© 2027 Metallum 8.0, IIEST Shibpur — All Rights Reserved.</span>
-          <span class="mono-tag">CRAFTED BY SSM · METALLUM WEB TEAM</span>
+          <span class="mono-tag">SOCIETY OF STUDENT METALLURGISTS · IIESTS</span>
         </div>
       </div>
     </footer>
 
   </div><!-- /.site-shell -->
+
+  <!-- ==================== MODAL 1: EVENT MORE INFO POPUP ==================== -->
+  <div class="glass-modal-backdrop" id="event-info-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
+    <div class="glass-modal-card glass-heavy">
+      <div class="modal-top-bar">
+        <div>
+          <span class="mono-tag modal-kicker" id="event-modal-kicker">EVENT DETAILS</span>
+          <h3 id="event-modal-title">Event Title</h3>
+        </div>
+        <button type="button" class="modal-close-btn glass" data-close-modal="event-info-modal" aria-label="Close event details">✕</button>
+      </div>
+
+      <div class="modal-scroll-body" id="event-modal-body">
+        <!-- Populated dynamically by script.js from the event card's <template> -->
+      </div>
+
+      <div class="modal-footer-bar">
+        <button type="button" class="btn-glass-ghost" data-close-modal="event-info-modal">Close</button>
+        <a href="#login" class="btn-glass-primary" id="event-modal-register-btn">
+          <span>Register Now</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: T-SHIRT SIZE CHART POPUP ==================== -->
+  <div class="glass-modal-backdrop" id="size-chart-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title" hidden>
+    <div class="glass-modal-card glass-heavy size-modal-card">
+      <div class="modal-top-bar">
+        <div>
+          <span class="mono-tag modal-kicker">METALLUM 8.0 MERCH</span>
+          <h3 id="size-modal-title">T-Shirt Size Chart (Inches)</h3>
+        </div>
+        <button type="button" class="modal-close-btn glass" data-close-modal="size-chart-modal" aria-label="Close size chart">✕</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="size-table-wrap glass">
+          <table class="size-chart-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest (in)</th>
+                <th>Length (in)</th>
+                <th>Shoulder (in)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>S</strong></td><td>38"</td><td>26"</td><td>16.5"</td></tr>
+              <tr><td><strong>M</strong></td><td>40"</td><td>27"</td><td>17.5"</td></tr>
+              <tr><td><strong>L</strong></td><td>42"</td><td>28"</td><td>18.5"</td></tr>
+              <tr><td><strong>XL</strong></td><td>44"</td><td>29"</td><td>19.5"</td></tr>
+              <tr><td><strong>XXL</strong></td><td>46"</td><td>30"</td><td>20.5"</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pass-note">Standard unisex regular fit · +/- 0.5 inch tolerance. Update values here once your final vendor size chart arrives.</p>
+      </div>
+
+      <div class="modal-footer-bar">
+        <button type="button" class="btn-glass-primary full-width" data-close-modal="size-chart-modal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>

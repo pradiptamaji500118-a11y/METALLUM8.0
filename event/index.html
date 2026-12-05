@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="METALLUM 8.0 (2027) — Event Details, Stages, Guidelines & Registration Portal · IIEST Shibpur." />
+  <title>Event Details | METALLUM 8.0 · IIEST Shibpur</title>
+
+  <!-- Fonts: Syne (Display), Plus Jakarta Sans (UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inherits Main Design System + Dedicated Event Page Styles -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./event.css" />
+</head>
+<body>
+  <!-- Pure-CSS Global State Toggles (Synced with main site localStorage) -->
+  <input type="checkbox" id="theme-switch" class="state-toggle" aria-label="Toggle Light and Dark Mode" />
+  <input type="checkbox" id="nav-toggle" class="state-toggle" aria-label="Toggle Mobile Navigation Menu" />
+
+  <!-- Dual-Layer Sweeping Theme Wave -->
+  <div class="bg-base-dark" aria-hidden="true"></div>
+  <div class="theme-wave-rim" aria-hidden="true"></div>
+  <div class="theme-wave" aria-hidden="true"></div>
+
+  <!-- Floating Ambient Molten Glass Orbs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <span class="molten-orb orb-1"></span>
+    <span class="molten-orb orb-2"></span>
+    <span class="molten-orb orb-3"></span>
+    <span class="lattice-grid"></span>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== MAIN EVENT SHELL ==================== -->
+  <div class="site-shell event-page-shell">
+
+    <!-- FLOATING LIQUID GLASS NAVBAR -->
+    <header class="nav-dock" role="banner">
+      <div class="nav-capsule glass-heavy">
+        <a href="../index.html#events" class="brand" aria-label="Back to METALLUM 8.0 Events">
+          <span class="brand-crest" aria-hidden="true">
+            <span class="crest-core"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>METALLUM</strong>
+            <small>8.0 · EVENTS</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Event Page Navigation">
+          <a href="../index.html" class="nav-pill">Home</a>
+          <a href="../index.html#events" class="nav-pill">All Events</a>
+          <a href="#event-details" class="nav-pill">Details</a>
+          <a href="#stages-section" class="nav-pill">Stages &amp; Rules</a>
+          <a href="#register-section" class="nav-pill">Register</a>
+          <a href="#coordinators-section" class="nav-pill">Contacts</a>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Orbital Theme Switch -->
+          <label for="theme-switch" class="theme-orb-toggle" title="Switch Atmosphere">
+            <span class="toggle-track">
+              <span class="track-icon icon-moon" aria-hidden="true">✦</span>
+              <span class="track-icon icon-sun" aria-hidden="true">☀</span>
+              <span class="toggle-knob"></span>
+            </span>
+          </label>
+
+          <!-- Pinned Login / Active User Pill -->
+          <a href="../index.html#login" class="btn-glass-primary btn-sm nav-login-btn" id="event-nav-login">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>Login</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <label for="nav-toggle" class="hamburger-btn glass" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mobile Glass Drawer -->
+      <div class="mobile-drawer glass-heavy" aria-label="Mobile Navigation">
+        <div class="drawer-links">
+          <a href="../index.html" class="drawer-link" data-close-drawer="true"><span>01</span>Back to Main Home</a>
+          <a href="../index.html#events" class="drawer-link" data-close-drawer="true"><span>02</span>All Events Overview</a>
+          <a href="#event-details" class="drawer-link" data-close-drawer="true"><span>03</span>Event Overview</a>
+          <a href="#stages-section" class="drawer-link" data-close-drawer="true"><span>04</span>Stages &amp; Guidelines</a>
+          <a href="#register-section" class="drawer-link" data-close-drawer="true"><span>05</span>Event Registration</a>
+          <a href="#coordinators-section" class="drawer-link" data-close-drawer="true"><span>06</span>Event Coordinators</a>
+          <a href="../index.html#tshirt" class="drawer-link" data-close-drawer="true"><span>07</span>Metallum T-Shirt</a>
+          <a href="../index.html#accommodation" class="drawer-link" data-close-drawer="true"><span>08</span>Accommodation</a>
+        </div>
+        <div class="drawer-footer">
+          <label for="nav-toggle" class="drawer-close-hint">Tap any section or ✕ above to close</label>
+        </div>
+      </div>
+    </header>
+
+    <main id="event-main">
+
+      <!-- ==================== BREADCRUMB & QUICK EVENT SWITCHER ==================== -->
+      <section class="section-container event-switcher-wrap">
+        <div class="event-top-nav">
+          <a href="../index.html#events" class="back-pill glass-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>Back to All Events</span>
+          </a>
+          <span class="mono-tag switcher-hint">SWITCH EVENT INSTANTLY</span>
+        </div>
+
+        <!-- Grouped Switcher: Main Events & Pre-Events -->
+        <div class="event-switcher-dock glass-heavy" aria-label="Switch between METALLUM 8.0 Events">
+          <div class="switcher-group">
+            <span class="switcher-group-label mono-tag">MAIN EVENTS</span>
+            <div class="switcher-pills" id="switcher-main-list"></div>
+          </div>
+          <div class="switcher-divider" aria-hidden="true"></div>
+          <div class="switcher-group">
+            <span class="switcher-group-label mono-tag">PRE-EVENTS</span>
+            <div class="switcher-pills" id="switcher-pre-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== EVENT HERO & POSTER SHOWCASE ==================== -->
+      <section id="event-details" class="section-container event-hero-section">
+        <div class="event-hero-grid">
+
+          <!-- Left: Editable Event Poster Frame -->
+          <div class="event-poster-stage glass-heavy" data-tilt="true">
+            <div class="event-poster-canvas">
+              <img id="ev-poster-img" src="" alt="Event Poster" class="event-hero-poster-img" />
+              <div class="event-poster-fallback" id="ev-poster-fallback">
+                <span class="ev-fallback-icon" id="ev-fallback-icon" aria-hidden="true">🔬</span>
+                <span class="mono-tag">OFFICIAL POSTER SLOT</span>
+                <strong id="ev-fallback-title">METALLOSCAPE</strong>
+                <small id="ev-fallback-path">assets/events/metalloscape.jpg</small>
+              </div>
+              <span class="poster-code-badge glass-pill mono-tag" id="ev-code-badge">M-01</span>
+            </div>
+
+            <div class="poster-bottom-strip">
+              <div>
+                <span class="mono-tag">PRIZE POOL</span>
+                <strong class="prize-highlight" id="ev-prize-banner">Worth ₹7,000*</strong>
+              </div>
+              <span class="live-chip" id="ev-status-chip">REGISTRATIONS OPEN</span>
+            </div>
+          </div>
+
+          <!-- Right: Core Details, Specs & Quick Actions -->
+          <div class="event-hero-info">
+            <div class="ev-badge-row">
+              <span class="ev-broad-badge glass-pill mono-tag" id="ev-broad-cat">MAIN EVENT</span>
+              <span class="ev-sub-badge glass-pill" id="ev-sub-cat">Poster Presentation</span>
+            </div>
+
+            <h1 class="ev-hero-title" id="ev-title">METALLOSCAPE</h1>
+            <p class="ev-tagline" id="ev-tagline">Present your vision of next-generation alloys and sustainable materials.</p>
+            <p class="ev-description" id="ev-description"></p>
+
+            <!-- 4-Tile Key Telemetry Grid -->
+            <div class="ev-telemetry-grid">
+              <div class="ev-stat-tile glass">
+                <span class="mono-tag">DATE (TENTATIVE)</span>
+                <strong id="ev-date">02 Feb 2027</strong>
+              </div>
+              <div class="ev-stat-tile glass">
+                <span class="mono-tag">VENUE / MODE</span>
+                <strong id="ev-venue">Netaji Bhavan, IIESTS</strong>
+              </div>
+              <div class="ev-stat-tile glass">
+                <span class="mono-tag">TEAM SIZE</span>
+                <strong id="ev-team-size">1 – 3 Members</strong>
+              </div>
+              <div class="ev-stat-tile glass">
+                <span class="mono-tag">ENTRY FEE</span>
+                <strong id="ev-fee">Free (Metallum Pass)</strong>
+              </div>
+            </div>
+
+            <div class="ev-action-row">
+              <a href="#register-section" class="btn-glass-primary btn-lg" id="ev-jump-register">
+                <span>Register for This Event</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="btn-glass-ghost btn-lg" id="ev-share-btn">
+                <span>Share Link</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== STAGES, TIMELINE, RULES & JUDGING ==================== -->
+      <section id="stages-section" class="section-container event-details-band">
+        <div class="details-bento-grid">
+
+          <!-- Stages & Round Timeline -->
+          <article class="detail-panel glass-heavy">
+            <div class="panel-head">
+              <span class="mono-tag card-badge">COMPETITION STRUCTURE</span>
+              <h2>Stages &amp; Rounds</h2>
+            </div>
+            <ol class="stages-timeline" id="ev-stages-list"></ol>
+          </article>
+
+          <!-- Rules & Guidelines -->
+          <article class="detail-panel glass-heavy">
+            <div class="panel-head">
+              <span class="mono-tag card-badge">PARTICIPANT RULEBOOK</span>
+              <h2>Guidelines &amp; Eligibility</h2>
+            </div>
+            <ul class="rules-list" id="ev-guidelines-list"></ul>
+          </article>
+
+          <!-- Deliverables & Judging Criteria -->
+          <article class="detail-panel glass-prism">
+            <div class="panel-head">
+              <span class="mono-tag card-badge">EVALUATION MATRIX</span>
+              <h2>Judging &amp; Deliverables</h2>
+            </div>
+            <ul class="criteria-list" id="ev-judging-list"></ul>
+          </article>
+
+          <!-- Important Deadlines & Perks -->
+          <article class="detail-panel glass">
+            <div class="panel-head">
+              <span class="mono-tag card-badge">WHAT YOU WIN</span>
+              <h2>Prizes &amp; Key Dates</h2>
+            </div>
+            <ul class="key-dates-list" id="ev-deadlines-list"></ul>
+            <div class="rulebook-callout glass">
+              <span>Need the printable PDF rulebook?</span>
+              <button type="button" class="btn-glass-ghost btn-sm" id="ev-rulebook-btn">Download PDF</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ==================== DEDICATED EVENT REGISTRATION PORTAL ==================== -->
+      <section id="register-section" class="section-container event-register-section">
+        <div class="section-header">
+          <span class="section-kicker mono-tag">SEPARATE EVENT REGISTRATION</span>
+          <h2 class="section-title">Register for <span class="gradient-text" id="reg-heading-event">METALLOSCAPE</span></h2>
+          <p class="section-sub" id="reg-subtitle">
+            Complete the event-specific form below to lock in your slot for METALLUM 8.0 (Feb 2027).
+          </p>
+        </div>
+
+        <div class="reg-layout">
+
+          <!-- Left: Registration Summary & Account Status Card -->
+          <aside class="reg-sidebar glass-prism">
+            <div class="reg-user-status glass" id="reg-user-box">
+              <!-- Synced dynamically by event.js -->
+            </div>
+
+            <div class="reg-summary-box">
+              <span class="mono-tag card-badge">REGISTRATION BRIEF</span>
+              <h3 id="reg-summary-title">METALLOSCAPE</h3>
+              <ul class="reg-summary-specs" id="reg-summary-specs"></ul>
+            </div>
+
+            <div class="reg-Checklist-note glass">
+              <strong>Before You Submit</strong>
+              <ul>
+                <li>Double-check email &amp; WhatsApp number for round updates.</li>
+                <li>Bring your college ID card for offline events at IIEST Shibpur.</li>
+                <li>Need campus stay? Book the <a href="../index.html#accommodation" class="inline-accent-link">₹799 Accommodation Pass</a>.</li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Right: Dynamic Event Registration Form + Confirmation Pass -->
+          <div class="reg-form-card glass-heavy">
+
+            <!-- Confirmation Pass (Shown right after successful submission) -->
+            <div class="reg-success-card glass-prism" id="reg-success-panel" hidden>
+              <div class="success-orb" aria-hidden="true">✓</div>
+              <span class="mono-tag card-badge">REGISTRATION CONFIRMED</span>
+              <h3 id="success-event-name">METALLOSCAPE</h3>
+              <p id="success-message">Your entry has been recorded for METALLUM 8.0.</p>
+              <div class="pass-id-box glass">
+                <span class="mono-tag">REGISTRATION PASS ID</span>
+                <strong id="success-pass-id">MT8-MSC-4821</strong>
+              </div>
+              <div class="success-meta" id="success-meta"></div>
+              <div class="success-actions">
+                <button type="button" class="btn-glass-ghost" id="reg-another-btn">Register Another Entry</button>
+                <a href="../index.html#events" class="btn-glass-primary">Explore Other Events</a>
+              </div>
+            </div>
+
+            <!-- Interactive Form -->
+            <form id="event-registration-form" class="ev-reg-form" novalidate>
+              <input type="hidden" id="reg-event-id" name="event_id" value="" />
+
+              <!-- Section A: Team / Leader Core Details -->
+              <div class="form-block-head">
+                <span class="mono-tag">01 // PARTICIPANT / TEAM LEAD</span>
+                <span class="team-rule-pill glass-pill" id="reg-team-rule-pill">1 – 3 Members</span>
+              </div>
+
+              <!-- Dynamic Team Name Field (Hidden for Solo Events) -->
+              <div class="float-field" id="team-name-wrap">
+                <input type="text" id="reg-team-name" name="team_name" placeholder=" " />
+                <label for="reg-team-name" id="reg-team-name-label">Team / Squad Name</label>
+              </div>
+
+              <div class="field-pair">
+                <div class="float-field">
+                  <input type="text" id="reg-lead-name" name="lead_name" placeholder=" " autocomplete="name" required />
+                  <label for="reg-lead-name" id="reg-lead-name-label">Team Leader Full Name</label>
+                </div>
+
+                <div class="float-field">
+                  <input type="email" id="reg-lead-email" name="lead_email" placeholder=" " autocomplete="email" required />
+                  <label for="reg-lead-email">Email Address</label>
+                </div>
+              </div>
+
+              <div class="field-pair">
+                <div class="float-field">
+                  <input type="tel" id="reg-lead-phone" name="lead_phone" placeholder=" " autocomplete="tel" required />
+                  <label for="reg-lead-phone">WhatsApp / Phone Number (+91)</label>
+                </div>
+
+                <div class="float-field">
+                  <input type="text" id="reg-college" name="college" placeholder=" " autocomplete="organization" required />
+                  <label for="reg-college">College / Institution</label>
+                </div>
+              </div>
+
+              <div class="field-pair">
+                <div class="float-field">
+                  <input type="text" id="reg-dept" name="department" placeholder=" " required />
+                  <label for="reg-dept">Department / Branch</label>
+                </div>
+
+                <div class="float-field">
+                  <select id="reg-year" name="year" required>
+                    <option value="" disabled selected>Select Academic Year</option>
+                    <option value="1st Year UG">1st Year UG</option>
+                    <option value="2nd Year UG">2nd Year UG</option>
+                    <option value="3rd Year UG">3rd Year UG</option>
+                    <option value="4th Year UG">4th Year UG</option>
+                    <option value="Postgraduate / PhD">Postgraduate / PhD</option>
+                    <option value="Other / Professional">Other / Professional</option>
+                  </select>
+                  <label for="reg-year" class="static-float-label">Year of Study</label>
+                </div>
+              </div>
+
+              <!-- Section B: Event-Specific Dynamic Fields (Injected by event.js) -->
+              <div class="dynamic-fields-block" id="event-specific-fields"></div>
+
+              <!-- Section C: Dynamic Teammates Builder (Shown only for Team Events) -->
+              <div class="teammates-block" id="teammates-section" hidden>
+                <div class="form-block-head">
+                  <span class="mono-tag">02 // TEAM MEMBERS</span>
+                  <button type="button" class="btn-glass-ghost btn-sm" id="add-member-btn">+ Add Member</button>
+                </div>
+                <p class="teammates-hint" id="teammates-hint">Add your teammates below.</p>
+                <div class="teammates-list" id="teammates-list"></div>
+              </div>
+
+              <!-- Accommodation Opt-In + Rules Consent -->
+              <div class="reg-toggles-stack">
+                <label class="mini-switch">
+                  <input type="checkbox" id="reg-need-stay" name="need_accommodation" />
+                  <span class="mini-slider" aria-hidden="true"></span>
+                  <span>I am an outstation participant and interested in campus accommodation (₹799)</span>
+                </label>
+
+                <label class="mini-switch">
+                  <input type="checkbox" id="reg-agree-rules" name="agree_rules" required />
+                  <span class="mini-slider" aria-hidden="true"></span>
+                  <span>I confirm all submitted details are genuine and agree to the METALLUM 8.0 event guidelines.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-glass-primary btn-lg full-width" id="reg-submit-btn">
+                <span>Confirm Event Registration</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== EVENT COORDINATORS (EDITABLE) ==================== -->
+      <section id="coordinators-section" class="section-container event-coordinators-section">
+        <div class="section-header">
+          <span class="section-kicker mono-tag">NEED HELP WITH THIS EVENT?</span>
+          <h2 class="section-title">Event <span class="gradient-text">Coordinators</span></h2>
+          <p class="section-sub">Reach out directly to the assigned coordinators for rules, problem statements, or scheduling queries.</p>
+        </div>
+
+        <div class="coordinators-grid" id="ev-coordinators-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- ==================== COMPACT FLOATING FOOTER ==================== -->
+    <footer class="footer-wrapper section-container" role="contentinfo">
+      <div class="footer-dock glass-heavy event-footer-dock">
+        <div class="event-footer-row">
+          <a href="../index.html" class="brand">
+            <span class="brand-crest" aria-hidden="true"><span class="crest-core"></span></span>
+            <span class="brand-copy">
+              <strong>METALLUM</strong>
+              <small>8.0 · IIEST SHIBPUR</small>
+            </span>
+          </a>
+
+          <div class="event-footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#events">All Events</a>
+            <a href="../index.html#tshirt">T-Shirt</a>
+            <a href="../index.html#accommodation">Stay</a>
+            <a href="../index.html#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2027 Metallum 8.0, Department of Metallurgy &amp; Materials Engineering, IIEST Shibpur.</span>
+          <span class="mono-tag">SOCIETY OF STUDENT METALLURGISTS</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.site-shell -->
+
+  <script src="./event.js" defer></script>
+</body>
+</html>

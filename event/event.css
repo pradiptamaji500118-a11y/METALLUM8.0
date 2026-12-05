@@ -1,0 +1,1001 @@
+/* ==========================================================================
+   METALLUM 8.0 (2027) — SEPARATE EVENT PAGE STYLESHEET (event/event.css)
+   Extends ../styles.css · Liquid Glass · Zero Mobile Overflow
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. EVENT TOP BAR & INSTANT EVENT SWITCHER
+   -------------------------------------------------------------------------- */
+.event-switcher-wrap {
+  padding-top: calc(clamp(6.2rem, 10vw, 7.6rem) + env(safe-area-inset-top, 0px));
+  padding-bottom: 1.2rem;
+}
+
+.event-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1.05rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.back-pill:hover {
+  transform: translateX(-4px);
+  border-color: var(--accent-2);
+}
+
+.switcher-hint {
+  color: var(--text-muted);
+}
+
+.event-switcher-dock {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 1px minmax(0, 0.95fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.switcher-group {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.switcher-group-label {
+  color: var(--accent-2);
+  font-size: 0.66rem;
+}
+
+.switcher-divider {
+  width: 1px;
+  height: 100%;
+  min-height: 52px;
+  background: var(--glass-border-strong);
+}
+
+.switcher-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ev-switch-chip {
+  padding: 0.46rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.42s var(--spring-bounce),
+    background 0.35s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.ev-switch-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+.ev-switch-chip.is-active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px var(--accent-glow);
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   2. EVENT HERO & POSTER STAGE
+   -------------------------------------------------------------------------- */
+.event-hero-section {
+  padding-top: 1.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.event-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.8rem, 4.5vw, 3.4rem);
+  align-items: start;
+}
+
+.event-poster-stage {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-poster-canvas {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(56, 232, 255, 0.16), rgba(255, 138, 61, 0.16), rgba(157, 123, 255, 0.18));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.event-hero-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  color: transparent;
+  transition: transform 0.7s var(--smooth-out), opacity 0.35s ease;
+}
+
+.event-poster-stage:hover .event-hero-poster-img {
+  transform: scale(1.04);
+}
+
+.event-poster-fallback {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.ev-fallback-icon {
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.event-poster-fallback strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.event-poster-fallback small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.poster-code-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0.85rem;
+  background: var(--glass-bg-heavy);
+  color: var(--accent-2);
+}
+
+.poster-bottom-strip {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.poster-bottom-strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.prize-highlight {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Right Hero Copy */
+.event-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.ev-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.ev-broad-badge {
+  padding: 0.38rem 0.9rem;
+  color: var(--accent-1);
+}
+
+.ev-sub-badge {
+  padding: 0.38rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.ev-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.2vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--text-primary) 25%, var(--accent-2) 75%, var(--accent-1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ev-tagline {
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.ev-description {
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.ev-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.ev-stat-tile {
+  padding: 0.95rem 1.1rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ev-stat-tile span {
+  color: var(--accent-2);
+  font-size: 0.66rem;
+}
+
+.ev-stat-tile strong {
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.ev-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. STAGES, GUIDELINES, JUDGING & DEADLINES BENTO
+   -------------------------------------------------------------------------- */
+.event-details-band {
+  padding-block: clamp(2rem, 5vw, 3.8rem);
+}
+
+.details-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.detail-panel {
+  padding: clamp(1.45rem, 3.5vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.panel-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 3.2vw, 1.7rem);
+  margin-top: 0.25rem;
+}
+
+/* Numbered Timeline for Stages */
+.stages-timeline {
+  list-style: none;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.stage-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.stage-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.stage-content strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 0.22rem;
+}
+
+.stage-content p {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Guidelines, Criteria & Deadlines Lists */
+.rules-list,
+.criteria-list,
+.key-dates-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rules-list li,
+.criteria-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.rule-bullet {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(56, 232, 255, 0.16);
+  color: var(--accent-2);
+  border: 1px solid rgba(56, 232, 255, 0.35);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+}
+
+.key-dates-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 0.89rem;
+}
+
+.key-dates-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.key-dates-list span {
+  color: var(--text-muted);
+}
+
+.key-dates-list strong {
+  text-align: right;
+}
+
+.rulebook-callout {
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. SEPARATE EVENT REGISTRATION PORTAL (#register-section)
+   -------------------------------------------------------------------------- */
+.reg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.reg-sidebar {
+  padding: clamp(1.4rem, 3.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reg-user-status {
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.reg-user-status p {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.reg-summary-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.reg-summary-specs {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.reg-summary-specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.reg-summary-specs li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reg-summary-specs span {
+  color: var(--text-muted);
+}
+
+.reg-summary-specs strong {
+  text-align: right;
+}
+
+.reg-Checklist-note {
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.reg-Checklist-note ul {
+  display: grid;
+  gap: 0.42rem;
+  padding-left: 1.05rem;
+  list-style: disc;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+}
+
+.inline-accent-link {
+  color: var(--accent-2);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Registration Form Card */
+.reg-form-card {
+  padding: clamp(1.45rem, 3.8vw, 2.3rem);
+}
+
+.ev-reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-block-head .mono-tag {
+  color: var(--accent-2);
+}
+
+.team-rule-pill {
+  padding: 0.3rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-1);
+}
+
+/* Styled Select inside .float-field */
+.float-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 1.05rem 1rem 0.9rem;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 16px;
+  border: 1.5px solid var(--glass-border-strong);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.float-field select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+#theme-switch:checked ~ .site-shell .float-field select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.float-field select:focus {
+  border-color: var(--accent-2);
+  background: var(--input-focus-bg);
+  box-shadow: 0 0 0 4px rgba(56, 232, 255, 0.15);
+}
+
+.float-field .static-float-label {
+  top: 0 !important;
+  transform: translateY(-50%) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-2) !important;
+  background: var(--label-pill-bg) !important;
+}
+
+.float-field.is-invalid select {
+  border-color: #ff4d79;
+  box-shadow: 0 0 0 3px rgba(255, 77, 121, 0.18);
+}
+
+.dynamic-fields-block {
+  display: grid;
+  gap: 1rem;
+}
+
+.dynamic-fields-block:empty {
+  display: none;
+}
+
+.teammates-block {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.teammates-hint {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.teammates-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.teammate-row {
+  padding: 1rem;
+  border-radius: 18px;
+  display: grid;
+  gap: 0.8rem;
+  animation: cardPop 0.42s var(--spring-bounce) both;
+}
+
+.teammate-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.remove-member-btn {
+  border: none;
+  background: rgba(255, 77, 121, 0.16);
+  color: #ff6b8b;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring-bounce), background 0.25s ease;
+}
+
+.remove-member-btn:hover {
+  background: rgba(255, 77, 121, 0.28);
+  transform: scale(1.05);
+}
+
+.reg-toggles-stack {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 0.35rem;
+}
+
+/* Registration Success Pass Card */
+.reg-success-card {
+  padding: clamp(1.5rem, 4vw, 2.2rem);
+  border-radius: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+  animation: cardPop 0.55s var(--spring-bounce) both;
+}
+
+.reg-success-card[hidden] {
+  display: none;
+}
+
+.success-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #22c55e);
+  color: #ffffff;
+  font-size: 1.85rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+}
+
+.pass-id-box {
+  padding: 0.85rem 1.5rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pass-id-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+}
+
+.success-meta {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 48ch;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. COORDINATORS & COMPACT FOOTER
+   -------------------------------------------------------------------------- */
+.coordinators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 1.2rem;
+}
+
+.coord-card {
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.coord-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+}
+
+.coord-role {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.coord-links {
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+}
+
+.coord-links a {
+  color: var(--accent-2);
+}
+
+.coord-links a:hover {
+  text-decoration: underline;
+}
+
+.event-footer-dock {
+  padding: clamp(1.5rem, 3.5vw, 2.2rem);
+}
+
+.event-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.event-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.event-footer-links a:hover {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   6. EVENT PAGE RESPONSIVE TUNING (MOBILE & iPHONE 18 PRO MAX)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .event-switcher-dock,
+  .event-hero-grid,
+  .details-bento-grid,
+  .reg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .switcher-divider {
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+  }
+}
+
+@media (max-width: 520px) {
+  .event-switcher-wrap {
+    padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.6rem;
+  }
+
+  .event-switcher-dock {
+    padding: 0.9rem;
+    gap: 0.85rem;
+  }
+
+  .switcher-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .switcher-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ev-telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-action-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .ev-action-row a,
+  .ev-action-row button {
+    width: 100%;
+  }
+
+  .reg-form-card,
+  .reg-sidebar,
+  .detail-panel {
+    padding: 1.25rem;
+  }
+
+  .success-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .success-actions a,
+  .success-actions button {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. SMOOTH EVENT SWITCHING (GLIDING TOP BAR PILL + DIRECTIONAL BODY FLOW)
+   -------------------------------------------------------------------------- */
+.event-switcher-dock {
+  position: relative;
+  overflow: hidden;
+}
+
+.switcher-group,
+.switcher-group-label,
+.switcher-divider {
+  position: relative;
+  z-index: 2;
+}
+
+.ev-switch-chip {
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating Glowing Pill that Glides from Event A to Event B */
+.switcher-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gradient);
+  box-shadow:
+    0 8px 24px var(--accent-glow),
+    0 0 18px rgba(56, 232, 255, 0.34),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+  transition:
+    transform 0.56s var(--spring-bounce),
+    width 0.52s var(--spring-bounce),
+    height 0.48s var(--spring-bounce),
+    opacity 0.24s ease;
+}
+
+.switcher-glider.is-ready {
+  opacity: 1;
+}
+
+.switcher-glider.is-instant {
+  transition: opacity 0.2s ease !important;
+}
+
+/* When glider is active, let the sliding pill provide the active glow */
+.event-switcher-dock.has-glider .ev-switch-chip.is-active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #ffffff;
+  transform: none;
+}
+
+/* Smooth Directional Body Transition */
+#event-main {
+  --switch-dir: 1;
+}
+
+.event-hero-section,
+.event-details-band,
+.event-register-section,
+.event-coordinators-section {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.21s ease,
+    transform 0.22s var(--smooth-out),
+    filter 0.21s ease;
+}
+
+/* Phase 1: Exit Event A */
+#event-main.is-switching-out .event-hero-section,
+#event-main.is-switching-out .event-details-band,
+#event-main.is-switching-out .event-register-section,
+#event-main.is-switching-out .event-coordinators-section {
+  opacity: 0;
+  transform: translate3d(calc(var(--switch-dir) * -22px), 0, 0) scale(0.985);
+  filter: blur(5px);
+}
+
+/* Phase 2: Stage Event B just off-axis (no transition) */
+#event-main.is-switching-prep .event-hero-section,
+#event-main.is-switching-prep .event-details-band,
+#event-main.is-switching-prep .event-register-section,
+#event-main.is-switching-prep .event-coordinators-section {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(calc(var(--switch-dir) * 28px), 8px, 0) scale(0.982);
+  filter: blur(6px);
+}
+
+/* Phase 3: Spring Event B into view with subtle section stagger */
+#event-main.is-switching-in .event-hero-section,
+#event-main.is-switching-in .event-details-band,
+#event-main.is-switching-in .event-register-section,
+#event-main.is-switching-in .event-coordinators-section {
+  transition:
+    opacity 0.44s var(--smooth-out),
+    transform 0.58s var(--spring-snappy),
+    filter 0.44s var(--smooth-out);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+#event-main.is-switching-in .event-details-band {
+  transition-delay: 45ms;
+}
+#event-main.is-switching-in .event-register-section {
+  transition-delay: 85ms;
+}
+#event-main.is-switching-in .event-coordinators-section {
+  transition-delay: 115ms;
+}
+
+#event-main.is-switching-in .event-poster-stage {
+  animation: posterGlideIn 0.55s var(--spring-bounce) both;
+}
+
+@keyframes posterGlideIn {
+  from {
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}

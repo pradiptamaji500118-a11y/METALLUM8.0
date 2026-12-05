@@ -12,6 +12,7 @@
     STORAGE_THEME_KEY: 'metallum8_theme',
     STORAGE_USER_KEY: 'metallum8_user_session',
     STORAGE_EVENTS_KEY: 'metallum8_registered_events',
+    EVENT_PAGE_PATH: 'event/index.html',
     TSHIRT_PRICE_INR: 339,
     MAX_UPLOAD_MB: 5,
     /* Paste your Google Cloud OAuth Client ID here when connecting the backend */
@@ -98,7 +99,7 @@
     return false;
   };
 
-  /* Pending event selection if user clicks Register before signing in */
+  /* Pending accommodation selection if user clicks Book before signing in */
   let pendingRegistrationEvent = null;
 
   /* ------------------------------------------------------------------------
@@ -150,7 +151,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. UNIFIED LIQUID-GLASS MODAL MANAGER
+     2. UNIFIED LIQUID-GLASS MODAL MANAGER (SIZE CHART & GOOGLE AUTH)
      ------------------------------------------------------------------------ */
   const modalTimers = new WeakMap();
 
@@ -161,9 +162,12 @@
       clearTimeout(existingTimer);
       modalTimers.delete(modalEl);
     }
+    modalEl.removeAttribute('hidden');
     modalEl.hidden = false;
     void modalEl.offsetWidth;
-    modalEl.classList.add('is-open');
+    requestAnimationFrame(() => {
+      modalEl.classList.add('is-open');
+    });
     document.body.classList.add('modal-open');
   }
 
@@ -189,6 +193,8 @@
 
   function initModals() {
     document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
       const closeTrigger = event.target.closest('[data-close-modal]');
       if (closeTrigger) {
         const targetId = closeTrigger.getAttribute('data-close-modal');
@@ -333,8 +339,8 @@
       if (event.key === 'Escape') closeDrawer();
     });
 
-    /* Smooth anchor scrolling for all internal hash links */
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    /* Smooth anchor scrolling for internal hash links (excluding event register links) */
+    document.querySelectorAll('a[href^="#"]:not(.btn-event-register)').forEach((anchor) => {
       anchor.addEventListener('click', (event) => {
         const hash = anchor.getAttribute('href');
         if (!hash || hash === '#') return;
@@ -537,87 +543,53 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. EVENTS: MORE INFO MODAL, REGISTER FLOW & TEAM TIER STAGGER
+     9. EVENTS (SEPARATE PAGE ROUTING), ACCOMMODATION & TEAM FILTER STAGGER
      ------------------------------------------------------------------------ */
   let syncSessionUI = () => {};
 
-  function handleEventRegistration(eventName) {
-    if (!eventName) return;
-    const user = getSessionUser();
+  function resolveEventId(card, triggerEl) {
+    const directId =
+      triggerEl?.getAttribute('data-event-info') ||
+      card?.getAttribute('data-event-id');
+    if (directId) return directId.trim();
 
-    if (user) {
-      const added = addRegisteredEvent(eventName);
-      syncSessionUI(user);
-      if (added) {
-        showToast(`Registered for ${eventName} under ${user.id}!`, 'success');
-      } else {
-        showToast(`You are already registered for ${eventName} (${user.id}).`, 'info');
-      }
-      return;
-    }
-
-    pendingRegistrationEvent = eventName;
-    const signupRadio = document.getElementById('mode-signup');
-    if (signupRadio) signupRadio.checked = true;
-
-    scrollToHash('#login');
-    showToast(`Sign in or create your Metallum ID to register for ${eventName}.`, 'info');
+    const fallbackTitle =
+      triggerEl?.getAttribute('data-event-register') ||
+      card?.querySelector('.event-body h3, h3')?.textContent ||
+      '';
+    return fallbackTitle
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
   }
 
   function initEventsAndTeam() {
-    const eventModal = document.getElementById('event-info-modal');
-    const modalKicker = document.getElementById('event-modal-kicker');
-    const modalTitle = document.getElementById('event-modal-title');
-    const modalBody = document.getElementById('event-modal-body');
-    const modalRegisterBtn = document.getElementById('event-modal-register-btn');
+    /* Route "More Info" and "Register" buttons to dedicated event/index.html page */
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
 
-    /* Open "More Info" Modal from each event card's <template> */
-    document.querySelectorAll('.btn-event-info[data-event-info]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.event-card');
-        if (!card || !eventModal || !modalBody) return;
-
-        const title = card.querySelector('.event-body h3')?.textContent?.trim() || 'Event Details';
-        const badge = card.querySelector('.poster-badge')?.textContent?.trim() || 'METALLUM 8.0 EVENT';
-        const template = card.querySelector('.event-details-template');
-
-        if (modalKicker) modalKicker.textContent = badge;
-        if (modalTitle) modalTitle.textContent = title;
-
-        modalBody.innerHTML = '';
-        if (template && template.content) {
-          modalBody.appendChild(template.content.cloneNode(true));
-        }
-
-        if (modalRegisterBtn) {
-          modalRegisterBtn.setAttribute('data-event-register', title);
-        }
-
-        openModal(eventModal);
-      });
-    });
-
-    /* Handle "Register" buttons on Event Cards */
-    document.querySelectorAll('.btn-event-register[data-event-register]').forEach((btn) => {
-      btn.addEventListener('click', (event) => {
-        const eventName = btn.getAttribute('data-event-register');
-        const user = getSessionUser();
-        if (user) {
-          event.preventDefault();
-        }
-        handleEventRegistration(eventName);
-      });
-    });
-
-    /* Handle "Register Now" button inside the More Info Modal */
-    if (modalRegisterBtn) {
-      modalRegisterBtn.addEventListener('click', (event) => {
+      const infoBtn = event.target.closest('.btn-event-info');
+      if (infoBtn) {
         event.preventDefault();
-        const eventName = modalRegisterBtn.getAttribute('data-event-register');
-        closeModal(eventModal);
-        setTimeout(() => handleEventRegistration(eventName), 220);
-      });
-    }
+        const card = infoBtn.closest('.event-card');
+        const eventId = resolveEventId(card, infoBtn);
+        const query = eventId ? `?event=${encodeURIComponent(eventId)}` : '';
+        window.location.href = `${CONFIG.EVENT_PAGE_PATH}${query}`;
+        return;
+      }
+
+      const regBtn = event.target.closest('.btn-event-register');
+      if (regBtn) {
+        event.preventDefault();
+        const card = regBtn.closest('.event-card');
+        const eventId = resolveEventId(card, regBtn);
+        const query = eventId
+          ? `?event=${encodeURIComponent(eventId)}&action=register#register-section`
+          : '#register-section';
+        window.location.href = `${CONFIG.EVENT_PAGE_PATH}${query}`;
+      }
+    });
 
     /* Accommodation Book button handoff */
     const stayBtn = document.querySelector('.stay-pass-card .btn-glass-primary');
@@ -1116,7 +1088,7 @@
         pendingRegistrationEvent = null;
         addRegisteredEvent(queued);
         syncSessionUI(user);
-        showToast(`Signed in as ${user.name} (${user.id}) & registered for ${queued}!`, 'success');
+        showToast(`Signed in as ${user.name} (${user.id}) & reserved ${queued}!`, 'success');
       } else {
         syncSessionUI(user);
         showToast(`Welcome, ${user.name}! Active Metallum ID: ${user.id}`, 'success');
@@ -1297,7 +1269,6 @@
 
     document.querySelectorAll('.btn-google-auth[data-provider="google"]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        /* If live Google Identity Services SDK + Client ID is configured later, launch it */
         if (
           CONFIG.GOOGLE_CLIENT_ID &&
           window.google &&
@@ -1327,7 +1298,6 @@
           return;
         }
 
-        /* Interactive Frontend Google Sign-In Flow (Works immediately with zero backend) */
         openModal(googleModal);
         const nameField = googleModal.querySelector('#google-quick-name');
         if (nameField) setTimeout(() => nameField.focus(), 160);

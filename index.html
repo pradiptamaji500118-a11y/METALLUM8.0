@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="METALLUM 8.0 (2027) — The Annual Technical Fest of the Department of Metallurgy and Materials Engineering, IIEST Shibpur, organized by the Society of Student Metallurgists." />
+  <title>METALLUM 8.0 | IIEST Shibpur · Feb 2027</title>
+
+  <!-- Fonts: Syne (Display), Plus Jakarta Sans (UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pure-CSS Global State Toggles (JS will later sync localStorage & drawer close) -->
+  <input type="checkbox" id="theme-switch" class="state-toggle" aria-label="Toggle Light and Dark Mode" />
+  <input type="checkbox" id="nav-toggle" class="state-toggle" aria-label="Toggle Mobile Navigation Menu" />
+
+  <!-- Dual-Layer Sweeping Theme Wave (Gradual end-to-end transition) -->
+  <div class="bg-base-dark" aria-hidden="true"></div>
+  <div class="theme-wave-rim" aria-hidden="true"></div>
+  <div class="theme-wave" aria-hidden="true"></div>
+
+  <!-- Floating Ambient Molten Glass Orbs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <span class="molten-orb orb-1"></span>
+    <span class="molten-orb orb-2"></span>
+    <span class="molten-orb orb-3"></span>
+    <span class="lattice-grid"></span>
+  </div>
+
+  <!-- Scroll-Driven Top Plasma Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== MAIN SITE SHELL ==================== -->
+  <div class="site-shell">
+
+    <!-- FLOATING LIQUID GLASS CAPSULE NAVBAR (LOGIN PINNED ON ALL SCREENS) -->
+    <header class="nav-dock" role="banner">
+      <div class="nav-capsule glass-heavy">
+        <a href="#home" class="brand" aria-label="METALLUM 8.0 Home">
+          <span class="brand-crest" aria-hidden="true">
+            <span class="crest-core"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>METALLUM</strong>
+            <small>8.0 · 2027</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#home" class="nav-pill">Home</a>
+          <a href="#about" class="nav-pill">About</a>
+          <a href="#events" class="nav-pill">Events</a>
+          <a href="#accommodation" class="nav-pill">Stay</a>
+          <a href="#sponsors" class="nav-pill">Sponsors</a>
+          <a href="#team" class="nav-pill">Team</a>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Unique Orbital Theme Switch (Triggers corner-to-corner wave) -->
+          <label for="theme-switch" class="theme-orb-toggle" title="Switch Atmosphere">
+            <span class="toggle-track">
+              <span class="track-icon icon-moon" aria-hidden="true">✦</span>
+              <span class="track-icon icon-sun" aria-hidden="true">☀</span>
+              <span class="toggle-knob"></span>
+            </span>
+          </label>
+
+          <!-- Pinned Login Button (Always accessible on Mobile & Desktop) -->
+          <a href="#login" class="btn-glass-primary btn-sm nav-login-btn" data-action="login">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>Login</span>
+          </a>
+
+          <!-- Mobile Hamburger Trigger -->
+          <label for="nav-toggle" class="hamburger-btn glass" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pure-CSS Bouncy Mobile Glass Drawer -->
+      <div class="mobile-drawer glass-heavy" aria-label="Mobile Navigation">
+        <div class="drawer-links">
+          <a href="#home" class="drawer-link"><span>01</span>Home</a>
+          <a href="#about" class="drawer-link"><span>02</span>About The Fest</a>
+          <a href="#events" class="drawer-link"><span>03</span>Events &amp; Challenges</a>
+          <a href="#accommodation" class="drawer-link"><span>04</span>Accommodation</a>
+          <a href="#login" class="drawer-link"><span>05</span>Login / Sign Up</a>
+          <a href="#sponsors" class="drawer-link"><span>06</span>Sponsors &amp; Partners</a>
+          <a href="#team" class="drawer-link"><span>07</span>Organising Team</a>
+          <a href="#contact" class="drawer-link"><span>08</span>Contact Us</a>
+        </div>
+        <div class="drawer-footer">
+          <label for="nav-toggle" class="drawer-close-hint">Tap ✕ in the top bar to close</label>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ==================== HERO SECTION ==================== -->
+      <section id="home" class="hero section-container">
+        <div class="hero-layout">
+
+          <!-- Left: Editorial Typography, CTAs & Static 4-Tile Meta Strip -->
+          <div class="hero-editorial" data-scroll="hero-text">
+            <div class="status-pill glass-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="mono-tag">01 FEB 2027 (SAMPLE) · IIEST SHIBPUR</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="title-eyebrow">FORGING THE NEXT ERA</span>
+              <span class="title-main">METALLUM</span>
+              <span class="title-version">
+                <span class="version-badge glass-prism">8.0</span>
+                <span class="title-subword">WHERE METALLURGY<br />MEETS INNOVATION</span>
+              </span>
+            </h1>
+
+            <p class="hero-lead">
+              The 8th annual technical fest of the <strong>Department of Metallurgy and Materials Engineering, IIEST Shibpur</strong>—presented by the Society of Student Metallurgists. Uniting students, researchers, and industry pioneers across India.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#events" class="btn-glass-primary btn-lg">
+                <span>Explore Competitions</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#login" class="btn-glass-ghost btn-lg">
+                <span>Register / Login</span>
+              </a>
+            </div>
+
+            <!-- Balanced Static 4-Item Identical Meta Grid (Including 123-Acre Heritage Campus) -->
+            <div class="hero-meta-strip">
+              <div class="meta-chip glass-pill">
+                <strong>Open to All</strong>
+                <span>Departments &amp; Colleges</span>
+              </div>
+              <div class="meta-chip glass-pill">
+                <strong>3 Days</strong>
+                <span>Tech · Talks · Culture</span>
+              </div>
+              <div class="meta-chip glass-pill">
+                <strong>Est. 1939</strong>
+                <span>Dept. Legacy · IIESTS</span>
+              </div>
+              <div class="meta-chip glass-pill">
+                <strong>123-Acre Heritage Campus</strong>
+                <span>Hooghly Riverfront · IIESTS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Clean Floating Liquid-Glass Telemetry Cluster -->
+          <div class="hero-visual-cluster" data-parallax="true">
+
+            <!-- Floating Prism Sculpture (Pure CSS Liquid Alloy Core) -->
+            <div class="alloy-sculpture" aria-hidden="true">
+              <div class="prism-ring ring-outer"></div>
+              <div class="prism-ring ring-mid"></div>
+              <div class="prism-sphere">
+                <span class="sphere-glint"></span>
+              </div>
+            </div>
+
+            <!-- Main Floating Countdown / Date Glass Card -->
+            <article class="telemetry-card glass-heavy float-slow" data-tilt="true">
+              <div class="telemetry-head">
+                <span class="mono-label">NEXT IGNITION · SAMPLE DATE</span>
+                <span class="live-chip">EDITION VIII</span>
+              </div>
+
+              <div class="date-display">
+                <span class="date-day">01</span>
+                <div class="date-stack">
+                  <strong>FEBRUARY 2027</strong>
+                  <span>Shibpur, Howrah · 22.5551° N, 88.3071° E</span>
+                </div>
+              </div>
+
+              <!-- JS will later animate live countdown values inside data-unit -->
+              <div class="countdown-grid" data-target-date="2027-02-01T09:00:00+05:30">
+                <div class="cd-box glass">
+                  <strong data-unit="days">58</strong>
+                  <span>DAYS</span>
+                </div>
+                <div class="cd-box glass">
+                  <strong data-unit="hours">18</strong>
+                  <span>HRS</span>
+                </div>
+                <div class="cd-box glass">
+                  <strong data-unit="minutes">30</strong>
+                  <span>MIN</span>
+                </div>
+                <div class="cd-box glass">
+                  <strong data-unit="seconds">00</strong>
+                  <span>SEC</span>
+                </div>
+              </div>
+
+              <div class="telemetry-foot">
+                <span class="mono-tag">METALLUM 8.0 PORTAL OPEN</span>
+                <a href="#login" class="telemetry-link">Get Pass →</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT BENTO SECTION ==================== -->
+      <section id="about" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">01 // THE LEGACY &amp; VISION</span>
+          <h2 class="section-title">What is <span class="gradient-text">METALLUM?</span></h2>
+          <p class="section-sub">
+            Derived from the Latin word for <em>metal</em>, Metallum bridges academia and industry through high-stakes competitions, industrial workshops, expert panels, and real-world problem-solving.
+          </p>
+        </div>
+
+        <div class="about-bento">
+          <!-- Large Feature Card: About Metallum -->
+          <article class="bento-card bento-span-2 glass-heavy reveal-up" data-tilt="true">
+            <div class="card-badge mono-tag">THE FEST</div>
+            <h3>Innovation Meets Industry, Culture &amp; Competition</h3>
+            <p>
+              METALLUM is the flagship annual technical fest of the Department of Metallurgy and Materials Engineering at IIEST Shibpur. Each February, it brings together undergraduate innovators, postgraduate researchers, and industry veterans across steelmaking, clean metallurgy, computational materials, and sustainable manufacturing.
+            </p>
+            <div class="pillar-pills">
+              <span class="glass-pill">🔧 Technical Competitions</span>
+              <span class="glass-pill">🏭 Industrial Workshops</span>
+              <span class="glass-pill">🎙️ Expert Talks &amp; Panels</span>
+              <span class="glass-pill">🤝 Industry Networking</span>
+            </div>
+          </article>
+
+          <!-- Card: SSM -->
+          <article class="bento-card glass reveal-up" data-tilt="true">
+            <div class="card-badge mono-tag">ORGANISED BY</div>
+            <h3>Society of Student Metallurgists</h3>
+            <p>
+              The official academic society of one of IIEST Shibpur's oldest departments (founded in <strong>1939</strong>). SSM connects students, faculty, and alumni through hands-on engineering challenges, mentorship, and industrial exposure.
+            </p>
+            <div class="bento-stat-row">
+              <div>
+                <strong>1939</strong>
+                <span>Dept. Founded</span>
+              </div>
+              <div>
+                <strong>8th</strong>
+                <span>Annual Edition</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: IIEST Shibpur -->
+          <article class="bento-card glass reveal-up" data-tilt="true">
+            <div class="card-badge mono-tag">HOST INSTITUTE</div>
+            <h3>IIEST Shibpur</h3>
+            <p>
+              Established on <strong>24 November 1856</strong>, India's 2nd oldest engineering institution and an <em>Institute of National Importance</em> situated on a 123-acre riverfront campus along the Hooghly in Howrah.
+            </p>
+            <span class="mono-footnote">16 Departments · 8 Schools · Global Alumni Network</span>
+          </article>
+
+          <!-- Wide Stats Strip inside Bento -->
+          <article class="bento-card bento-span-2 bento-metrics glass-prism reveal-up">
+            <div class="metric-item">
+              <strong class="metric-num">20+</strong>
+              <span>Competitions &amp; Sessions</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-num">1,500+</strong>
+              <span>Expected Footfall</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-num">Open</strong>
+              <span>To All Engineering Streams</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== EVENTS SECTION (PURE-CSS FILTERABLE) ==================== -->
+      <section id="events" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">02 // ARENA OF INNOVATION</span>
+          <h2 class="section-title">Events &amp; <span class="gradient-text">Competitions</span></h2>
+          <p class="section-sub">
+            Switch categories below to explore Metallum 8.0's flagship technical showdowns, laboratory challenges, pre-events, and industry symposiums.
+          </p>
+        </div>
+
+        <div class="events-deck">
+          <!-- Pure-CSS Radio Filters -->
+          <input type="radio" name="event-filter" id="evt-all" class="state-toggle" checked />
+          <input type="radio" name="event-filter" id="evt-flagship" class="state-toggle" />
+          <input type="radio" name="event-filter" id="evt-tech" class="state-toggle" />
+          <input type="radio" name="event-filter" id="evt-pre" class="state-toggle" />
+
+          <div class="filter-bar glass-heavy reveal-up" role="tablist" aria-label="Filter Events by Category">
+            <label for="evt-all" class="filter-chip" role="tab">All Tracks</label>
+            <label for="evt-flagship" class="filter-chip" role="tab">Flagship</label>
+            <label for="evt-tech" class="filter-chip" role="tab">Technical &amp; Labs</label>
+            <label for="evt-pre" class="filter-chip" role="tab">Pre-Events &amp; Talks</label>
+          </div>
+
+          <div class="events-grid">
+
+            <!-- Event 1: M-Code -->
+            <article class="event-card glass reveal-up" data-cat="flagship" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Flagship · Hackathon</span>
+                <span class="event-index mono-tag">01</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">💻</div>
+              <h3>M-Code</h3>
+              <p>
+                A high-intensity 36-hour build marathon combining software, data, and engineering problem statements. Ship a live prototype, GitHub repo, and pitch to the jury.
+              </p>
+              <ul class="event-specs">
+                <li><span>Team Size</span><strong>1 – 3 Members</strong></li>
+                <li><span>Format</span><strong>36-Hr Build + Pitch</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 2: Dr. A. K. Seal Memorial Quiz -->
+            <article class="event-card glass reveal-up" data-cat="flagship" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Flagship · Quiz</span>
+                <span class="event-index mono-tag">02</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">⚡</div>
+              <h3>Dr. A. K. Seal Memorial Quiz</h3>
+              <p>
+                Honoring a towering figure of Indian metallurgy. Powered by distinguished alumni, this marquee battle tests sharp recall across materials science, industry, and engineering lore.
+              </p>
+              <ul class="event-specs">
+                <li><span>Rounds</span><strong>Prelims + Buzzer Finals</strong></li>
+                <li><span>Eligibility</span><strong>Open to All</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 3: Metallocscape -->
+            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Technical · Showcase</span>
+                <span class="event-index mono-tag">03</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">🔬</div>
+              <h3>Metallocscape</h3>
+              <p>
+                Present your research vision on next-generation alloys, critical minerals, biomaterials, or green steel in Metallum's signature technical poster presentation contest.
+              </p>
+              <ul class="event-specs">
+                <li><span>Focus</span><strong>Research &amp; Innovation</strong></li>
+                <li><span>Review</span><strong>Faculty &amp; Industry Jury</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 4: Microstructure Mastery -->
+            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Technical · Lab Craft</span>
+                <span class="event-index mono-tag">04</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">🧪</div>
+              <h3>Microstructure Mastery</h3>
+              <p>
+                Put real metallographic precision to the test—from mirror-finish specimen preparation and etching to phase identification and failure diagnosis under the microscope.
+              </p>
+              <ul class="event-specs">
+                <li><span>Venue</span><strong>Metallography Lab, IIESTS</strong></li>
+                <li><span>Type</span><strong>Hands-On Evaluation</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 5: Industrial Case Study -->
+            <article class="event-card glass reveal-up" data-cat="tech" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Technical · Case Study</span>
+                <span class="event-index mono-tag">05</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">🏭</div>
+              <h3>Industrial Case Challenge</h3>
+              <p>
+                Solve live bottlenecks from modern steelmaking, decarbonization, and plant optimization. Craft technically grounded, economically viable strategies for industry leaders.
+              </p>
+              <ul class="event-specs">
+                <li><span>Domains</span><strong>Process &amp; Sustainability</strong></li>
+                <li><span>Deliverable</span><strong>Deck + Q&amp;A Defense</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 6: Chess Pre-Event -->
+            <article class="event-card glass reveal-up" data-cat="pre" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Pre-Event · Strategy</span>
+                <span class="event-index mono-tag">06</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">♟️</div>
+              <h3>64-Square Showdown</h3>
+              <p>
+                Kick off the Metallum 8.0 season with our signature Chess Pre-Event—where tactics, foresight, and nerve collide across intense rapid rounds ahead of the main fest.
+              </p>
+              <ul class="event-specs">
+                <li><span>Format</span><strong>Swiss / Knockout Rapid</strong></li>
+                <li><span>Window</span><strong>Pre-Fest · Jan 2027</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>View Rules &amp; Register</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Event 7: Industrial Workshops & Talks -->
+            <article class="event-card glass reveal-up" data-cat="pre" data-tilt="true">
+              <div class="event-top">
+                <span class="event-tag glass-pill">Symposium · Workshops</span>
+                <span class="event-index mono-tag">07</span>
+              </div>
+              <div class="event-icon-box glass-prism" aria-hidden="true">🎙️</div>
+              <h3>Frontier Talks &amp; Workshops</h3>
+              <p>
+                Interactive sessions led by metallurgical scientists, plant directors, and computational materials experts covering AI in metallurgy, additive manufacturing, and career roadmaps.
+              </p>
+              <ul class="event-specs">
+                <li><span>Access</span><strong>Certificate Included</strong></li>
+                <li><span>Schedule</span><strong>01 – 03 Feb 2027</strong></li>
+              </ul>
+              <a href="#login" class="btn-glass-ghost btn-card">
+                <span>Reserve Your Seat</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ACCOMMODATION SECTION ==================== -->
+      <section id="accommodation" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">03 // YOUR STAY AT METALLUM</span>
+          <h2 class="section-title">Experience Comfort &amp; <span class="gradient-text">Convenience</span></h2>
+          <p class="section-sub">
+            Travelling from outside Howrah or Kolkata? Enjoy a seamless stay inside the IIEST Shibpur campus so you can focus completely on competitions, workshops, and networking.
+          </p>
+        </div>
+
+        <div class="stay-grid">
+          <!-- Left: 4 Amenity Floating Tiles -->
+          <div class="amenities-grid">
+            <article class="amenity-tile glass reveal-up" data-tilt="true">
+              <span class="amenity-icon glass-prism" aria-hidden="true">🛏️</span>
+              <h3>Comfortable Stay</h3>
+              <p>Clean, well-maintained and hygienic campus dormitories within walking distance of all event venues.</p>
+            </article>
+
+            <article class="amenity-tile glass reveal-up" data-tilt="true">
+              <span class="amenity-icon glass-prism" aria-hidden="true">📶</span>
+              <h3>High-Speed Wi-Fi</h3>
+              <p>24/7 uninterrupted campus connectivity so hackathon and case-study teams never lose momentum.</p>
+            </article>
+
+            <article class="amenity-tile glass reveal-up" data-tilt="true">
+              <span class="amenity-icon glass-prism" aria-hidden="true">🛡️</span>
+              <h3>24/7 Security</h3>
+              <p>Safe, round-the-clock monitored campus premises with dedicated student hospitality volunteers.</p>
+            </article>
+
+            <article class="amenity-tile glass reveal-up" data-tilt="true">
+              <span class="amenity-icon glass-prism" aria-hidden="true">🍽️</span>
+              <h3>Food &amp; Dining</h3>
+              <p>Nutritious, freshly prepared meals included directly in your fest hospitality package.</p>
+            </article>
+          </div>
+
+          <!-- Right: Holographic Liquid-Glass Pass Card -->
+          <aside class="stay-pass-card glass-heavy reveal-up" data-tilt="true">
+            <div class="pass-shimmer" aria-hidden="true"></div>
+            <div class="pass-header">
+              <span class="slot-badge">LIMITED SLOTS</span>
+              <span class="mono-tag">METALLUM 8.0 PASS</span>
+            </div>
+
+            <h3>Standard Package</h3>
+            <div class="price-lockup">
+              <span class="currency">₹</span>
+              <strong class="amount">799</strong>
+              <span class="per-unit">/ person</span>
+            </div>
+
+            <ul class="pass-perks">
+              <li><span class="check-orb" aria-hidden="true">✓</span>Official Metallum 8.0 Welcome Kit</li>
+              <li><span class="check-orb" aria-hidden="true">✓</span>Free Official Fest Merchandise</li>
+              <li><span class="check-orb" aria-hidden="true">✓</span>Campus Meal Coupons Included</li>
+              <li><span class="check-orb" aria-hidden="true">✓</span>3 Days / 2 Nights Campus Stay</li>
+            </ul>
+
+            <a href="#login" class="btn-glass-primary btn-lg full-width">
+              <span>Book Accommodation</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </a>
+            <p class="pass-note">Dates &amp; check-in windows will sync automatically once the final February 2027 schedule locks.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE LOGIN & SIGN UP PORTAL ==================== -->
+      <section id="login" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">04 // PARTICIPANT ACCESS PORTAL</span>
+          <h2 class="section-title">Forge Your <span class="gradient-text">Metallum ID</span></h2>
+          <p class="section-sub">
+            Sign in to manage team entries and accommodation passes, or create your Metallum 8.0 participant account in seconds.
+          </p>
+        </div>
+
+        <div class="auth-layout">
+
+          <!-- Left Info & Digital Pass Perks -->
+          <div class="auth-showcase glass-prism reveal-up">
+            <div class="auth-showcase-badge glass-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="mono-tag">UNIFIED FEST PASSPORT · 2027</span>
+            </div>
+
+            <h3>One Account. Every Track, Workshop &amp; Campus Pass.</h3>
+            <p>
+              Registering gives you a unique digital Metallum ID used across all technical competitions, lab check-ins, certificates, and IIEST Shibpur campus accommodation.
+            </p>
+
+            <div class="portal-perks">
+              <div class="portal-perk-item glass">
+                <span class="perk-emoji" aria-hidden="true">⚡</span>
+                <div>
+                  <strong>Instant Team Sync</strong>
+                  <span>Add teammates for M-Code, Quiz, and Case Challenges with one code.</span>
+                </div>
+              </div>
+              <div class="portal-perk-item glass">
+                <span class="perk-emoji" aria-hidden="true">🎫</span>
+                <div>
+                  <strong>Digital QR Entry &amp; Stay Pass</strong>
+                  <span>Fast check-in at IIEST Shibpur gates, hostels, and seminar halls.</span>
+                </div>
+              </div>
+              <div class="portal-perk-item glass">
+                <span class="perk-emoji" aria-hidden="true">📜</span>
+                <div>
+                  <strong>Verified E-Certificates</strong>
+                  <span>Automatic participation &amp; merit certificates unlocked post-fest.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Pure-CSS Animated Login / Sign Up Glass Console -->
+          <div class="auth-console glass-heavy reveal-up">
+            <!-- Pure-CSS Mode Toggle Radios -->
+            <input type="radio" name="auth-mode" id="mode-login" class="state-toggle" checked />
+            <input type="radio" name="auth-mode" id="mode-signup" class="state-toggle" />
+
+            <!-- Reactive Header with Color-Morphing Liquid Emblem -->
+            <div class="auth-console-top">
+              <div class="auth-emblem" aria-hidden="true">
+                <span class="emblem-core"></span>
+              </div>
+              <div class="auth-heading-stack">
+                <span class="mono-tag auth-mode-tag-login">WELCOME BACK · SIGN IN</span>
+                <span class="mono-tag auth-mode-tag-signup">NEW CHALLENGER · JOIN 8.0</span>
+                <h3 class="auth-title-login">Access Your Portal</h3>
+                <h3 class="auth-title-signup">Create Metallum ID</h3>
+              </div>
+            </div>
+
+            <!-- Bouncy Sliding Segmented Switcher -->
+            <div class="auth-switcher glass" role="tablist" aria-label="Switch between Log In and Sign Up">
+              <span class="switcher-thumb" aria-hidden="true"></span>
+              <label for="mode-login" class="switcher-btn" role="tab">Log In</label>
+              <label for="mode-signup" class="switcher-btn" role="tab">Sign Up</label>
+            </div>
+
+            <!-- Animated Dual-Panel Viewport -->
+            <div class="auth-viewport">
+              <div class="auth-track">
+
+                <!-- PANEL 1: LOG IN -->
+                <form class="auth-panel panel-login" id="login-form" action="#login" method="post" novalidate>
+                  <div class="float-field">
+                    <input type="email" id="login-email" name="email" placeholder=" " autocomplete="email" required />
+                    <label for="login-email">Email Address or Metallum ID</label>
+                    <span class="field-accent" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="float-field">
+                    <input type="password" id="login-password" name="password" placeholder=" " autocomplete="current-password" required />
+                    <label for="login-password">Password</label>
+                    <span class="field-accent" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="auth-options-row">
+                    <label class="mini-switch">
+                      <input type="checkbox" name="remember" checked />
+                      <span class="mini-slider" aria-hidden="true"></span>
+                      <span>Keep me signed in</span>
+                    </label>
+                    <a href="#contact" class="forgot-link">Forgot password?</a>
+                  </div>
+
+                  <button type="submit" class="btn-glass-primary btn-lg full-width auth-submit-btn">
+                    <span>Enter Metallum 8.0</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+                  </button>
+
+                  <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+
+                  <div class="oauth-row">
+                    <button type="button" class="btn-glass-ghost oauth-btn" data-provider="google">
+                      <span class="oauth-badge" aria-hidden="true">G</span>
+                      <span>Google</span>
+                    </button>
+                    <button type="button" class="btn-glass-ghost oauth-btn" data-provider="iiest">
+                      <span class="oauth-badge" aria-hidden="true">🏛</span>
+                      <span>IIEST Mail</span>
+                    </button>
+                  </div>
+
+                  <p class="auth-switch-prompt">
+                    New to Metallum 8.0?
+                    <label for="mode-signup" class="inline-switch-trigger">Create an account →</label>
+                  </p>
+                </form>
+
+                <!-- PANEL 2: SIGN UP -->
+                <form class="auth-panel panel-signup" id="signup-form" action="#login" method="post" novalidate>
+                  <div class="float-field">
+                    <input type="text" id="signup-name" name="fullname" placeholder=" " autocomplete="name" required />
+                    <label for="signup-name">Full Name</label>
+                    <span class="field-accent" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="field-pair">
+                    <div class="float-field">
+                      <input type="email" id="signup-email" name="email" placeholder=" " autocomplete="email" required />
+                      <label for="signup-email">Email Address</label>
+                      <span class="field-accent" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="float-field">
+                      <input type="tel" id="signup-phone" name="phone" placeholder=" " autocomplete="tel" required />
+                      <label for="signup-phone">Phone Number</label>
+                      <span class="field-accent" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <div class="float-field">
+                    <input type="text" id="signup-college" name="college" placeholder=" " autocomplete="organization" required />
+                    <label for="signup-college">College / Institution &amp; Department</label>
+                    <span class="field-accent" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="float-field">
+                    <input type="password" id="signup-password" name="password" placeholder=" " autocomplete="new-password" required />
+                    <label for="signup-password">Create Password</label>
+                    <span class="field-accent" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- Interactive Bouncy Role Selector -->
+                  <div class="role-selector" role="radiogroup" aria-label="Select participant category">
+                    <span class="role-caption mono-tag">PARTICIPANT TYPE</span>
+                    <div class="role-pills">
+                      <label class="role-pill">
+                        <input type="radio" name="role" value="external" checked />
+                        <span>Student</span>
+                      </label>
+                      <label class="role-pill">
+                        <input type="radio" name="role" value="iiest" />
+                        <span>IIESTian</span>
+                      </label>
+                      <label class="role-pill">
+                        <input type="radio" name="role" value="industry" />
+                        <span>Alumni / Pro</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-glass-primary btn-lg full-width auth-submit-btn">
+                    <span>Forge My Account</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+                  </button>
+
+                  <p class="auth-switch-prompt">
+                    Already have a Metallum ID?
+                    <label for="mode-login" class="inline-switch-trigger">← Back to Log In</label>
+                  </p>
+                </form>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SPONSORS SECTION ==================== -->
+      <section id="sponsors" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">05 // INDUSTRY ALLIANCES</span>
+          <h2 class="section-title">Sponsors &amp; <span class="gradient-text">Partners</span></h2>
+          <p class="section-sub">
+            Backed by metallurgical trailblazers, industrial leaders, and academic institutions powering India's next wave of materials engineers.
+          </p>
+        </div>
+
+        <div class="sponsors-stage">
+          <!-- Tier 1: Title Partner -->
+          <div class="sponsor-tier reveal-up">
+            <span class="tier-label mono-tag">TITLE PARTNER</span>
+            <div class="sponsor-row tier-title">
+              <div class="sponsor-capsule glass-heavy">
+                <span class="placeholder-logo">TITLE SPONSOR 2027</span>
+                <small>Slot Open · Drop Logo SVG/PNG Here</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Powered By / Gold -->
+          <div class="sponsor-tier reveal-up">
+            <span class="tier-label mono-tag">POWERED BY &amp; GOLD PARTNERS</span>
+            <div class="sponsor-row tier-gold">
+              <div class="sponsor-capsule glass">
+                <span class="placeholder-logo">GOLD PARTNER 01</span>
+              </div>
+              <div class="sponsor-capsule glass">
+                <span class="placeholder-logo">GOLD PARTNER 02</span>
+              </div>
+              <div class="sponsor-capsule glass">
+                <span class="placeholder-logo">GOLD PARTNER 03</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Industry & Ecosystem -->
+          <div class="sponsor-tier reveal-up">
+            <span class="tier-label mono-tag">ECOSYSTEM &amp; TECHNICAL PARTNERS</span>
+            <div class="sponsor-row tier-silver">
+              <div class="sponsor-capsule glass"><span>PARTNER 01</span></div>
+              <div class="sponsor-capsule glass"><span>PARTNER 02</span></div>
+              <div class="sponsor-capsule glass"><span>PARTNER 03</span></div>
+              <div class="sponsor-capsule glass"><span>PARTNER 04</span></div>
+            </div>
+          </div>
+
+          <!-- Become a Sponsor Callout -->
+          <div class="sponsor-cta-bar glass-prism reveal-up">
+            <div>
+              <h3>Partner with METALLUM 8.0</h3>
+              <p>Connect your brand directly with top engineering talent, faculty researchers, and industry speakers at IIEST Shibpur.</p>
+            </div>
+            <a href="#contact" class="btn-glass-primary">Request Sponsorship Deck</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TEAM SECTION ==================== -->
+      <section id="team" class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-tag">06 // THE ARCHITECTS</span>
+          <h2 class="section-title">Organising <span class="gradient-text">Team</span></h2>
+          <p class="section-sub">
+            Driven by the Society of Student Metallurgists (SSM) — core leads, technical architects, designers, and hospitality coordinators crafting Metallum 8.0.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card glass reveal-up" data-tilt="true">
+            <div class="avatar-ring glass-prism" aria-hidden="true"><span>FC</span></div>
+            <h3>Fest Convener</h3>
+            <p class="team-role">Core Leadership · SSM</p>
+            <span class="team-wing glass-pill">Overall Operations</span>
+          </article>
+
+          <article class="team-card glass reveal-up" data-tilt="true">
+            <div class="avatar-ring glass-prism" aria-hidden="true"><span>TW</span></div>
+            <h3>Web &amp; Tech Lead</h3>
+            <p class="team-role">Digital Architecture</p>
+            <span class="team-wing glass-pill">Web &amp; Technical</span>
+          </article>
+
+          <article class="team-card glass reveal-up" data-tilt="true">
+            <div class="avatar-ring glass-prism" aria-hidden="true"><span>DP</span></div>
+            <h3>Design &amp; Production</h3>
+            <p class="team-role">Visuals &amp; Stagecraft</p>
+            <span class="team-wing glass-pill">Design &amp; Decor</span>
+          </article>
+
+          <article class="team-card glass reveal-up" data-tilt="true">
+            <div class="avatar-ring glass-prism" aria-hidden="true"><span>SP</span></div>
+            <h3>Sponsorship &amp; PR</h3>
+            <p class="team-role">Industry Outreach</p>
+            <span class="team-wing glass-pill">Corporate Relations</span>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== CONTACT & FLOATING GLASS FOOTER ==================== -->
+    <footer id="contact" class="footer-wrapper section-container" role="contentinfo">
+      <div class="footer-dock glass-heavy reveal-up">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-brand">
+            <a href="#home" class="brand">
+              <span class="brand-crest" aria-hidden="true"><span class="crest-core"></span></span>
+              <span class="brand-copy">
+                <strong>METALLUM</strong>
+                <small>8.0 · 2027</small>
+              </span>
+            </a>
+            <p>
+              The Annual Technical Fest of the Department of Metallurgy and Materials Engineering, IIEST Shibpur—where innovation meets industry, culture, and competition.
+            </p>
+            <div class="social-row" aria-label="Social Media Links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="Instagram">IG</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="Facebook">FB</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="YouTube">YT</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-orb glass" aria-label="LinkedIn">IN</a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h4 class="mono-tag">QUICK LINKS</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Metallum</a></li>
+              <li><a href="#events">Events &amp; Tracks</a></li>
+              <li><a href="#accommodation">Accommodation</a></li>
+              <li><a href="#login">Login / Sign Up</a></li>
+              <li><a href="#sponsors">Sponsors</a></li>
+              <li><a href="#team">Our Team</a></li>
+            </ul>
+          </div>
+
+          <!-- Location & Direct Contact -->
+          <div class="footer-col">
+            <h4 class="mono-tag">LOCATION</h4>
+            <address class="footer-address">
+              Department of Metallurgy &amp; Materials Engineering<br />
+              IIEST Shibpur, P.O. Botanic Garden<br />
+              Howrah, West Bengal – 711103, India
+            </address>
+            <a href="mailto:metallum@iiests.ac.in" class="contact-pill glass-pill">
+              <span>✉ Contact Organising Desk</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2027 Metallum 8.0, IIEST Shibpur — All Rights Reserved.</span>
+          <span class="mono-tag">CRAFTED BY SSM · METALLUM WEB TEAM</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.site-shell -->
+</body>
+</html>

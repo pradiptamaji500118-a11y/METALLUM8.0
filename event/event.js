@@ -1403,7 +1403,42 @@
   /* ------------------------------------------------------------------------
      REGISTRATION FORM INTERACTIONS & VALIDATION
      ------------------------------------------------------------------------ */
+  function generateEventPassId(prefix) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 5; i += 1) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return `MT8-${prefix}-${code}`;
+  }
+
+  async function syncLiveSessionOnEventPage() {
+    const db = window.METALLUM_DB;
+    if (!db?.isConfigured) return;
+
+    const { data } = await db.client.auth.getSession();
+    const authUser = data?.session?.user;
+    const navLoginSpan = document.querySelector('#event-nav-login span');
+
+    if (authUser) {
+      const profile = await db.fetchProfile(authUser);
+      if (profile && navLoginSpan) {
+        navLoginSpan.textContent = profile.name.trim().split(/\s+/)[0].slice(0, 10);
+      }
+      renderUserBox();
+      prefillFromSession();
+    } else {
+      db.clearCachedSession();
+      if (navLoginSpan) navLoginSpan.textContent = 'Login';
+      renderUserBox();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     REGISTRATION FORM INTERACTIONS, VALIDATION & LIVE SUPABASE INSERT
+     ------------------------------------------------------------------------ */
   function initRegistrationHandlers() {
+    const db = window.METALLUM_DB;
     const form = document.getElementById('event-registration-form');
     const addMemberBtn = document.getElementById('add-member-btn');
     const teammatesList = document.getElementById('teammates-list');
@@ -1488,7 +1523,7 @@
       if (e.target instanceof HTMLElement) clearErr(e.target);
     });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       let valid = true;
 
@@ -1568,45 +1603,74 @@
         return;
       }
 
+      if (!db?.isConfigured) {
+        showToast('Paste your Supabase URL & Publishable Key in supabase-config.js first.', 'error');
+        return;
+      }
+
       const submitBtn = document.getElementById('reg-submit-btn');
       const btnText = submitBtn?.querySelector('span');
       const prevLabel = btnText ? btnText.textContent : 'Confirm Event Registration';
 
       if (submitBtn) submitBtn.disabled = true;
-      if (btnText) btnText.textContent = 'Submitting Registration...';
+      if (btnText) btnText.textContent = 'Submitting to METALLUM DB...';
 
-      setTimeout(() => {
-        const passId = `MT8-${activeEvent.passPrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+      try {
+        const { data: sessionData } = await db.client.auth.getSession();
+        const authUser = sessionData?.session?.user || null;
+
+        const passId = generateEventPassId(activeEvent.passPrefix);
         const memberRows = Array.from(form.querySelectorAll('#teammates-list [data-member-row]'));
         const members = memberRows.map((row) => ({
           name: row.querySelector('input[name="member_name[]"]')?.value.trim() || '',
           contact: row.querySelector('input[name="member_contact[]"]')?.value.trim() || ''
         }));
 
-        const payload = {
-          passId,
-          eventId: activeEvent.id,
-          eventTitle: activeEvent.title,
-          teamName: activeEvent.maxTeam > 1 ? teamName.value.trim() : '',
-          leader: {
-            name: leadName.value.trim(),
-            email: leadEmail.value.trim(),
-            phone: leadPhone.value.trim(),
-            college: college.value.trim(),
-            department: dept.value.trim(),
-            year: year.value
-          },
+        /* Collect all dynamic event-specific inputs (BGMI ID, Riot ID, GitHub, Topic, etc.) */
+        const extraFields = {};
+        form.querySelectorAll('#event-specific-fields input').forEach((inp) => {
+          const val = inp.value.trim();
+          if (inp.name && val) {
+            extraFields[inp.name] = val;
+          }
+        });
+
+        const dbRow = {
+          pass_id: passId,
+          user_id: authUser ? authUser.id : null,
+          event_id: activeEvent.id,
+          event_title: activeEvent.title,
+          team_name: activeEvent.maxTeam > 1 ? teamName.value.trim() : '',
+          leader_name: leadName.value.trim(),
+          leader_email: leadEmail.value.trim().toLowerCase(),
+          leader_phone: leadPhone.value.trim(),
+          college: college.value.trim(),
+          department: dept.value.trim(),
+          academic_year: year.value,
           members,
-          needAccommodation: Boolean(document.getElementById('reg-need-stay')?.checked),
-          submittedAt: new Date().toISOString()
+          extra_fields: extraFields,
+          need_accommodation: Boolean(document.getElementById('reg-need-stay')?.checked),
+          status: 'confirmed'
         };
 
-        recordRegisteredEvent(activeEvent.title, payload);
+        /* Insert into Postgres (omitting .select() so guest registrations pass anti-scraping RLS) */
+        const { error } = await db.client.from('event_registrations').insert(dbRow);
 
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnText) btnText.textContent = prevLabel;
+        if (error) {
+          if (error.code === '23505') {
+            setErr(leadEmail, 'This email is already registered for this event');
+            throw new Error(`This email is already registered for ${activeEvent.title}.`);
+          }
+          throw new Error(error.message || 'Registration could not be saved.');
+        }
 
-        /* Display Confirmation Pass Card */
+        /* Sync local cache & live user activity if signed in */
+        recordRegisteredEvent(activeEvent.title, { ...dbRow, submittedAt: new Date().toISOString() });
+        if (authUser) {
+          await db.fetchUserActivity(authUser);
+        }
+
+        /* Show Liquid-Glass Confirmation Pass */
         form.hidden = true;
         const successPanel = document.getElementById('reg-success-panel');
         if (successPanel) {
@@ -1614,16 +1678,26 @@
           document.getElementById('success-pass-id').textContent = passId;
           document.getElementById('success-message').textContent =
             activeEvent.maxTeam > 1
-              ? `Team "${payload.teamName}" is registered for ${activeEvent.title}!`
-              : `${payload.leader.name}, your solo slot for ${activeEvent.title} is locked in!`;
+              ? `Team "${dbRow.team_name}" is officially registered for ${activeEvent.title}!`
+              : `${dbRow.leader_name}, your solo slot for ${activeEvent.title} is locked in!`;
           document.getElementById('success-meta').textContent =
-            `Confirmation details for ${payload.leader.email} · ${payload.leader.college} (${1 + members.length} participant${members.length ? 's' : ''}). Keep your Pass ID safe for check-in.`;
+            `Saved for ${dbRow.leader_email} · ${dbRow.college} (${1 + members.length} participant${members.length ? 's' : ''}). Keep your Pass ID safe for check-in.`;
           successPanel.hidden = false;
           successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         showToast(`Registered for ${activeEvent.title} (${passId})!`, 'success');
-      }, 650);
+      } catch (err) {
+        if (!prefersReducedMotion()) {
+          form.classList.remove('shake-error');
+          void form.offsetWidth;
+          form.classList.add('shake-error');
+        }
+        showToast(err.message || 'Could not complete registration. Please try again.', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnText) btnText.textContent = prevLabel;
+      }
     });
   }
 
@@ -1639,7 +1713,8 @@
     const requestedEvent = (params.get('event') || 'metalloscape').toLowerCase();
     const action = params.get('action');
 
-    switchEventSmoothly(requestedEvent, false);
+    renderEvent(requestedEvent, false);
+    syncLiveSessionOnEventPage();
 
     /* Handle browser Back/Forward across switched events */
     window.addEventListener('popstate', () => {

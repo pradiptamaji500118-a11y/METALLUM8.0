@@ -4,6 +4,14 @@
   const db = window.METALLUM_DB;
   const supabase = db?.client || db?.supabase || null;
 
+  const COL_ALIASES = {
+    name: ['full_name', 'name'],
+    phone: ['phone', 'mobile', 'phone_number'],
+    college: ['college', 'institution', 'institute'],
+    dept: ['department', 'branch', 'dept'],
+    year: ['year', 'year_of_study', 'academic_year', 'study_year', 'batch']
+  };
+
   const state = {
     user: null,
     rawProfile: {},
@@ -29,7 +37,7 @@
     el.className = `toast ${type}`;
     el.textContent = msg;
     $('toast-stack').appendChild(el);
-    setTimeout(() => el.remove(), 3400);
+    setTimeout(() => el.remove(), 3800);
   }
 
   function pick(obj, keys, fallback = '') {
@@ -37,6 +45,10 @@
       if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
     }
     return fallback;
+  }
+
+  function detectColumn(obj, aliases) {
+    return aliases.find((k) => Object.prototype.hasOwnProperty.call(obj || {}, k)) || null;
   }
 
   function statusMeta(raw) {
@@ -129,19 +141,20 @@
     const p = state.rawProfile;
     const meta = state.user.user_metadata || {};
 
-    const name = pick(p, ['full_name', 'name'], meta.full_name || meta.name || state.user.email.split('@')[0]);
+    const name = pick(p, COL_ALIASES.name, meta.full_name || meta.name || state.user.email.split('@')[0]);
     const email = pick(p, ['email'], state.user.email);
     const mtId = pick(p, ['metallum_id'], 'MT27-PENDING');
-    const phone = pick(p, ['phone', 'mobile', 'phone_number'], '');
-    const college = pick(p, ['college', 'institution', 'institute'], '');
-    const dept = pick(p, ['department', 'branch'], '');
-    const year = pick(p, ['year', 'year_of_study', 'academic_year'], '');
+    const phone = pick(p, COL_ALIASES.phone, '');
+    const college = pick(p, COL_ALIASES.college, '');
+    const dept = pick(p, COL_ALIASES.dept, '');
+    const year = pick(p, COL_ALIASES.year, '');
     const isAdmin = Boolean(p.is_admin);
 
     // Card fields
     $('card-name').textContent = name;
     $('card-email').textContent = email;
-    $('card-college').textContent = college || 'Add your college in Profile Details';
+    const subline = [college, dept, year].filter(Boolean).join(' · ');
+    $('card-college').textContent = subline || 'Add your college, department & year below';
     $('card-metallum-id').textContent = mtId;
     $('welcome-heading').textContent = `Welcome, ${name.split(' ')[0]}`;
 
@@ -204,26 +217,30 @@
     btn.textContent = 'Saving…';
 
     try {
-      const p = state.rawProfile;
-      const nameCol = 'full_name' in p ? 'full_name' : 'name';
-      const phoneCol = 'phone' in p ? 'phone' : ('mobile' in p ? 'mobile' : 'phone');
-      const collegeCol = 'college' in p ? 'college' : ('institution' in p ? 'institution' : 'college');
-      const deptCol = 'department' in p ? 'department' : ('branch' in p ? 'branch' : 'department');
-      const yearCol = 'year' in p ? 'year' : ('year_of_study' in p ? 'year_of_study' : 'year');
-
-      // Only update columns that exist in the user's profiles row (or core fields)
-      const candidates = {
-        [nameCol]: $('inp-name').value.trim(),
-        [phoneCol]: $('inp-phone').value.trim(),
-        [collegeCol]: $('inp-college').value.trim(),
-        [deptCol]: $('inp-dept').value.trim(),
-        [yearCol]: $('inp-year').value
+      const p = state.rawProfile || {};
+      const fieldValues = {
+        name: $('inp-name').value.trim(),
+        phone: $('inp-phone').value.trim(),
+        college: $('inp-college').value.trim(),
+        dept: $('inp-dept').value.trim(),
+        year: $('inp-year').value
       };
 
       const payload = {};
-      Object.entries(candidates).forEach(([col, val]) => {
-        if (col in p || col === nameCol) payload[col] = val;
+      const missingCols = [];
+
+      Object.entries(COL_ALIASES).forEach(([key, aliases]) => {
+        const col = detectColumn(p, aliases);
+        if (col) {
+          payload[col] = fieldValues[key];
+        } else if (fieldValues[key]) {
+          missingCols.push(aliases[0]);
+        }
       });
+
+      if (!Object.keys(payload).length) {
+        throw new Error('No matching editable columns found in public.profiles.');
+      }
 
       const { data, error } = await supabase
         .from('profiles')
@@ -235,9 +252,24 @@
       if (error) throw error;
 
       state.rawProfile = data || { ...state.rawProfile, ...payload };
+
+      // Keep main site cached session name fresh
+      try {
+        const cached = JSON.parse(localStorage.getItem('metallum8_user_session') || 'null');
+        if (cached) {
+          cached.name = pick(state.rawProfile, COL_ALIASES.name, cached.name);
+          localStorage.setItem('metallum8_user_session', JSON.stringify(cached));
+        }
+      } catch { /* ignore storage errors */ }
+
       renderProfile();
       setProfileEditMode(false);
-      toast('Profile details updated!');
+
+      if (missingCols.length) {
+        toast(`Saved, but add missing column(s) in Supabase: ${missingCols.join(', ')}`, 'err');
+      } else {
+        toast('Profile details updated!');
+      }
     } catch (err) {
       toast(`Could not save: ${err.message}`, 'err');
     } finally {
@@ -318,7 +350,7 @@
       if (receipt) {
         items.push({
           kind: 'Merch Receipt',
-          title: `T-Shirt Order (${pick(t, ['size'], 'Std')})`,
+          title: `T-Shirt Order (${pick(t, ['size', 'tshirt_size'], 'Std')})`,
           field: 'receipt',
           value: receipt,
           date: t.created_at
@@ -393,7 +425,7 @@
         const qty = pick(t, ['quantity', 'qty'], 1);
         const utr = pick(t, ['utr', 'transaction_id', 'payment_ref'], '—');
         const receipt = pick(t, ['receipt_path', 'receipt_url', 'payment_screenshot'], '');
-        const st = statusMeta(pick(t, ['status', 'payment_status'], 'pending'));
+        const st = statusMeta(pick(t, ['payment_status', 'status', 'order_status', 'verification_status'], 'pending'));
 
         return `
           <article class="glass-card item-card">
@@ -426,11 +458,11 @@
         </div>`;
     } else {
       const latest = state.stays[0];
-      const stTop = statusMeta(pick(latest, ['status', 'payment_status'], 'pending'));
+      const stTop = statusMeta(pick(latest, ['payment_status', 'status'], 'pending'));
       $('stat-stay').textContent = stTop.label === 'CONFIRMED' || stTop.label === 'VERIFIED' ? 'Yes' : 'Pend';
 
       sBox.innerHTML = state.stays.map((s) => {
-        const st = statusMeta(pick(s, ['status', 'payment_status'], 'pending'));
+        const st = statusMeta(pick(s, ['payment_status', 'status'], 'pending'));
         const days = pick(s, ['days', 'nights', 'duration'], '12–14 Feb 2027');
         const checkin = pick(s, ['check_in', 'checkin_date'], '11 Feb 2027 (Evening)');
         const receipt = pick(s, ['receipt_path', 'receipt_url'], '');
@@ -462,7 +494,6 @@
       window.open(pathOrUrl, '_blank', 'noopener');
       return;
     }
-    // Try common bucket names used in METALLUM 8.0
     const buckets = ['payment-receipts', 'receipts', 'submissions', 'event-uploads'];
     for (const bucket of buckets) {
       const cleanPath = pathOrUrl.replace(new RegExp(`^${bucket}/`), '');
@@ -662,7 +693,6 @@
 
     state.user = session.user;
 
-    // Fetch profile + all participant tables in parallel
     const [profRes, events, tshirts, stays] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', state.user.id).maybeSingle(),
       fetchUserRows('event_registrations'),

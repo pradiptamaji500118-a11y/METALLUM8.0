@@ -1,0 +1,593 @@
+/* ==========================================================================
+   METALLUM 8.0 (2027) — ADMIN COMMAND DECK STYLESHEET (admin/admin.css)
+   Extends ../styles.css · Liquid Glass · Mobile & Desktop Desk Ready
+   ========================================================================== */
+
+.admin-main {
+  padding-top: calc(clamp(6.4rem, 10vw, 7.8rem) + env(safe-area-inset-top, 0px));
+  padding-bottom: 4rem;
+}
+
+.admin-nav-meta {
+  display: flex;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   1. SECURITY GATE CARD
+   -------------------------------------------------------------------------- */
+.admin-gate-wrap {
+  min-height: 62dvh;
+  display: grid;
+  place-items: center;
+}
+
+.admin-gate-card {
+  width: min(520px, 100%);
+  padding: clamp(1.8rem, 4.5vw, 2.8rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.gate-orb {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border-strong);
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+
+.admin-gate-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.admin-gate-card p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  max-width: 44ch;
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. WORKSPACE HEADER & KPI METRIC CARDS
+   -------------------------------------------------------------------------- */
+.admin-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+.admin-workspace[hidden],
+.admin-gate-wrap[hidden],
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-head-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.admin-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.6vw, 3rem);
+  line-height: 1.06;
+  margin-bottom: 0.35rem;
+}
+
+.admin-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+.admin-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.kpi-card {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.kpi-label {
+  color: var(--accent-2);
+  font-size: 0.68rem;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3. WORKSPACE TABS & BREAKDOWN CHIPS
+   -------------------------------------------------------------------------- */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.48rem;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.admin-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.42s var(--spring-bounce),
+    background 0.35s ease,
+    color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.admin-tab-btn:hover {
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.admin-tab-btn.is-active {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 8px 22px var(--accent-glow);
+}
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: cardPop 0.42s var(--spring-bounce) both;
+}
+
+.breakdown-strip {
+  padding: 0.85rem 1.05rem;
+  border-radius: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.35s var(--spring-bounce), border-color 0.25s ease;
+}
+
+.stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-2);
+  color: var(--text-primary);
+}
+
+.stat-pill strong {
+  font-family: var(--font-mono);
+  color: var(--accent-2);
+}
+
+/* --------------------------------------------------------------------------
+   4. TOOLBAR & DATA TABLES
+   -------------------------------------------------------------------------- */
+.toolbar {
+  padding: 0.9rem 1.05rem;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(170px, 0.65fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#panel-accommodation .toolbar,
+#panel-profiles .toolbar {
+  grid-template-columns: minmax(0, 1.6fr) minmax(190px, 0.75fr);
+}
+
+.search-wrap input,
+.toolbar select {
+  width: 100%;
+  padding: 0.74rem 0.95rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--glass-border-strong);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-wrap input:focus,
+.toolbar select:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.16);
+}
+
+.toolbar select option,
+.status-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+#theme-switch:checked ~ .site-shell .toolbar select option,
+#theme-switch:checked ~ .site-shell .status-select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.table-card {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.admin-table th {
+  padding: 0.95rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border-bottom: 1px solid var(--glass-border-strong);
+  background: rgba(15, 23, 42, 0.16);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--glass-border);
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(56, 232, 255, 0.05);
+}
+
+.cell-primary {
+  display: block;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.cell-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.empty-row td {
+  text-align: center;
+  padding: 2.6rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Status Badges & Inline Controls */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.66rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.badge-confirmed,
+.badge-verified {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-pending,
+.badge-requested,
+.badge-waitlisted {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.badge-paid {
+  background: rgba(56, 232, 255, 0.16);
+  color: var(--accent-2);
+  border: 1px solid rgba(56, 232, 255, 0.4);
+}
+
+.badge-rejected,
+.badge-cancelled {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fb7185;
+  border: 1px solid rgba(239, 68, 68, 0.42);
+}
+
+.badge-admin {
+  background: rgba(157, 123, 255, 0.2);
+  color: #c4b5fd;
+  border: 1px solid rgba(157, 123, 255, 0.45);
+}
+
+#theme-switch:checked ~ .site-shell .badge-confirmed,
+#theme-switch:checked ~ .site-shell .badge-verified {
+  color: #047857;
+}
+#theme-switch:checked ~ .site-shell .badge-pending,
+#theme-switch:checked ~ .site-shell .badge-requested,
+#theme-switch:checked ~ .site-shell .badge-waitlisted {
+  color: #b45309;
+}
+#theme-switch:checked ~ .site-shell .badge-rejected,
+#theme-switch:checked ~ .site-shell .badge-cancelled {
+  color: #be123c;
+}
+#theme-switch:checked ~ .site-shell .badge-admin {
+  color: #6d28d9;
+}
+
+.status-select {
+  padding: 0.36rem 0.62rem;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: nowrap;
+}
+
+.mini-action-btn {
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.35s var(--spring-bounce), border-color 0.25s ease, background 0.25s ease;
+}
+
+.mini-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-2);
+}
+
+.mini-action-btn.act-verify {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #34d399;
+}
+.mini-action-btn.act-verify:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.mini-action-btn.act-danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fb7185;
+}
+.mini-action-btn.act-danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   5. DETAIL & RECEIPT VERIFICATION MODALS
+   -------------------------------------------------------------------------- */
+.receipt-buyer-strip {
+  padding: 0.9rem 1.05rem;
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+}
+
+.receipt-preview-stage {
+  min-height: 240px;
+  max-height: 46dvh;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: rgba(5, 8, 16, 0.4);
+}
+
+.receipt-preview-stage img {
+  max-width: 100%;
+  max-height: 42dvh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+.receipt-footer-actions {
+  justify-content: space-between;
+}
+
+.btn-reject {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fb7185;
+}
+
+.btn-verify {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+}
+
+.detail-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.detail-kv-box {
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.detail-kv-box span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
+
+.detail-kv-box strong {
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar,
+  #panel-accommodation .toolbar,
+  #panel-profiles .toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-nav-meta {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tabs {
+    width: 100%;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-tab-btn {
+    justify-content: center;
+    padding: 0.58rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .admin-head-actions {
+    width: 100%;
+  }
+
+  .admin-head-actions button {
+    flex: 1 1 auto;
+  }
+
+  .detail-kv-grid {
+    grid-template-columns: 1fr;
+  }
+}

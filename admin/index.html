@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Console | METALLUM 8.0 · IIEST Shibpur</title>
+
+  <!-- Fonts: Syne (Display), Plus Jakarta Sans (UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css?v=3" />
+  <link rel="stylesheet" href="./admin.css?v=1" />
+</head>
+<body>
+  <!-- Global Theme Toggle (Synced with Main Site) -->
+  <input type="checkbox" id="theme-switch" class="state-toggle" aria-label="Toggle Light and Dark Mode" />
+
+  <!-- Dual-Layer Sweeping Theme Wave -->
+  <div class="bg-base-dark" aria-hidden="true"></div>
+  <div class="theme-wave-rim" aria-hidden="true"></div>
+  <div class="theme-wave" aria-hidden="true"></div>
+
+  <!-- Floating Ambient Orbs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <span class="molten-orb orb-1"></span>
+    <span class="molten-orb orb-2"></span>
+    <span class="molten-orb orb-3"></span>
+    <span class="lattice-grid"></span>
+  </div>
+
+  <div class="site-shell admin-shell">
+
+    <!-- FLOATING LIQUID GLASS ADMIN NAVBAR -->
+    <header class="nav-dock" role="banner">
+      <div class="nav-capsule glass-heavy">
+        <a href="../index.html" class="brand" aria-label="Back to METALLUM 8.0 Main Site">
+          <span class="brand-crest" aria-hidden="true">
+            <span class="crest-core"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>METALLUM</strong>
+            <small>8.0 · ADMIN</small>
+          </span>
+        </a>
+
+        <div class="admin-nav-meta">
+          <span class="live-chip" id="admin-badge-chip">VERIFYING ACCESS...</span>
+        </div>
+
+        <div class="nav-actions">
+          <label for="theme-switch" class="theme-orb-toggle" title="Switch Atmosphere">
+            <span class="toggle-track">
+              <span class="track-icon icon-moon" aria-hidden="true">✦</span>
+              <span class="track-icon icon-sun" aria-hidden="true">☀</span>
+              <span class="toggle-knob"></span>
+            </span>
+          </label>
+
+          <a href="../index.html" class="btn-glass-ghost btn-sm">Main Site</a>
+          <button type="button" class="btn-glass-primary btn-sm" id="admin-signout-btn" hidden>Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section-container admin-main">
+
+      <!-- ==================== ACCESS GATE (LOADING / DENIED / SIGN IN) ==================== -->
+      <section class="admin-gate-wrap" id="admin-gate">
+        <div class="admin-gate-card glass-heavy">
+          <div class="gate-orb" id="gate-orb" aria-hidden="true">🔐</div>
+          <span class="mono-tag card-badge" id="gate-kicker">SECURITY CHECK</span>
+          <h1 id="gate-title">Checking Admin Privileges...</h1>
+          <p id="gate-message">Connecting to METALLUM 8.0 database and verifying your organiser credentials.</p>
+          <div class="gate-actions" id="gate-actions">
+            <a href="../index.html#login" class="btn-glass-primary">Go to Login Portal</a>
+            <a href="../index.html" class="btn-glass-ghost">Return Home</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROTECTED ADMIN DASHBOARD ==================== -->
+      <section class="admin-workspace" id="admin-workspace" hidden>
+
+        <!-- Dashboard Header + Live Controls -->
+        <div class="admin-head-bar">
+          <div>
+            <span class="mono-tag section-kicker">SSM CORE · FINANCE · EVENT MANAGEMENT</span>
+            <h1 class="admin-title">METALLUM 8.0 <span class="gradient-text">Command Deck</span></h1>
+            <p class="admin-subtitle" id="admin-welcome-line">Signed in as Organiser</p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn-glass-ghost" id="btn-refresh-all">
+              <span>↻ Refresh Live Data</span>
+            </button>
+            <button type="button" class="btn-glass-primary" id="btn-export-csv">
+              <span>⬇ Export Active CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Live KPI Metric Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card glass-heavy">
+            <span class="mono-tag kpi-label">EVENT REGISTRATIONS</span>
+            <strong class="kpi-value" id="kpi-events-total">0</strong>
+            <span class="kpi-sub" id="kpi-events-sub">Across 10 Main &amp; Pre-Events</span>
+          </article>
+
+          <article class="kpi-card glass-heavy">
+            <span class="mono-tag kpi-label">T-SHIRT ORDERS (₹339)</span>
+            <strong class="kpi-value" id="kpi-tshirts-total">0</strong>
+            <span class="kpi-sub" id="kpi-tshirts-sub">0 pending · ₹0 verified</span>
+          </article>
+
+          <article class="kpi-card glass-heavy">
+            <span class="mono-tag kpi-label">ACCOMMODATION (₹799)</span>
+            <strong class="kpi-value" id="kpi-stay-total">0</strong>
+            <span class="kpi-sub" id="kpi-stay-sub">0 confirmed · 0 requested</span>
+          </article>
+
+          <article class="kpi-card glass-heavy">
+            <span class="mono-tag kpi-label">METALLUM IDs</span>
+            <strong class="kpi-value" id="kpi-users-total">0</strong>
+            <span class="kpi-sub" id="kpi-users-sub">Registered portal accounts</span>
+          </article>
+        </div>
+
+        <!-- Workspace Tab Switcher -->
+        <div class="admin-tabs glass-heavy" role="tablist" aria-label="Admin Data Sections">
+          <button type="button" class="admin-tab-btn is-active" data-tab="events" role="tab" aria-selected="true">
+            <span>Events</span>
+            <span class="tab-count" id="tab-count-events">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tshirts" role="tab" aria-selected="false">
+            <span>T-Shirts</span>
+            <span class="tab-count" id="tab-count-tshirts">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="accommodation" role="tab" aria-selected="false">
+            <span>Accommodation</span>
+            <span class="tab-count" id="tab-count-stay">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="profiles" role="tab" aria-selected="false">
+            <span>Participants</span>
+            <span class="tab-count" id="tab-count-profiles">0</span>
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: EVENT REGISTRATIONS ==================== -->
+        <div class="admin-panel" id="panel-events">
+          <!-- Per-Event Live Count Chips -->
+          <div class="breakdown-strip glass" id="events-breakdown-strip"></div>
+
+          <!-- Filters -->
+          <div class="toolbar glass-heavy">
+            <div class="search-wrap">
+              <input type="search" id="search-events" placeholder="Search pass ID, team, leader, email, college..." />
+            </div>
+            <select id="filter-event-id" aria-label="Filter by Event">
+              <option value="all">All 10 Events</option>
+              <optgroup label="Main Events">
+                <option value="metalloscape">METALLOSCAPE</option>
+                <option value="nirman">NIRMAN</option>
+                <option value="ak-seal-quiz">Dr. A. K. Seal Memorial Quiz</option>
+                <option value="metapolish">METAPOLISH</option>
+                <option value="met-tricks">MET-TRICKS</option>
+                <option value="prorecruit">PRORECRUIT</option>
+              </optgroup>
+              <optgroup label="Pre-Events">
+                <option value="chess">Chess</option>
+                <option value="bgmi">BGMI</option>
+                <option value="valorant">VALORANT</option>
+                <option value="m-code">M-Code</option>
+              </optgroup>
+            </select>
+            <select id="filter-event-status" aria-label="Filter by Status">
+              <option value="all">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="waitlisted">Waitlisted</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-card glass-heavy">
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Pass ID &amp; Date</th>
+                    <th>Event</th>
+                    <th>Team / Leader</th>
+                    <th>Contact &amp; College</th>
+                    <th>Squad</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-events"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: T-SHIRT ORDERS ==================== -->
+        <div class="admin-panel" id="panel-tshirts" hidden>
+          <!-- Verified Size Tally for Bulk Merch Order -->
+          <div class="breakdown-strip glass" id="tshirt-size-strip"></div>
+
+          <div class="toolbar glass-heavy">
+            <div class="search-wrap">
+              <input type="search" id="search-tshirts" placeholder="Search order ref, name, phone, department..." />
+            </div>
+            <select id="filter-tshirt-status" aria-label="Filter by Payment Status">
+              <option value="all">All Payment Statuses</option>
+              <option value="pending">Pending Verification</option>
+              <option value="verified">Verified</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select id="filter-tshirt-size" aria-label="Filter by Size">
+              <option value="all">All Sizes</option>
+              <option value="S">Size S</option>
+              <option value="M">Size M</option>
+              <option value="L">Size L</option>
+              <option value="XL">Size XL</option>
+              <option value="XXL">Size XXL</option>
+            </select>
+          </div>
+
+          <div class="table-card glass-heavy">
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order Ref &amp; Date</th>
+                    <th>Buyer Details</th>
+                    <th>Size</th>
+                    <th>Receipt</th>
+                    <th>Payment Status</th>
+                    <th>Quick Verify</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-tshirts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: ACCOMMODATION BOOKINGS ==================== -->
+        <div class="admin-panel" id="panel-accommodation" hidden>
+          <div class="toolbar glass-heavy">
+            <div class="search-wrap">
+              <input type="search" id="search-stay" placeholder="Search booking ref, Metallum ID, name, phone, college..." />
+            </div>
+            <select id="filter-stay-status" aria-label="Filter by Booking Status">
+              <option value="all">All Statuses</option>
+              <option value="requested">Requested</option>
+              <option value="paid">Paid</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-card glass-heavy">
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Booking Ref &amp; Date</th>
+                    <th>Participant &amp; ID</th>
+                    <th>Contact</th>
+                    <th>College</th>
+                    <th>Package</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-stay"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: PARTICIPANTS / METALLUM IDs ==================== -->
+        <div class="admin-panel" id="panel-profiles" hidden>
+          <div class="toolbar glass-heavy">
+            <div class="search-wrap">
+              <input type="search" id="search-profiles" placeholder="Search MT27 ID, name, email, phone, college..." />
+            </div>
+            <select id="filter-profile-role" aria-label="Filter by Participant Role">
+              <option value="all">All Categories</option>
+              <option value="external">Student (External)</option>
+              <option value="iiest">IIESTian</option>
+              <option value="industry">Alumni / Pro</option>
+              <option value="admin">Admins Only</option>
+            </select>
+          </div>
+
+          <div class="table-card glass-heavy">
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Metallum ID</th>
+                    <th>Name</th>
+                    <th>Email &amp; Phone</th>
+                    <th>College</th>
+                    <th>Category</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-profiles"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 1: EVENT REGISTRATION DETAIL VIEW ==================== -->
+  <div class="glass-modal-backdrop" id="reg-detail-modal" role="dialog" aria-modal="true" aria-labelledby="reg-detail-title" hidden>
+    <div class="glass-modal-card glass-heavy">
+      <div class="modal-top-bar">
+        <div>
+          <span class="mono-tag modal-kicker" id="reg-detail-kicker">EVENT ENTRY</span>
+          <h3 id="reg-detail-title">Registration Details</h3>
+        </div>
+        <button type="button" class="modal-close-btn glass" data-close-modal="reg-detail-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-scroll-body" id="reg-detail-body"></div>
+      <div class="modal-footer-bar">
+        <button type="button" class="btn-glass-primary" data-close-modal="reg-detail-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: T-SHIRT RECEIPT VERIFICATION MODAL ==================== -->
+  <div class="glass-modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title" hidden>
+    <div class="glass-modal-card glass-heavy">
+      <div class="modal-top-bar">
+        <div>
+          <span class="mono-tag modal-kicker" id="receipt-modal-kicker">UPI PAYMENT VERIFICATION</span>
+          <h3 id="receipt-modal-title">Order Receipt</h3>
+        </div>
+        <button type="button" class="modal-close-btn glass" data-close-modal="receipt-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="receipt-buyer-strip glass" id="receipt-buyer-info"></div>
+
+        <div class="receipt-preview-stage glass" id="receipt-preview-stage">
+          <span class="mono-tag">Generating secure signed image URL...</span>
+        </div>
+
+        <div class="float-field">
+          <input type="text" id="receipt-admin-note" placeholder=" " />
+          <label for="receipt-admin-note">Finance Verification Note / UTR Ref (Optional)</label>
+        </div>
+      </div>
+
+      <div class="modal-footer-bar receipt-footer-actions">
+        <button type="button" class="btn-glass-ghost btn-reject" id="receipt-reject-btn">✕ Reject</button>
+        <button type="button" class="btn-glass-primary btn-verify" id="receipt-verify-btn">✓ Verify Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../supabase-config.js?v=1" defer></script>
+  <script src="./admin.js?v=1" defer></script>
+</body>
+</html>

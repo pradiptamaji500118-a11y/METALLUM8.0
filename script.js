@@ -1453,9 +1453,11 @@
           const firstName = user.name.trim().split(/\s+/)[0].slice(0, 10);
           navLoginText.textContent = firstName;
           navLoginBtn.setAttribute('title', `Signed in as ${user.name} (${user.id})`);
+           document.querySelectorAll('.nav-login-btn').forEach(btn => btn.classList.add('is-logged-in'));
         } else {
           navLoginText.textContent = 'Login';
           navLoginBtn.setAttribute('title', 'Login / Register');
+           document.querySelectorAll('.nav-login-btn').forEach(btn => btn.classList.remove('is-logged-in'));
         }
       }
       renderSessionBanner(user, registeredList);

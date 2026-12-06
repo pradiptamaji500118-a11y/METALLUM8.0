@@ -593,3 +593,33 @@ body {
   .kpi-row { grid-template-columns: repeat(2, 1fr); }
   .top-nav { border-radius: 20px; margin: 10px; }
 }
+
+/* Smooth Theme Wave Transition (Matches Main Site) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-wave-expand 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-wave-expand {
+  from {
+    clip-path: circle(0px at var(--wave-x, 50%) var(--wave-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--wave-x, 50%) var(--wave-y, 50%));
+  }
+}
+
+/* Fallback smooth fade for browsers without View Transitions */
+body,
+.top-nav,
+.glass-card,
+.pill-btn,
+.field input,
+.field select {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}

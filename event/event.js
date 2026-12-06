@@ -29,7 +29,7 @@
         'METALLOSCAPE is the signature team poster presentation competition of METALLUM 8.0. Showcase your research perspective, novel material concepts, or sustainable metallurgy breakthroughs across abstract screening and live on-campus jury defense.',
       poster: '../assets/events/metalloscape.jpg',
       icon: '🔬',
-      date: '02 Feb 2027 (Tentative)',
+      date: '12 Feb 2027 (Tentative)',
       venue: 'Netaji Bhavan, IIEST Shibpur',
       mode: 'Offline (Abstract Online)',
       prize: 'Worth ₹7,000*',
@@ -59,9 +59,9 @@
         'Confidence, delivery, and Q&A defense in front of the jury panel.'
       ],
       deadlines: [
-        { label: 'Abstract Submission', value: 'Jan 2027 (TBA)' },
-        { label: 'Final Poster Submission', value: '31 Jan 2027 (TBA)' },
-        { label: 'Final On-Campus Round', value: '02 Feb 2027 (Sample)' },
+        { label: 'Abstract Submission', value: 'Feb 2027 (TBA)' },
+        { label: 'Final Poster Submission', value: '10 Jan 2027 (TBA)' },
+        { label: 'Final On-Campus Round', value: '12 Feb 2027 (Sample)' },
         { label: 'Certificates', value: 'Merit & Participation E-Certificates' }
       ],
       extraFields: [
@@ -97,7 +97,7 @@
         'NIRMAN challenges budding engineers to bridge material selection with hands-on construction. Conceptualize an efficient design, build your prototype using specified materials on campus, and watch it compete in live load and performance trials.',
       poster: '../assets/events/nirman.jpg',
       icon: '🛠️',
-      date: '01 – 02 Feb 2027 (Tentative)',
+      date: '12 – 13 Feb 2027 (Tentative)',
       venue: 'Dept. of Metallurgy & Materials Engg., IIESTS',
       mode: 'Offline Build Challenge',
       prize: 'Exciting Cash Prizes*',
@@ -127,9 +127,9 @@
         'Craftsmanship, innovation, and adherence to geometric constraints.'
       ],
       deadlines: [
-        { label: 'Registration Closes', value: '30 Jan 2027 (TBA)' },
+        { label: 'Registration Closes', value: '10 Feb 2027 (TBA)' },
         { label: 'Problem Statement Release', value: 'On-Spot / Pre-Fest Brief' },
-        { label: 'Build & Testing Day', value: '01 – 02 Feb 2027 (Sample)' },
+        { label: 'Build & Testing Day', value: '12 – 13 Feb 2027 (Sample)' },
         { label: 'Certificates', value: 'Winners & Participation Certificates' }
       ],
       extraFields: [
@@ -159,7 +159,7 @@
         'Instituted in loving memory of Prof. Dr. A. K. Seal and powered by distinguished IIEST Shibpur alumni, this marquee quiz welcomes sharp minds from all disciplines to battle across general awareness, science, industry, and engineering lore.',
       poster: '../assets/events/ak-seal-quiz.jpg',
       icon: '⚡',
-      date: '02 Feb 2027 (Tentative)',
+      date: '12 Feb 2027 (Tentative)',
       venue: 'Alumni Seminar Hall, IIEST Shibpur',
       mode: 'Offline Quiz',
       prize: 'Worth ₹7,000*',
@@ -188,9 +188,9 @@
         'Stage 2 cumulative score across pounce, bounce, and buzzer rounds decides the winners.'
       ],
       deadlines: [
-        { label: 'Online Registration', value: 'Open until 01 Feb 2027' },
+        { label: 'Online Registration', value: 'Open until 10 Feb 2027' },
         { label: 'On-Spot Reporting', value: '30 mins before Prelims' },
-        { label: 'Event Date', value: '02 Feb 2027 (Sample)' },
+        { label: 'Event Date', value: '12 Feb 2027 (Sample)' },
         { label: 'Powered By', value: 'Distinguished Metallurgy Alumni' }
       ],
       extraFields: [
@@ -220,7 +220,7 @@
         'METAPOLISH celebrates the hands-on art and science of physical metallurgy. Clear the metallography screening quiz to step into IIEST Shibpur’s Physical Metallurgy Lab, prepare mirror-finish metal specimens, and accurately diagnose their phases and grain boundaries.',
       poster: '../assets/events/metapolish.jpg',
       icon: '🧪',
-      date: '01 Feb 2027 (Tentative)',
+      date: '12 Feb 2027 (Tentative)',
       venue: '4th Year Classroom & Physical Metallurgy Lab',
       mode: 'Offline Lab Challenge',
       prize: 'Worth ₹7,000*',
@@ -250,8 +250,8 @@
         'Time management and lab safety discipline.'
       ],
       deadlines: [
-        { label: 'Registration Closes', value: '31 Jan 2027 (TBA)' },
-        { label: 'Stage 1 & Stage 2', value: '01 Feb 2027 (Sample)' },
+        { label: 'Registration Closes', value: '10 Feb 2027 (TBA)' },
+        { label: 'Stage 1 & Stage 2', value: '12 Feb 2027 (Sample)' },
         { label: 'Lab Selection', value: 'Top 10 from Stage 1' },
         { label: 'Certificates', value: 'Merit & Participation Certificates' }
       ],
@@ -282,7 +282,7 @@
         'As modern metallurgy evolves toward green steel, energy efficiency, and advanced alloys, complex industrial problems arise every day. MET-TRICKS invites teams to critically analyze live industrial case statements and defend scalable solutions before an industry and faculty jury.',
       poster: '../assets/events/met-tricks.jpg',
       icon: '🏭',
-      date: '01 Feb 2027 (Tentative)',
+      date: '12 Feb 2027 (Tentative)',
       venue: 'Alumni Seminar Hall, IIEST Shibpur',
       mode: 'Offline Finals (Online Abstract)',
       prize: 'Worth ₹12,000*',
@@ -311,10 +311,10 @@
         'Clarity of presentation deck and handling of technical jury cross-questions.'
       ],
       deadlines: [
-        { label: 'Problem Statements Out', value: 'Mid Jan 2027 (TBA)' },
-        { label: 'Abstract Deadline', value: '25 Jan 2027 (TBA)' },
-        { label: 'Final Deck Submission', value: '31 Jan 2027 (TBA)' },
-        { label: 'Offline Presentation', value: '01 Feb 2027 (Sample)' }
+        { label: 'Problem Statements Out', value: 'End Jan 2027 (TBA)' },
+        { label: 'Abstract Deadline', value: '05 Feb 2027 (TBA)' },
+        { label: 'Final Deck Submission', value: '10 Jan 2027 (TBA)' },
+        { label: 'Offline Presentation', value: '12 Feb 2027 (Sample)' }
       ],
       extraFields: [
         {
@@ -376,9 +376,9 @@
         'Technical clarity, resume ownership, and composure in the final interview.'
       ],
       deadlines: [
-        { label: 'Registration Closes', value: '31 Jan 2027 (TBA)' },
-        { label: 'Stage 1 Assessment', value: '01 Feb 2027 (Sample)' },
-        { label: 'Stages 2 & 3 (GD + PI)', value: '03 Feb 2027 (Sample)' },
+        { label: 'Registration Closes', value: '10 Jan 2027 (TBA)' },
+        { label: 'Stage 1 Assessment', value: '12 Feb 2027 (Sample)' },
+        { label: 'Stages 2 & 3 (GD + PI)', value: '14 Feb 2027 (Sample)' },
         { label: 'Dress Code', value: 'Formals + Printed Resume' }
       ],
       extraFields: [
@@ -613,7 +613,7 @@
         'Presented by Metallum in collaboration with CodeIIEST, M-Code is an exhilarating online build hackathon. Form a squad, tackle real-world engineering and software tracks using any stack, push clean code to GitHub, deploy a live prototype, and defend it in the finals.',
       poster: '../assets/events/m-code.jpg',
       icon: '💻',
-      date: 'Late Jan – 01 Feb 2027 (Tentative)',
+      date: 'Late Jan – 12 Feb 2027 (Tentative)',
       venue: 'Online Platform & Google Meet Finals',
       mode: 'Online Hackathon',
       prize: 'Worth ₹7,000*',
@@ -643,8 +643,8 @@
       ],
       deadlines: [
         { label: 'Hackathon Kickoff', value: 'Late Jan 2027 (TBA)' },
-        { label: 'Qualifier Submission', value: '31 Jan 2027 · 12 Noon (TBA)' },
-        { label: 'Final Jury Pitch', value: '01 Feb 2027 (Sample)' },
+        { label: 'Qualifier Submission', value: '10 Feb 2027 · 12 Noon (TBA)' },
+        { label: 'Final Jury Pitch', value: '12 Feb 2027 (Sample)' },
         { label: 'Collaborator', value: 'CodeIIEST × SSM' }
       ],
       extraFields: [

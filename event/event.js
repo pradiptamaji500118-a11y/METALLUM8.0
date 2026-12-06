@@ -800,7 +800,7 @@
     });
 
     document.addEventListener('click', (event) => {
-      if (navToggle && navToggle.checked && navDock && !navDock.contains(event.target)) {
+      if (navToggle && navToggle.checked && navDock && event.target !== navToggle && !navDock.contains(event.target)) {
         closeDrawer();
       }
     });

@@ -3833,3 +3833,7 @@ input {
     scroll-behavior: auto !important;
   }
 }
+/* Hide the sign-in arrow icon when logged in */
+.nav-login-btn.is-logged-in svg {
+  display: none;
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Metallum Pass · METALLUM 8.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./profile.css?v=1" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="top-nav">
+    <a href="../index.html" class="brand">
+      <span class="brand-badge" aria-hidden="true">⬠</span>
+      <span class="brand-text">
+        <strong>METALLUM</strong>
+        <small>8.0 · MY PASS</small>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <button type="button" id="theme-toggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <span id="theme-icon">☀️</span>
+      </button>
+      <a href="../admin/index.html" id="nav-admin-link" class="pill-btn pill-admin hidden">Admin Deck</a>
+      <a href="../index.html" class="pill-btn">Main Site</a>
+      <button type="button" id="btn-signout" class="pill-btn pill-gradient">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <main id="view-loading" class="center-screen">
+    <div class="glass-card gate-card">
+      <div class="spinner"></div>
+      <p class="mono-tag">SYNCING METALLUM PASS</p>
+      <h2>Loading your profile…</h2>
+    </div>
+  </main>
+
+  <!-- Logged-Out Gate -->
+  <main id="view-gate" class="center-screen hidden">
+    <div class="glass-card gate-card">
+      <div class="gate-icon">🔒</div>
+      <p class="mono-tag">PARTICIPANT ACCESS</p>
+      <h2>Sign In to View Your Pass</h2>
+      <p class="muted">Log in on the main portal to inspect your Metallum ID, registered events, uploads, and T-shirt orders.</p>
+      <div class="gate-actions">
+        <a href="../index.html#login" class="pill-btn pill-gradient">Go to Login Portal</a>
+        <a href="../index.html" class="pill-btn">Return Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main Interactive Dashboard -->
+  <main id="view-dashboard" class="dashboard hidden">
+    <!-- Top Hero: 3D Holographic Pass + Quick Telemetry -->
+    <section class="hero-grid">
+      <!-- Interactive 3D Digital ID Card -->
+      <div class="pass-stage">
+        <article class="id-card" id="holo-card">
+          <div class="id-sheen" aria-hidden="true"></div>
+          <div class="id-top">
+            <span class="mono-tag">OFFICIAL PASS · 12–14 FEB 2027</span>
+            <span class="role-chip" id="card-role-chip">PARTICIPANT</span>
+          </div>
+
+          <div class="id-identity">
+            <div class="avatar-ring" id="card-avatar">PM</div>
+            <div class="id-meta">
+              <h1 id="card-name">Participant</h1>
+              <p id="card-college" class="muted">Institute not set yet</p>
+              <p id="card-email" class="mono-small">email@example.com</p>
+            </div>
+          </div>
+
+          <div class="id-bottom">
+            <div class="id-code-box">
+              <span class="mono-label">METALLUM ID</span>
+              <div class="id-code-row">
+                <strong id="card-metallum-id">MT27-XXXXX</strong>
+                <button type="button" id="btn-copy-id" class="copy-btn" title="Copy Metallum ID">Copy</button>
+              </div>
+            </div>
+            <div class="qr-box" title="Scan for Metallum ID">
+              <img id="card-qr" alt="Metallum ID QR Code" width="68" height="68" />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick Stats & Profile Forge Meter -->
+      <div class="glass-card overview-card">
+        <div class="overview-head">
+          <div>
+            <p class="mono-tag">PARTICIPANT TELEMETRY</p>
+            <h2 id="welcome-heading">Welcome back</h2>
+          </div>
+          <a href="../index.html#events" class="pill-btn pill-sm">+ Explore Events</a>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-tile">
+            <span class="kpi-num" id="stat-events">0</span>
+            <span class="kpi-lbl">Events</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-num" id="stat-uploads">0</span>
+            <span class="kpi-lbl">Uploads</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-num" id="stat-tshirts">0</span>
+            <span class="kpi-lbl">T-Shirts</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-num" id="stat-stay">—</span>
+            <span class="kpi-lbl">Stay</span>
+          </div>
+        </div>
+
+        <div class="forge-meter">
+          <div class="forge-head">
+            <span>Profile Completeness</span>
+            <strong id="forge-percent">0%</strong>
+          </div>
+          <div class="forge-track">
+            <div class="forge-fill" id="forge-fill" style="width: 0%"></div>
+          </div>
+          <p class="forge-hint" id="forge-hint">Complete your phone, college, and department for smoother campus check-in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="Profile sections">
+      <button type="button" class="tab-btn active" data-tab="details" role="tab">👤 Profile Details</button>
+      <button type="button" class="tab-btn" data-tab="events" role="tab">🏆 My Events <span class="tab-count" id="tc-events">0</span></button>
+      <button type="button" class="tab-btn" data-tab="uploads" role="tab">📎 Uploads &amp; Submissions <span class="tab-count" id="tc-uploads">0</span></button>
+      <button type="button" class="tab-btn" data-tab="orders" role="tab">👕 T-Shirts &amp; Stay <span class="tab-count" id="tc-orders">0</span></button>
+    </nav>
+
+    <!-- TAB 1: Profile Details (Editable + Locked Fields) -->
+    <section class="tab-panel active" id="panel-details">
+      <div class="glass-card panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Personal &amp; Academic Details</h3>
+            <p class="muted">Fix any typos in your allowable fields below. Email and Metallum ID stay locked for verification.</p>
+          </div>
+          <button type="button" id="btn-toggle-edit" class="pill-btn pill-gradient">✏️ Edit Details</button>
+        </div>
+
+        <form id="profile-form" class="form-grid">
+          <label class="field">
+            <span class="field-lbl">Metallum ID <em class="lock-pill">LOCKED</em></span>
+            <input type="text" id="inp-metallum-id" disabled />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">Registered Email <em class="lock-pill">LOCKED</em></span>
+            <input type="email" id="inp-email" disabled />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">Full Name</span>
+            <input type="text" id="inp-name" placeholder="Your full name" disabled required />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">Phone / WhatsApp Number</span>
+            <input type="tel" id="inp-phone" placeholder="10-digit mobile number" disabled />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">College / Institute</span>
+            <input type="text" id="inp-college" placeholder="e.g., IIEST Shibpur" disabled />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">Department / Branch</span>
+            <input type="text" id="inp-dept" placeholder="e.g., Metallurgy & Materials Engg." disabled />
+          </label>
+
+          <label class="field">
+            <span class="field-lbl">Year of Study</span>
+            <select id="inp-year" disabled>
+              <option value="">Select year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="PG / PhD">PG / PhD</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <div class="form-actions hidden" id="profile-edit-actions">
+            <button type="button" id="btn-cancel-edit" class="pill-btn">Cancel</button>
+            <button type="submit" id="btn-save-profile" class="pill-btn pill-gradient">💾 Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: Registered Events -->
+    <section class="tab-panel" id="panel-events">
+      <div class="panel-header-standalone">
+        <div>
+          <h3>Registered Events</h3>
+          <p class="muted">You can fix team names or member typos while a registration is still pending verification.</p>
+        </div>
+        <a href="../index.html#events" class="pill-btn pill-sm">+ Register for More</a>
+      </div>
+      <div id="events-list" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 3: Event Uploads & Submissions -->
+    <section class="tab-panel" id="panel-uploads">
+      <div class="panel-header-standalone">
+        <div>
+          <h3>Event Uploads &amp; Submissions</h3>
+          <p class="muted">All abstracts, slides, code links, and payment receipts attached to your account.</p>
+        </div>
+      </div>
+      <div id="uploads-list" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 4: T-Shirts & Accommodation -->
+    <section class="tab-panel" id="panel-orders">
+      <div class="split-sections">
+        <div>
+          <div class="panel-header-standalone">
+            <div>
+              <h3>Official Merch / T-Shirt Orders</h3>
+              <p class="muted">Size changes are allowed only while an order is marked Pending.</p>
+            </div>
+          </div>
+          <div id="tshirts-list" class="cards-grid single-col"></div>
+        </div>
+
+        <div>
+          <div class="panel-header-standalone">
+            <div>
+              <h3>Campus Accommodation</h3>
+              <p class="muted">12–14 Feb 2027 · Check-in opens evening of 11 Feb 2027.</p>
+            </div>
+          </div>
+          <div id="stay-list" class="cards-grid single-col"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Modal (for Event Team / Submission Link / T-Shirt Size) -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Edit Details</h3>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="modal-form" class="modal-body"></form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js?v=3"></script>
+  <script src="./profile.js?v=1"></script>
+</body>
+</html>

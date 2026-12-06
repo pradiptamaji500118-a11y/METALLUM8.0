@@ -22,9 +22,10 @@
   if (!isPlaceholder && window.supabase && typeof window.supabase.createClient === 'function') {
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
+         flowType: 'pkce',
+         persistSession: true,
+         autoRefreshToken: true,
+         detectSessionInUrl: true
       }
     });
   } else if (isPlaceholder) {
@@ -121,9 +122,9 @@
   }
 
   /* Builds a clean redirect URL (strips query params & old hashes) */
-  function getRedirectUrl(hash = '#login') {
+  function getRedirectUrl() {
     if (window.location.protocol === 'file:') return null;
-    return `${window.location.origin}${window.location.pathname}${hash}`;
+    return `${window.location.origin}${window.location.pathname}`;
   }
 
   window.METALLUM_DB = {

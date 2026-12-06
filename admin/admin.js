@@ -1007,7 +1007,7 @@
     document.getElementById('admin-signout-btn').hidden = false;
     document.getElementById('admin-badge-chip').textContent = `ADMIN · ${profile.id}`;
     document.getElementById('admin-welcome-line').textContent =
-      `Signed in as ${profile.name} (${profile.email}) · Live Mumbai Database Connected`;
+      `Signed in as ${profile.name} (${profile.email}) · Live Database Connected`;
 
     await loadAllData(false);
   }

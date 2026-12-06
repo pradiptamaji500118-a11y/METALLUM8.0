@@ -395,7 +395,9 @@
       if (roleFilter === 'admin' && !r.is_admin) return false;
       if (roleFilter !== 'all' && roleFilter !== 'admin' && r.role !== roleFilter) return false;
       if (!q) return true;
-      const hay = [r.metallum_id, r.full_name, r.email, r.phone, r.college]
+      const dept = r.department || r.branch || r.dept || '';
+      const year = r.year || r.year_of_study || r.academic_year || r.study_year || r.batch || '';
+      const hay = [r.metallum_id, r.full_name, r.email, r.phone, r.college, dept, year]
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
@@ -550,28 +552,34 @@
     const rows = getFilteredProfiles();
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr class="empty-row"><td colspan="6">No participant accounts match your filter.</td></tr>`;
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="8">No participant accounts match your filter.</td></tr>`;
       return;
     }
 
     const roleMap = { external: 'Student', iiest: 'IIESTian', industry: 'Alumni / Pro' };
     tbody.innerHTML = rows
-      .map((r) => `
-        <tr>
-          <td><span class="cell-mono">${escapeHtml(r.metallum_id)}</span></td>
-          <td>
-            <span class="cell-primary">${escapeHtml(r.full_name || '—')}</span>
-            ${r.is_admin ? '<span class="status-badge badge-admin">ADMIN</span>' : ''}
-          </td>
-          <td>
-            <span class="cell-primary">${escapeHtml(r.email)}</span>
-            <span class="cell-sub">${escapeHtml(r.phone || 'No phone yet')}</span>
-          </td>
-          <td>${escapeHtml(r.college || '—')}</td>
-          <td>${escapeHtml(roleMap[r.role] || r.role)}</td>
-          <td><span class="cell-sub">${escapeHtml(formatDate(r.created_at))}</span></td>
-        </tr>
-      `)
+      .map((r) => {
+        const dept = r.department || r.branch || r.dept || '';
+        const year = r.year || r.year_of_study || r.academic_year || r.study_year || r.batch || '';
+        return `
+          <tr>
+            <td><span class="cell-mono">${escapeHtml(r.metallum_id)}</span></td>
+            <td>
+              <span class="cell-primary">${escapeHtml(r.full_name || '—')}</span>
+              ${r.is_admin ? '<span class="status-badge badge-admin">ADMIN</span>' : ''}
+            </td>
+            <td>
+              <span class="cell-primary">${escapeHtml(r.email)}</span>
+              <span class="cell-sub">${escapeHtml(r.phone || 'No phone yet')}</span>
+            </td>
+            <td>${escapeHtml(r.college || '—')}</td>
+            <td>${escapeHtml(dept || '—')}</td>
+            <td>${escapeHtml(year || '—')}</td>
+            <td>${escapeHtml(roleMap[r.role] || r.role)}</td>
+            <td><span class="cell-sub">${escapeHtml(formatDate(r.created_at))}</span></td>
+          </tr>
+        `;
+      })
       .join('');
   }
 
@@ -739,9 +747,11 @@
 
     const rows = getFilteredProfiles();
     if (!rows.length) return showToast('No participant records to export.', 'info');
-    const headers = ['Metallum ID', 'Full Name', 'Email', 'Phone', 'College', 'Role', 'Is Admin', 'Joined At'];
+    const headers = ['Metallum ID', 'Full Name', 'Email', 'Phone', 'College', 'Department', 'Year', 'Role', 'Is Admin', 'Joined At'];
     const csvRows = rows.map((r) => [
       r.metallum_id, r.full_name, r.email, r.phone, r.college,
+      r.department || r.branch || r.dept || '',
+      r.year || r.year_of_study || r.academic_year || r.study_year || r.batch || '',
       r.role, r.is_admin ? 'Yes' : 'No', r.created_at
     ]);
     downloadCsv(`metallum8-participants-${stamp}.csv`, headers, csvRows);

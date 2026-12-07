@@ -1741,12 +1741,14 @@
         if (submitText) submitText.textContent = 'Forging Metallum ID...';
 
         const redirectTo = db.getRedirectUrl('#login');
+         const metallumId = generateRefCode('MT27', 5);
         const { data, error } = await db.client.auth.signUp({
           email: emailInput.value.trim(),
           password: passInput.value,
           options: {
             emailRedirectTo: redirectTo || undefined,
             data: {
+               metallum_id: metallumId,
               full_name: nameInput.value.trim(),
               phone: phoneInput.value.trim(),
               college: collegeInput.value.trim(),

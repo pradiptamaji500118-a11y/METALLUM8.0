@@ -343,7 +343,7 @@
     document.querySelectorAll('a[href^="#"]:not(.btn-event-register)').forEach((anchor) => {
       anchor.addEventListener('click', (event) => {
         const hash = anchor.getAttribute('href');
-        if (!hash || hash === '#') return;
+        if (!hash || hash === '#' || !hash.startsWith('#')) return;
         const target = document.querySelector(hash);
         if (!target) return;
 
@@ -1473,6 +1473,16 @@
 
     /* Hydrate Live Session + Profile from Supabase */
     let activeUid = null;
+     let authGuardPromise = null;
+
+    const cleanOAuthUrl = () => {
+      if (
+        window.history?.replaceState &&
+        (window.location.search.includes('code=') || window.location.hash.includes('access_token='))
+      ) {
+        window.history.replaceState(null, '', `${window.location.pathname}#login`);
+      }
+    };
 
     const hydrateFromAuthUser = async (authUser, announce = false) => {
       if (!authUser || !db?.isConfigured) {
@@ -1482,20 +1492,42 @@
         return;
       }
 
+      /* Guard: reject brand-new Google OAuth accounts created from the Login tab */
+      const authIntent = safeStore.get(window.sessionStorage, 'metallum_auth_intent');
+      if (authIntent === 'login' && !authGuardPromise) {
+        safeStore.remove(window.sessionStorage, 'metallum_auth_intent');
+        authGuardPromise = (async () => {
+          const { data: wasRejected, error: rpcError } = await db.client.rpc('reject_if_unregistered_login');
+          if (!rpcError && wasRejected) {
+            await db.client.auth.signOut();
+            db.clearCachedSession?.();
+            syncSessionUI(null);
+            cleanOAuthUrl();
+            const signupRadio = document.getElementById('mode-signup');
+            if (signupRadio) signupRadio.checked = true;
+            showToast('No account found for this email. Please Sign Up first.', 'error');
+            return true;
+          }
+          return false;
+        })().finally(() => {
+          authGuardPromise = null;
+        });
+      } else if (authIntent) {
+        safeStore.remove(window.sessionStorage, 'metallum_auth_intent');
+      }
+
+      if (authGuardPromise) {
+        const rejected = await authGuardPromise;
+        if (rejected) return;
+      }
+
       const isNewSignIn = activeUid !== authUser.id;
       activeUid = authUser.id;
 
       const profile = await db.fetchProfile(authUser);
       const activity = await db.fetchUserActivity(authUser);
       syncSessionUI(profile, activity);
-
-      /* Clean OAuth/PKCE tokens out of the address bar after redirect */
-      if (
-        window.history?.replaceState &&
-        (window.location.search.includes('code=') || window.location.hash.includes('access_token='))
-      ) {
-        window.history.replaceState(null, '', `${window.location.pathname}#login`);
-      }
+      cleanOAuthUrl();
 
       if (announce && isNewSignIn && profile) {
         showToast(`Welcome, ${profile.name}! Your Metallum ID is ${profile.id}`, 'success');
@@ -1766,6 +1798,14 @@
         btn.disabled = true;
         if (labelSpan) labelSpan.textContent = 'Redirecting to Google...';
 
+         /* Detect whether the user clicked from the Sign Up tab or the Login tab */
+         const signupRadio = document.getElementById('mode-signup');
+         const isSignup =
+           Boolean(btn.closest('#signup-form')) ||
+            (!btn.closest('#login-form') && Boolean(signupRadio?.checked));
+         
+         safeStore.set(window.sessionStorage, 'metallum_auth_intent', isSignup ? 'signup' : 'login');
+         
         const { error } = await db.client.auth.signInWithOAuth({
           provider: 'google',
           options: {

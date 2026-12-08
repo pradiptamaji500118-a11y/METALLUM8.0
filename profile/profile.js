@@ -77,7 +77,8 @@
 
     const applyTheme = (theme) => {
       document.documentElement.setAttribute('data-theme', theme);
-      $('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+      $('theme-icon').textContent = theme === 'dark' ? '🌙' : '☀️';
+      btn?.setAttribute('aria-pressed', String(theme === 'light'));
     };
 
     const updateWaveOrigin = () => {
@@ -106,7 +107,12 @@
       if (document.startViewTransition) {
         document.startViewTransition(() => applyTheme(next));
       } else {
+        const wave = document.createElement('div');
+        wave.className = 'theme-wave-fallback';
+        wave.style.background = next === 'light' ? '#f3f6fc' : '#070a14';
+        document.body.appendChild(wave);
         applyTheme(next);
+        setTimeout(() => wave.remove(), 700);
       }
     });
   }
@@ -130,16 +136,35 @@
     });
   }
 
-  /* ---------- Tabs ---------- */
+  /* ---------- Gliding Tabs ---------- */
   function initTabs() {
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    const bar = document.querySelector('.tab-bar');
+    const btns = Array.from(document.querySelectorAll('.tab-btn'));
+    if (!bar || !btns.length) return;
+
+    const moveGlider = (activeBtn) => {
+      if (!activeBtn) return;
+      bar.classList.add('has-glider');
+      bar.style.setProperty('--glider-x', `${activeBtn.offsetLeft}px`);
+      bar.style.setProperty('--glider-w', `${activeBtn.offsetWidth}px`);
+      bar.style.setProperty('--glider-opacity', '1');
+    };
+
+    btns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btns.forEach((b) => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         $(`panel-${btn.dataset.tab}`)?.classList.add('active');
+        moveGlider(btn);
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       });
     });
+
+    const syncActive = () => moveGlider(bar.querySelector('.tab-btn.active') || btns[0]);
+    requestAnimationFrame(syncActive);
+    window.addEventListener('resize', syncActive, { passive: true });
+    if (document.fonts?.ready) document.fonts.ready.then(syncActive);
   }
 
   /* ---------- Safe Table Fetcher (works with user_id or email) ---------- */

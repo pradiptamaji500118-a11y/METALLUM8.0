@@ -2591,6 +2591,23 @@ input {
   font-size: 0.92rem;
 }
 
+.sponsor-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .sponsor-cta-actions {
+    width: 100%;
+  }
+  .sponsor-cta-actions a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 /* --------------------------------------------------------------------------
    13. ORGANISING TEAM SECTION (HEAD · ASSISTANT · ASSOCIATE + PHOTO SLOTS)
    -------------------------------------------------------------------------- */

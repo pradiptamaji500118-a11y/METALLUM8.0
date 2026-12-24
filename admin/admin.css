@@ -558,8 +558,46 @@
 }
 
 @media (max-width: 640px) {
+  /* Extra top clearance for the 2-row fixed mobile header */
+  .admin-main {
+    padding-top: calc(8.6rem + env(safe-area-inset-top, 0px));
+  }
+
   .admin-nav-meta {
     display: none;
+  }
+
+  /* Clean 2-row symmetrical mobile header (matches profile page, zero clipping) */
+  .nav-dock .nav-capsule {
+    flex-wrap: wrap;
+    row-gap: 0.55rem;
+    border-radius: 20px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .nav-dock .brand {
+    flex: 1 1 100%;
+  }
+
+  .nav-dock .brand-copy small {
+    display: block;
+  }
+
+  .nav-dock .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .nav-dock .nav-actions a,
+  .nav-dock .nav-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.76rem;
+    justify-content: center;
   }
 
   .kpi-grid {

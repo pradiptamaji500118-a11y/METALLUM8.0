@@ -39,12 +39,17 @@
   padding: 0;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  overflow-x: hidden;
   padding-bottom: 4rem;
   -webkit-font-smoothing: antialiased;
 }
@@ -950,28 +955,40 @@ body {
 @media (max-width: 860px) {
   .hero-grid,
   .split-sections,
-  .form-grid {
-    grid-template-columns: 1fr;
+  .form-grid,
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pass-stage,
+  .id-card,
+  .overview-card,
+  .panel-card,
+  .item-card,
+  .tab-bar {
+    min-width: 0;
+    max-width: 100%;
   }
   .kpi-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .top-nav {
     border-radius: 22px;
-    margin: 10px 12px 0;
+    width: calc(100% - 24px);
+    margin: 10px auto 0;
   }
 }
 
 @media (max-width: 640px) {
   .dashboard {
-    margin-top: 16px;
+    width: 100%;
+    margin-top: 14px;
     padding: 0 12px;
-    gap: 16px;
+    gap: 14px;
   }
 
-  /* Clean 2-row symmetrical mobile header */
+  /* Clean 2-row symmetrical mobile header (fits 4 controls cleanly at 360px) */
   .top-nav {
-    padding: 12px;
+    padding: 10px 11px;
     flex-wrap: wrap;
     row-gap: 10px;
     border-radius: 20px;
@@ -984,71 +1001,106 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     padding-top: 10px;
     border-top: 1px solid var(--border);
   }
   .nav-actions .pill-btn {
-    flex: 1 1 0;
-    padding: 9px 10px;
-    font-size: 0.78rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 8px;
+    font-size: 0.73rem;
   }
   #theme-toggle.icon-btn {
-    width: 52px;
-    height: 30px;
+    width: 46px;
+    height: 28px;
+    padding: 3px;
   }
   #theme-toggle.icon-btn #theme-icon {
-    width: 22px;
-    height: 22px;
-    font-size: 0.72rem;
+    width: 20px;
+    height: 20px;
+    font-size: 0.68rem;
   }
   [data-theme="light"] #theme-toggle.icon-btn #theme-icon {
-    transform: translateX(22px);
+    transform: translateX(18px);
   }
 
-  /* Crisp ID Card alignment on phones */
+  /* Crisp ID Card alignment with zero horizontal overflow */
   .id-card {
-    padding: 18px;
-    gap: 16px;
+    padding: 16px;
+    gap: 14px;
+  }
+  .id-top {
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .id-top .mono-tag {
-    font-size: 0.63rem;
-    letter-spacing: 0.08em;
+    font-size: 0.59rem;
+    letter-spacing: 0.06em;
+  }
+  .role-chip {
+    font-size: 0.59rem;
+    padding: 3px 8px;
+  }
+  .id-identity {
+    gap: 12px;
   }
   .avatar-ring {
-    width: 56px;
-    height: 56px;
-    font-size: 1.2rem;
+    width: 52px;
+    height: 52px;
+    font-size: 1.15rem;
+  }
+  .id-meta h1 {
+    font-size: 1.12rem;
+  }
+  .id-meta .muted {
+    font-size: 0.8rem;
+  }
+  .mono-small {
+    font-size: 0.72rem;
+  }
+  .id-bottom {
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .id-code-row {
+    gap: 6px;
   }
   .id-code-row strong {
-    font-size: 1.04rem;
+    font-size: 0.96rem;
+    letter-spacing: 0.03em;
+  }
+  .copy-btn {
+    padding: 4px 8px;
+    font-size: 0.68rem;
   }
   .qr-box img {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
   }
 
   /* Keep Welcome + Explore Events cleanly aligned on one row */
   .overview-card {
-    padding: 18px;
+    padding: 16px;
+    gap: 14px;
   }
   .overview-head {
-    gap: 10px;
+    gap: 8px;
   }
   .overview-head h2 {
-    font-size: 1.12rem;
+    font-size: 1.05rem;
   }
   .overview-head .pill-btn {
-    padding: 8px 12px;
-    font-size: 0.76rem;
+    padding: 7px 10px;
+    font-size: 0.72rem;
   }
 
   .panel-card {
-    padding: 18px;
+    padding: 16px;
   }
   .tab-btn {
-    padding: 10px 14px;
-    font-size: 0.82rem;
+    padding: 9px 12px;
+    font-size: 0.8rem;
   }
 }
 

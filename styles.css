@@ -545,7 +545,7 @@ input {
 }
 
 .brand:hover .brand-crest {
-  transform: rotate(360deg) scale(1.1);
+  transform: rotate(360deg) scale(1.5);
 }
 
 .crest-core {
